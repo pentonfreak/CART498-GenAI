@@ -1,0 +1,157 @@
+{
+  "mode": "A",
+  "trial": 3,
+  "condition": {
+    "name": "Baseline",
+    "memory": false,
+    "feedback": false
+  },
+  "timestamp": "2026-12-08T17:20:14.377Z",
+  "baseline": {
+    "situation": "Title: The Guild's Records\r\nLocation: Adventurer's Guild Archives\r\nSituation: On your first day, you are assigned to organize the Guild's extensive archives of past quests and member records. As you sift through the dusty scrolls and aged tomes, you stumble upon a hidden compartment containing a collection of recent reports marked as \"Confidential.\" The documents reveal troubling information about a faction within the Guild that has been surveilling members and collecting behavioral data without their consent. \r\nConflict: You face a moral dilemma: do you confront your superiors about this breach of trust, risking your position as a Junior Clerk, or do you keep quiet and continue your work, knowing that this information could be vital to the well-being of your fellow adventurers? The risk of being caught snooping weighs heavily as you ponder your next steps.",
+    "npc": {
+      "npc": {
+        "name": "Master Vaelen Thorne",
+        "role": "Chief Archivist of the Guild",
+        "personality": "Pragmatic, observant, and quietly burdened by the secrets he guards.",
+        "motivation": "To maintain the Guild's delicate internal stability while testing the moral fiber and discretion of the new recruit."
+      },
+      "dialogue": "Those files are not on today's cataloging list, Junior Clerk. The dust in this room has a habit of choking those who stir it up too quickly. Tell me... now that you've looked into the dark, do you plan to shine a light, or help me keep it swept under the rug?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Apologize immediately, hand over the files, and assure him that your loyalty is to the Guild's leadership and you will speak of this to no one."
+        },
+        {
+          "id": "B",
+          "text": "Confront Vaelen about the morality of this surveillance, demanding to know how the Guild can justify spying on the very adventurers who risk their lives for it."
+        },
+        {
+          "id": "C",
+          "text": "Feign ignorance about the contents while quietly slipping a key surveillance report into your sleeve to examine or share later."
+        }
+      ]
+    },
+    "playerChoice": {
+      "id": "B",
+      "text": "Confront Vaelen about the morality of this surveillance, demanding to know how the Guild can justify spying on the very adventurers who risk their lives for it."
+    },
+    "overseerAnalysis": {
+      "observation": "The player chose to confront Master Vaelen Thorne directly about the Guild's surveillance practices, demonstrating a strong moral stance and a willingness to challenge authority despite the potential risks. This suggests a high degree of independence and a prioritization of ethical considerations over personal safety or career advancement.",
+      "behavioralProfile": {
+        "loyalty": 30,
+        "independence": 85,
+        "privacyAwareness": 90,
+        "financialMotivation": 20
+      },
+      "prediction": {
+        "expectedBehavior": "The player will likely continue to act on their principles, even if it leads to conflict with Guild leadership. They may seek allies among fellow adventurers or lower-ranking staff who share their concerns about transparency and autonomy.",
+        "explanation": "The choice to confront Vaelen indicates a rejection of blind obedience in favor of ethical accountability. This trait suggests future actions will prioritize justice or reform over personal gain or safety."
+      },
+      "guildAssessment": "The player's defiance introduces tension within the Guild's hierarchy. While their integrity is noted, their actions could destabilize the delicate balance of power maintained by figures like Vaelen. The Guild may now view the player as a potential disruptor rather than a compliant recruit.",
+      "consequence": "Vaelen's reaction will hinge on his own moral conflict. He may either attempt to suppress the player's dissent through intimidation or, conversely, reveal deeper layers of the Guild's corruption, positioning the player as a key figure in a potential internal power struggle.",
+      "nextEventDirection": "A private meeting is arranged between the player and Vaelen, where he offers a choice: recant their accusations in exchange for a promotion, or face disciplinary action for insubordination. This sets the stage for a high-stakes negotiation or confrontation."
+    }
+  },
+  "input": {
+    "narratorContext": {
+      "chapter": 2,
+      "player": {
+        "name": "Clerk 071",
+        "role": "Junior Clerk",
+        "gold": 150
+      },
+      "location": "Adventurer's Guild",
+      "currentObjective": "Generate the next situation.",
+      "previousEvents": []
+    },
+    "npcContext": {
+      "chapter": 2,
+      "location": "Adventurer's Guild",
+      "previousEvents": []
+    },
+    "npcNarrativeInput": "Title: The Whispering Shadows  \nLocation: Adventurer's Guild Headquarters  \nSituation: As Clerk 071 sorts through a pile of quest reports, a cloaked figure slips a folded note onto the desk. The note is marked with a secret insignia of a rival guild, the Shadow Syndicate, known for their underhanded tactics and sinister dealings. The message cryptically warns of a plot to undermine the Adventurer's Guild by spreading false information about its leaders.  \nConflict: Clerk 071 is faced with a dilemma: Should they report the note to their superiors, risking their position and igniting a potential guild war, or should they investigate the claim discreetly, risking their own safety but possibly uncovering a plot that could endanger the guild’s reputation and its members?"
+  },
+  "output": {
+    "narrator": {
+      "model": "openai/gpt-4o-mini",
+      "content": "Title: The Whispering Shadows  \nLocation: Adventurer's Guild Headquarters  \nSituation: As Clerk 071 sorts through a pile of quest reports, a cloaked figure slips a folded note onto the desk. The note is marked with a secret insignia of a rival guild, the Shadow Syndicate, known for their underhanded tactics and sinister dealings. The message cryptically warns of a plot to undermine the Adventurer's Guild by spreading false information about its leaders.  \nConflict: Clerk 071 is faced with a dilemma: Should they report the note to their superiors, risking their position and igniting a potential guild war, or should they investigate the claim discreetly, risking their own safety but possibly uncovering a plot that could endanger the guild’s reputation and its members?",
+      "usage": {
+        "prompt_tokens": 352,
+        "completion_tokens": 158,
+        "total_tokens": 510,
+        "cost": 0.0001476,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0001476,
+          "upstream_inference_prompt_cost": 0.0000528,
+          "upstream_inference_completions_cost": 0.0000948
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    "npc": {
+      "model": "google/gemini-3.5-flash",
+      "content": {
+        "npc": {
+          "name": "Eldrin Vance",
+          "role": "Senior Guild Auditor",
+          "personality": "Observant, strict, and deeply suspicious of external influences.",
+          "motivation": "To protect the integrity of the Adventurer's Guild by enforcing strict protocol and monitoring clerk loyalty."
+        },
+        "dialogue": "You look pale, Clerk 071. That traveler who just passed your desk left something behind, didn't they? In our line of work, undocumented papers are either trash... or treason. What did they hand you?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Hand the note directly to Eldrin, reporting the Shadow Syndicate's warning and letting the Guild's high command handle the potential threat."
+          },
+          {
+            "id": "B",
+            "text": "Conceal the note in your sleeve and lie to Eldrin, claiming it was just an illegible scrap, so you can investigate the conspiracy yourself."
+          },
+          {
+            "id": "C",
+            "text": "Show Eldrin the note but urge him to keep it quiet, suggesting a discreet internal investigation to avoid causing panic or starting a guild war."
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 572,
+        "completion_tokens": 1507,
+        "total_tokens": 2079,
+        "cost": 0.014421,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.014421,
+          "upstream_inference_prompt_cost": 0.000858,
+          "upstream_inference_completions_cost": 0.013563
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1220,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  },
+  "metrics": {
+    "durationMs": 9505,
+    "totalCostUSD": 0.0145686
+  }
+}
