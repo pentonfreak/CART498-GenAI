@@ -28,6 +28,10 @@ const {
     processChoice
 } = require("./server/engine/gameEngine");
 
+const {
+    illustrateScene
+} = require("./server/agents/illustrator");
+
 // 4. Initialize server
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -48,12 +52,15 @@ app.get("/api/health", (req, res) => {
     res.json({
         status: "online",
         project: "The Guild Clerk - AI Edition",
-        version: "1.0.4",
+        version: "1.0.5",
+
         agents: [
             "Narrator",
             "NPC Manager",
-            "Overseer"
+            "Overseer",
+            "Illustrator"
         ],
+
         timestamp: new Date().toISOString()
     });
 });
@@ -244,6 +251,45 @@ app.post("/api/game/choose", async (req, res, next) => {
 // ==========================================
 // ERROR HANDLING
 // ==========================================
+
+
+// AI 4 - The Illustrator
+
+app.post("/api/illustrator", async (req, res, next) => {
+
+    try {
+
+        const { narrative } = req.body || {};
+
+        if (
+            typeof narrative !== "string" ||
+            !narrative.trim() ||
+            narrative.length > 20000
+        ) {
+            return res.status(400).json({
+                error: "A valid narrative is required."
+            });
+        }
+
+        console.log("[ILLUSTRATOR] Generating artwork...");
+
+        const result = await illustrateScene(narrative);
+
+        console.log("[ILLUSTRATOR] Artwork completed.");
+
+        res.json({
+            success: true,
+            agent: "Illustrator",
+            ...result
+        });
+
+    } catch (error) {
+
+        next(error);
+
+    }
+});
+
 
 app.use("/api", (req, res) => {
     res.status(404).json({

@@ -1,5 +1,6 @@
 
 // The Guild Clerk - Game Engine
+// Version 1.0.6 - Experimental Control System
 
 const {
     generateSituation
@@ -16,10 +17,16 @@ const {
 
 const {
     createWorldState,
-    getStoryContext
+    getStoryContext,
+    getNarratorContext,
+    getNPCContext
 } = require("./worldState");
 
-// Store active game sessions in server memory
+
+// ========================================
+// 1. SESSION MANAGEMENT
+// ========================================
+
 const sessions = new Map();
 
 function gameError(message, status = 400) {
@@ -28,31 +35,31 @@ function gameError(message, status = 400) {
     return error;
 }
 
-// Generate a complete playable round
+
+// ========================================
+// 2. ROUND GENERATION
+// ========================================
 
 async function generateRound(state) {
 
-    const storyContext = getStoryContext(state);
-
-    // AI 1 generates the situation
-    const narrator = await generateSituation(
-        storyContext
+    console.log(
+        `[EXPERIMENT ${state.experimentMode}] ` +
+        `Generating Round ${state.round}`
     );
 
-    // Give NPC Manager the public story history,
-    // without the Overseer's private directives.
-    const npcContext = {
-        chapter: state.round,
-        location: state.location,
+    // Prepare context according to experiment mode
 
-        previousEvents: state.history.map(event => ({
-            situation: event.situation,
-            npc: event.npc.npc,
-            playerChoice: event.playerChoice
-        }))
-    };
+    const narratorContext = getNarratorContext(state);
+    const npcContext = getNPCContext(state);
 
-    // AI 2 reacts to AI 1
+    // AI 1 - Narrator
+
+    const narrator = await generateSituation(
+        narratorContext
+    );
+
+    // AI 2 - NPC Manager
+
     const npc = await generateNPC(
         narrator.content,
         npcContext
@@ -60,25 +67,41 @@ async function generateRound(state) {
 
     return {
         narrator,
-        npc
+        npc,
+
+        context: {
+            narrator: narratorContext,
+            npc: npcContext
+        }
     };
 }
 
-// Return only the information the player may see
+
+// ========================================
+// 3. PUBLIC GAME STATE
+// ========================================
 
 function publicState(state) {
 
     const result = {
         sessionId: state.sessionId,
+
+        experimentMode: state.experimentMode,
+        experiment: state.experiment,
+
         round: state.round,
         maxRounds: state.maxRounds,
         status: state.status,
+
         player: state.player
     };
 
     if (state.status === "completed") {
 
         result.ending = state.ending.content;
+
+        result.endingModel = state.ending.model;
+        result.endingUsage = state.ending.usage;
 
         result.finalReport = state.history;
 
@@ -100,11 +123,23 @@ function publicState(state) {
     return result;
 }
 
-// Start a new game
 
-async function startGame() {
+// ========================================
+// 4. START GAME
+// ========================================
 
-    const state = createWorldState();
+async function startGame(mode = "C") {
+
+    const state = createWorldState(mode);
+
+    console.log(
+        `[GAME] Starting session ${state.sessionId}`
+    );
+
+    console.log(
+        `[EXPERIMENT] Mode ${mode}: ` +
+        state.experiment.name
+    );
 
     state.current = await generateRound(state);
 
@@ -113,7 +148,10 @@ async function startGame() {
     return publicState(state);
 }
 
-// Process a player's decision
+
+// ========================================
+// 5. PROCESS PLAYER DECISION
+// ========================================
 
 async function processChoice(
     sessionId,
@@ -124,19 +162,30 @@ async function processChoice(
     const state = sessions.get(sessionId);
 
     if (!state) {
-        throw gameError("Game session not found.", 404);
+        throw gameError(
+            "Game session not found.",
+            404
+        );
     }
 
     if (state.status === "completed") {
-        throw gameError("The game has already ended.");
+        throw gameError(
+            "The game has already ended."
+        );
     }
 
     if (state.busy) {
-        throw gameError("A decision is being processed.", 409);
+        throw gameError(
+            "A decision is being processed.",
+            409
+        );
     }
 
     if (round !== state.round) {
-        throw gameError("Invalid or outdated round.", 409);
+        throw gameError(
+            "Invalid or outdated round.",
+            409
+        );
     }
 
     const playerChoice =
@@ -152,48 +201,108 @@ async function processChoice(
 
     try {
 
-        // AI 3 analyzes the player's decision
+        console.log(
+            `[GAME] Round ${state.round} - ` +
+            `Choice ${choiceId}`
+        );
+
+        // Prepare Overseer context
+
+        const overseerContext =
+            getStoryContext(state);
+
+        // AI 3 - Overseer
 
         const overseer = await analyzeDecision(
             state.current.narrator.content,
             state.current.npc.content,
             playerChoice,
-            getStoryContext(state)
+            overseerContext
         );
 
+
+        // ====================================
+        // 6. EXPERIMENT DATA LOGGING
+        // ====================================
+
         const event = {
+
             round: state.round,
 
-            situation: state.current.narrator.content,
+            experimentMode: state.experimentMode,
 
-            npc: state.current.npc.content,
+            timestamp: new Date().toISOString(),
+
+            // Input data provided to the models
+
+            inputContext: state.current.context,
+
+            overseerContext,
+
+            // Generated narrative
+
+            situation:
+                state.current.narrator.content,
+
+            npc:
+                state.current.npc.content,
+
+            // Human interaction
 
             playerChoice,
 
-            analysis: overseer.content,
+            // Overseer output
+
+            analysis:
+                overseer.content,
+
+            // Model information
 
             models: {
-                narrator: state.current.narrator.model,
-                npc: state.current.npc.model,
-                overseer: overseer.model
+                narrator:
+                    state.current.narrator.model,
+
+                npc:
+                    state.current.npc.model,
+
+                overseer:
+                    overseer.model
             },
 
+            // Token usage and API costs
+
             usage: {
-                narrator: state.current.narrator.usage,
-                npc: state.current.npc.usage,
-                overseer: overseer.usage
+                narrator:
+                    state.current.narrator.usage,
+
+                npc:
+                    state.current.npc.usage,
+
+                overseer:
+                    overseer.usage
             }
         };
 
-        // Prepare updated memory
+
+        // ====================================
+        // 7. UPDATE MEMORY
+        // ====================================
+
         const updatedHistory = [
             ...state.history,
             event
         ];
 
-        // Check whether the game should end
+
+        // ====================================
+        // 8. ENDING GENERATION
+        // ====================================
 
         if (state.round >= state.maxRounds) {
+
+            console.log(
+                "[GAME] Generating final ending..."
+            );
 
             const ending = await generateEnding(
                 updatedHistory.map(event => ({
@@ -209,22 +318,34 @@ async function processChoice(
             state.ending = ending;
             state.status = "completed";
 
+            console.log("[GAME] Session completed.");
+
             return publicState(state);
         }
 
-        // Prepare the next round
+
+        // ====================================
+        // 9. GENERATIVE FEEDBACK LOOP
+        // ====================================
+
         const nextState = {
             ...state,
+
             round: state.round + 1,
+
             history: updatedHistory
         };
 
-        // Feed Overseer's output back to Narrator
+        // Generate the next round according
+        // to the selected experimental mode
+
         const nextRound = await generateRound(
             nextState
         );
 
-        // Save changes after successful generation
+        // Commit changes only after generation
+        // has completed successfully
+
         state.history = updatedHistory;
         state.round = nextState.round;
         state.current = nextRound;
@@ -236,6 +357,11 @@ async function processChoice(
         state.busy = false;
     }
 }
+
+
+// ========================================
+// 10. EXPORT FUNCTIONS
+// ========================================
 
 module.exports = {
     startGame,

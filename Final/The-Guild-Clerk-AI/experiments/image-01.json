@@ -1,0 +1,37 @@
+﻿{
+    "success":  true,
+    "agent":  "Illustrator",
+    "model":  "stability-ai/sdxl:7762fd07cf82c948538e41f63f77d685e02b063e37e496e96eefd46c929f9bdc",
+    "predictionId":  "hwt60etvc1rmy0d2astbq2prq8",
+    "sourceNarrative":  "**Ending Title: The Clerk Who Lit the Fire**\n\n**Final Narrative:**\nYour defiance-first a spark in the archives, then a flame behind Vaelen\u0027s back-burned too brightly to extinguish. By pocketing the rebellion\u0027s ledger and slipping through the Guild\u0027s surveillance blind spots, you became the architect of your own reckoning. The anonymous note led you to the catacombs, where a circle of clerks, scribes, and even a disillusioned scribe-mage awaited. Together, you wove a tapestry of truths: Vaelen\u0027s files, the Council\u0027s lies, and the names of every adventurer watched like prey.\n\nOn the night of the Autumn Equinox, you exposed it all-a ledger of ledgers, read aloud in the Guildhall\u0027s courtyard. The adventurers turned, not with pitchforks, but with understanding. The rebellion wasn\u0027t one of blades, but of ledgers. The Guild\u0027s power relied on secrecy; you shattered it with sunlight and ink.\n\nVaelen watched from the shadows as his empire crumbled. He did not scream, nor did he beg-only nodded, as if this were the ending he\u0027d always feared.\n\n**The Guild\u0027s Judgment:**\nThe Council stripped Vaelen of his rank and reallocated the surveillance archives to a rotating council of clerks, adventurers, and even a few townsfolk. You were not punished. You were *promoted*-to Keeper of the Ledgers, a title without walls, only accountability. The Guild now breathes under your watch.\n\nAdventurers still whisper of the Clerk who broke the silence. Some call you a hero. Others, a traitor. You care little for either title. The ledgers are yours to guard, not theirs to bury.\n\n**The Surveillance Revelation:**\nThe Guild\u0027s archives always logged your choices. Your \"loyalty\" score never climbed above 30, but your \"independence\" and \"privacy awareness\" peaked at 98-an anomaly they nearly burned to suppress. Yet, when your ledger of truths was read aloud, even your monitors hesitated. You had not just outplayed the system; you had rewritten it in front of them.\n\nThey watched. You acted. And for the first time in centuries, the Guild saw itself through its own ink-and blinked.",
+    "promptModel":  "openai/gpt-4o-mini",
+    "prompt":  "A dark, atmospheric medieval courtyard illuminated by dramatic lighting, featuring a defiant figure reading from a large ledger, surrounded by a circle of captivated clerks and adventurers. Shadows of gothic architecture loom overhead, with the figure of Vaelen watching from the shadows, his expression unreadable. Muted gold, dark green, and brown tones dominate the scene, emphasizing the tension of revelation and the weight of secrets. The environment tells a story of rebellion and accountability.",
+    "promptUsage":  {
+                        "prompt_tokens":  692,
+                        "completion_tokens":  92,
+                        "total_tokens":  784,
+                        "cost":  0.000159,
+                        "is_byok":  false,
+                        "prompt_tokens_details":  {
+                                                      "cached_tokens":  0,
+                                                      "cache_write_tokens":  0,
+                                                      "audio_tokens":  0,
+                                                      "video_tokens":  0
+                                                  },
+                        "cost_details":  {
+                                             "upstream_inference_cost":  0.000159,
+                                             "upstream_inference_prompt_cost":  0.0001038,
+                                             "upstream_inference_completions_cost":  0.0000552
+                                         },
+                        "completion_tokens_details":  {
+                                                          "reasoning_tokens":  0,
+                                                          "image_tokens":  0,
+                                                          "audio_tokens":  0
+                                                      }
+                    },
+    "imageUrl":  "/generated/7dec8f8c-26d6-418d-9224-da1970a57f44.png",
+    "metrics":  {
+                    "predict_time":  3.121562526,
+                    "total_time":  3.156113851
+                }
+}
