@@ -1,71 +1,259 @@
 
-// ==========================================
 // THE GUILD CLERK - AI EDITION
 // CART 498 - Generative AI Final Project
-// ==========================================
 
-// 1. Import dependencies
+// 1. Dependencies
 const express = require("express");
 const dotenv = require("dotenv");
 const path = require("path");
 
-// 2. Load environment variables
+// 2. Environment configuration
 dotenv.config();
 
-// 3. Initialize Express
+// 3. Import AI agents
+const {
+    generateSituation
+} = require("./server/agents/narrator");
+
+const {
+    generateNPC
+} = require("./server/agents/npc");
+
+const {
+    analyzeDecision
+} = require("./server/agents/overseer");
+
+const {
+    startGame,
+    processChoice
+} = require("./server/engine/gameEngine");
+
+// 4. Initialize server
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// 4. Middleware
+// 5. Middleware
+app.disable("x-powered-by");
+
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: false }));
 
-// Disable unnecessary server information
-app.disable("x-powered-by");
+app.use(express.static(
+    path.join(__dirname, "public")
+));
 
-// 5. Serve frontend files
-app.use(express.static(path.join(__dirname, "public")));
-
+// 6. Health check
 // 6. Health check
 app.get("/api/health", (req, res) => {
     res.json({
         status: "online",
         project: "The Guild Clerk - AI Edition",
-        version: "1.0.0",
+        version: "1.0.4",
+        agents: [
+            "Narrator",
+            "NPC Manager",
+            "Overseer"
+        ],
         timestamp: new Date().toISOString()
     });
 });
 
 // ==========================================
-// AI AGENT ROUTES
+// AI 1 - NARRATIVE GENERATOR
 // ==========================================
 
-// AI 1 - Narrative Generator
-// To be implemented
+app.post("/api/narrator", async (req, res, next) => {
+    try {
+        const worldState = {
+            chapter: 1,
+
+            player: {
+                name: "Clerk 071",
+                role: "Junior Clerk",
+                gold: 150
+            },
+
+            location: "Adventurer's Guild",
+
+            previousEvents: [],
+
+            currentObjective:
+                "Begin your first day working for the Guild."
+        };
+
+        const result = await generateSituation(worldState);
+
+        res.json({
+            success: true,
+            agent: "Narrator",
+            ...result
+        });
+
+    } catch (error) {
+        next(error);
+    }
+});
 
 // AI 2 - NPC Generator
-// To be implemented
+// Coming next
+// AI 2 - NPC Manager
+
+app.post("/api/npc", async (req, res, next) => {
+    try {
+        const { situation } = req.body || {};
+
+        if (
+            typeof situation !== "string" ||
+            !situation.trim() ||
+            situation.length > 10000
+        ) {
+            return res.status(400).json({
+                error: "A valid narrative situation is required."
+            });
+        }
+
+        const result = await generateNPC(situation);
+
+        res.json({
+            success: true,
+            agent: "NPC Manager",
+            ...result
+        });
+
+    } catch (error) {
+        next(error);
+    }
+});
 
 // AI 3 - Panopticon Overseer
-// To be implemented
+// Coming next
+
+
+// AI 3 - Panopticon Overseer
+
+app.post("/api/overseer", async (req, res, next) => {
+    try {
+        const {
+            situation,
+            npcData,
+            choiceId
+        } = req.body || {};
+
+        if (
+            typeof situation !== "string" ||
+            !situation.trim() ||
+            situation.length > 10000 ||
+            !Array.isArray(npcData?.choices) ||
+            !["A", "B", "C"].includes(choiceId)
+        ) {
+            return res.status(400).json({
+                error: "Invalid situation, NPC data or choice."
+            });
+        }
+
+        const playerChoice = npcData.choices.find(
+            (choice) => choice?.id === choiceId
+        );
+
+        if (
+            !playerChoice ||
+            typeof playerChoice.text !== "string" ||
+            !playerChoice.text.trim()
+        ) {
+            return res.status(400).json({
+                error: "Player choice not found."
+            });
+        }
+
+        const result = await analyzeDecision(
+            situation,
+            npcData,
+            playerChoice
+        );
+
+        res.json({
+            success: true,
+            agent: "Overseer",
+            playerChoice,
+            ...result
+        });
+
+    } catch (error) {
+        next(error);
+    }
+});
+
 
 // AI 4 - Image Generator
-// To be implemented
+// Coming next
+
+
+
+
+// GAME ENGINE API
+
+// Start a new game session
+
+app.post("/api/game/start", async (req, res, next) => {
+
+    try {
+
+        const game = await startGame();
+
+        res.json({
+            success: true,
+            ...game
+        });
+
+    } catch (error) {
+
+        next(error);
+    }
+});
+
+
+// Process a player decision
+
+app.post("/api/game/choose", async (req, res, next) => {
+
+    try {
+
+        const {
+            sessionId,
+            choiceId,
+            round
+        } = req.body || {};
+
+        const game = await processChoice(
+            sessionId,
+            choiceId,
+            round
+        );
+
+        res.json({
+            success: true,
+            ...game
+        });
+
+    } catch (error) {
+
+        next(error);
+    }
+});
 
 // ==========================================
 // ERROR HANDLING
 // ==========================================
 
-// Unknown API routes
 app.use("/api", (req, res) => {
     res.status(404).json({
-        error: "API endpoint not found"
+        error: "API endpoint not found",
+        path: req.originalUrl
     });
 });
 
-// Global error handler
 app.use((err, req, res, next) => {
-    console.error(err.message);
+    console.error("[SERVER ERROR]", err.message);
 
     res.status(err.status || 500).json({
         error: "The Guild server could not process the request."
@@ -76,12 +264,19 @@ app.use((err, req, res, next) => {
 // START SERVER
 // ==========================================
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
     console.log("====================================");
     console.log(" THE GUILD CLERK - AI EDITION");
     console.log("====================================");
     console.log(" Server status: ONLINE");
     console.log(` Server: http://localhost:${PORT}`);
     console.log(` Health: http://localhost:${PORT}/api/health`);
+    console.log(" Narrator endpoint: REGISTERED");
+    console.log(" Version: 1.0.4");
     console.log("====================================");
+});
+
+server.on("error", (error) => {
+    console.error("Server startup failed:", error.message);
+    process.exit(1);
 });

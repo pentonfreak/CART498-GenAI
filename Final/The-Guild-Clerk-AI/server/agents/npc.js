@@ -1,0 +1,77 @@
+
+// AI Agent 2 - NPC Manager
+
+const fs = require("fs");
+const path = require("path");
+
+const {
+    generateCompletion
+} = require("../services/openrouter");
+
+const systemPrompt = fs.readFileSync(
+    path.join(__dirname, "../prompts/npc.txt"),
+    "utf-8"
+);
+
+async function generateNPC(situation, worldState = {}) {
+
+    const userPrompt = `
+Current situation from the Narrator:
+
+${situation}
+
+Current world state:
+
+${JSON.stringify(worldState, null, 2)}
+
+Create an NPC, dialogue, and three meaningful
+choices based on this situation.
+
+Return only valid JSON.
+`;
+
+    const result = await generateCompletion({
+        model: process.env.NPC_MODEL,
+        systemPrompt: systemPrompt,
+        userPrompt: userPrompt,
+        temperature: 0.8,
+        maxTokens: 2500
+    });
+
+    const cleanedContent = result.content
+        .trim()
+        .replace(/^```(?:json)?\s*/i, "")
+        .replace(/\s*```$/, "");
+
+    let parsedContent;
+
+    try {
+        parsedContent = JSON.parse(cleanedContent);
+    } catch {
+        throw new Error("NPC Manager returned invalid JSON.");
+    }
+
+    // Validate the generated content
+    if (
+        !parsedContent?.npc ||
+        typeof parsedContent.npc.name !== "string" ||
+        typeof parsedContent.dialogue !== "string" ||
+        !Array.isArray(parsedContent.choices) ||
+        parsedContent.choices.length !== 3 ||
+        !parsedContent.choices.every((choice, index) =>
+            choice?.id === ["A", "B", "C"][index] &&
+            typeof choice.text === "string" &&
+            choice.text.trim().length > 0
+        )
+    ) {
+        throw new Error("Invalid NPC response structure.");
+    }
+
+    return {
+        model: result.model,
+        content: parsedContent,
+        usage: result.usage
+    };
+}
+
+module.exports = { generateNPC };

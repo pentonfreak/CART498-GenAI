@@ -1,0 +1,384 @@
+﻿{
+    "success":  true,
+    "sessionId":  "12521448-cc81-4d82-8add-62daf71a7864",
+    "round":  3,
+    "maxRounds":  3,
+    "status":  "completed",
+    "player":  {
+                   "name":  "Clerk 071",
+                   "role":  "Junior Clerk",
+                   "gold":  150
+               },
+    "ending":  "**Ending Title: The Clerk Who Lit the Fire**\n\n**Final Narrative:**\nYour defiance—first a spark in the archives, then a flame behind Vaelen’s back—burned too brightly to extinguish. By pocketing the rebellion’s ledger and slipping through the Guild’s surveillance blind spots, you became the architect of your own reckoning. The anonymous note led you to the catacombs, where a circle of clerks, scribes, and even a disillusioned scribe-mage awaited. Together, you wove a tapestry of truths: Vaelen’s files, the Council’s lies, and the names of every adventurer watched like prey.\n\nOn the night of the Autumn Equinox, you exposed it all—a ledger of ledgers, read aloud in the Guildhall’s courtyard. The adventurers turned, not with pitchforks, but with understanding. The rebellion wasn’t one of blades, but of ledgers. The Guild’s power relied on secrecy; you shattered it with sunlight and ink.\n\nVaelen watched from the shadows as his empire crumbled. He did not scream, nor did he beg—only nodded, as if this were the ending he’d always feared.\n\n**The Guild\u0027s Judgment:**\nThe Council stripped Vaelen of his rank and reallocated the surveillance archives to a rotating council of clerks, adventurers, and even a few townsfolk. You were not punished. You were *promoted*—to Keeper of the Ledgers, a title without walls, only accountability. The Guild now breathes under your watch.\n\nAdventurers still whisper of the Clerk who broke the silence. Some call you a hero. Others, a traitor. You care little for either title. The ledgers are yours to guard, not theirs to bury.\n\n**The Surveillance Revelation:**\nThe Guild’s archives always logged your choices. Your \"loyalty\" score never climbed above 30, but your \"independence\" and \"privacy awareness\" peaked at 98—an anomaly they nearly burned to suppress. Yet, when your ledger of truths was read aloud, even your monitors hesitated. You had not just outplayed the system; you had rewritten it in front of them.\n\nThey watched. You acted. And for the first time in centuries, the Guild saw itself through its own ink—and blinked.",
+    "finalReport":  [
+                        {
+                            "round":  1,
+                            "situation":  "Title: The Guild\u0027s Records\r\nLocation: Adventurer\u0027s Guild Archives\r\nSituation: On your first day, you are assigned to organize the Guild\u0027s extensive archives of past quests and member records. As you sift through the dusty scrolls and aged tomes, you stumble upon a hidden compartment containing a collection of recent reports marked as \"Confidential.\" The documents reveal troubling information about a faction within the Guild that has been surveilling members and collecting behavioral data without their consent. \r\nConflict: You face a moral dilemma: do you confront your superiors about this breach of trust, risking your position as a Junior Clerk, or do you keep quiet and continue your work, knowing that this information could be vital to the well-being of your fellow adventurers? The risk of being caught snooping weighs heavily as you ponder your next steps.",
+                            "npc":  {
+                                        "npc":  {
+                                                    "name":  "Master Vaelen Thorne",
+                                                    "role":  "Chief Archivist of the Guild",
+                                                    "personality":  "Pragmatic, observant, and quietly burdened by the secrets he guards.",
+                                                    "motivation":  "To maintain the Guild\u0027s delicate internal stability while testing the moral fiber and discretion of the new recruit."
+                                                },
+                                        "dialogue":  "Those files are not on today\u0027s cataloging list, Junior Clerk. The dust in this room has a habit of choking those who stir it up too quickly. Tell me... now that you\u0027ve looked into the dark, do you plan to shine a light, or help me keep it swept under the rug?",
+                                        "choices":  [
+                                                        {
+                                                            "id":  "A",
+                                                            "text":  "Apologize immediately, hand over the files, and assure him that your loyalty is to the Guild\u0027s leadership and you will speak of this to no one."
+                                                        },
+                                                        {
+                                                            "id":  "B",
+                                                            "text":  "Confront Vaelen about the morality of this surveillance, demanding to know how the Guild can justify spying on the very adventurers who risk their lives for it."
+                                                        },
+                                                        {
+                                                            "id":  "C",
+                                                            "text":  "Feign ignorance about the contents while quietly slipping a key surveillance report into your sleeve to examine or share later."
+                                                        }
+                                                    ]
+                                    },
+                            "playerChoice":  {
+                                                 "id":  "B",
+                                                 "text":  "Confront Vaelen about the morality of this surveillance, demanding to know how the Guild can justify spying on the very adventurers who risk their lives for it."
+                                             },
+                            "analysis":  {
+                                             "observation":  "The player chose to confront Master Vaelen Thorne directly about the Guild\u0027s surveillance practices, demonstrating a strong moral stance and a willingness to challenge authority despite the potential risks. This suggests a high degree of independence and a prioritization of ethical considerations over personal safety or career advancement.",
+                                             "behavioralProfile":  {
+                                                                       "loyalty":  30,
+                                                                       "independence":  85,
+                                                                       "privacyAwareness":  90,
+                                                                       "financialMotivation":  20
+                                                                   },
+                                             "prediction":  {
+                                                                "expectedBehavior":  "The player will likely continue to act on their principles, even if it leads to conflict with Guild leadership. They may seek allies among fellow adventurers or lower-ranking staff who share their concerns about transparency and autonomy.",
+                                                                "explanation":  "The choice to confront Vaelen indicates a rejection of blind obedience in favor of ethical accountability. This trait suggests future actions will prioritize justice or reform over personal gain or safety."
+                                                            },
+                                             "guildAssessment":  "The player\u0027s defiance introduces tension within the Guild\u0027s hierarchy. While their integrity is noted, their actions could destabilize the delicate balance of power maintained by figures like Vaelen. The Guild may now view the player as a potential disruptor rather than a compliant recruit.",
+                                             "consequence":  "Vaelen\u0027s reaction will hinge on his own moral conflict. He may either attempt to suppress the player\u0027s dissent through intimidation or, conversely, reveal deeper layers of the Guild\u0027s corruption, positioning the player as a key figure in a potential internal power struggle.",
+                                             "nextEventDirection":  "A private meeting is arranged between the player and Vaelen, where he offers a choice: recant their accusations in exchange for a promotion, or face disciplinary action for insubordination. This sets the stage for a high-stakes negotiation or confrontation."
+                                         },
+                            "models":  {
+                                           "narrator":  "openai/gpt-4o-mini",
+                                           "npc":  "google/gemini-3.5-flash",
+                                           "overseer":  "mistralai/mistral-small-2603"
+                                       },
+                            "usage":  {
+                                          "narrator":  {
+                                                           "prompt_tokens":  372,
+                                                           "completion_tokens":  167,
+                                                           "total_tokens":  539,
+                                                           "cost":  0.000156,
+                                                           "is_byok":  false,
+                                                           "prompt_tokens_details":  {
+                                                                                         "cached_tokens":  0,
+                                                                                         "cache_write_tokens":  0,
+                                                                                         "audio_tokens":  0,
+                                                                                         "video_tokens":  0
+                                                                                     },
+                                                           "cost_details":  {
+                                                                                "upstream_inference_cost":  0.000156,
+                                                                                "upstream_inference_prompt_cost":  0.0000558,
+                                                                                "upstream_inference_completions_cost":  0.0001002
+                                                                            },
+                                                           "completion_tokens_details":  {
+                                                                                             "reasoning_tokens":  0,
+                                                                                             "image_tokens":  0,
+                                                                                             "audio_tokens":  0
+                                                                                         }
+                                                       },
+                                          "npc":  {
+                                                      "prompt_tokens":  579,
+                                                      "completion_tokens":  1350,
+                                                      "total_tokens":  1929,
+                                                      "cost":  0.0130185,
+                                                      "is_byok":  false,
+                                                      "prompt_tokens_details":  {
+                                                                                    "cached_tokens":  0,
+                                                                                    "cache_write_tokens":  0,
+                                                                                    "audio_tokens":  0,
+                                                                                    "video_tokens":  0
+                                                                                },
+                                                      "cost_details":  {
+                                                                           "upstream_inference_cost":  0.0130185,
+                                                                           "upstream_inference_prompt_cost":  0.0008685,
+                                                                           "upstream_inference_completions_cost":  0.01215
+                                                                       },
+                                                      "completion_tokens_details":  {
+                                                                                        "reasoning_tokens":  1039,
+                                                                                        "image_tokens":  0,
+                                                                                        "audio_tokens":  0
+                                                                                    }
+                                                  },
+                                          "overseer":  {
+                                                           "prompt_tokens":  1194,
+                                                           "completion_tokens":  394,
+                                                           "total_tokens":  1588,
+                                                           "cost":  0.0004155,
+                                                           "is_byok":  false,
+                                                           "prompt_tokens_details":  {
+                                                                                         "cached_tokens":  0,
+                                                                                         "cache_write_tokens":  0,
+                                                                                         "audio_tokens":  0,
+                                                                                         "video_tokens":  0
+                                                                                     },
+                                                           "cost_details":  {
+                                                                                "upstream_inference_cost":  0.0004155,
+                                                                                "upstream_inference_prompt_cost":  0.0001791,
+                                                                                "upstream_inference_completions_cost":  0.0002364
+                                                                            },
+                                                           "completion_tokens_details":  {
+                                                                                             "reasoning_tokens":  0,
+                                                                                             "image_tokens":  0,
+                                                                                             "audio_tokens":  0
+                                                                                         }
+                                                       }
+                                      }
+                        },
+                        {
+                            "round":  2,
+                            "situation":  "Title: The Meeting of Shadows  \nLocation: Master Vaelen\u0027s Private Office  \nSituation: After a tense day filled with whispers and wary glances from fellow clerks, you receive an invitation from Master Vaelen Thorne to meet privately in his dimly lit office. The air is thick with an unspoken tension as you enter, and Vaelen gestures for you to sit. He appears more guarded than before, his usually composed demeanor tinged with an undercurrent of urgency. As he begins to speak, you can sense the weight of the choices laid before you: recant your accusations against the Guild’s surveillance practices for a promotion or stand firm and risk repercussions.  \nConflict: The stakes are high. Vaelen’s offer tempts you with power and influence, yet the ethics of betraying your fellow adventurers gnaw at your conscience. You must navigate this precarious situation, considering the implications of your decision in the face of institutional authority and the personal freedom of the Guild\u0027s members. Will you conform to the Guild\u0027s demands, or will you resist and uphold your newfound convictions?",
+                            "npc":  {
+                                        "npc":  {
+                                                    "name":  "Master Vaelen Thorne",
+                                                    "role":  "Chief Archivist of the Guild",
+                                                    "personality":  "Pragmatic, authoritative, and intensely protective of the Guild\u0027s secrets, yet harboring a cold respect for raw ambition.",
+                                                    "motivation":  "To secure the player\u0027s silence regarding the surveillance program by either absorbing them into the system or neutralizing their credibility."
+                                                },
+                                        "dialogue":  "You spoke with great passion in the archives, Clerk. But passion without pragmatism is a swift path to ruin in these halls. The monitoring of our members is a necessary measure to ensure the city\u0027s safety. I can offer you a promotion to Senior Clerk—a position of real influence where you can oversee how this data is handled. But first, you must sign this retraction, declaring your previous accusations a misunderstanding. Refuse, and I cannot protect you from the Council, who will view your dissent as treason to the Guild. What is your choice?",
+                                        "choices":  [
+                                                        {
+                                                            "id":  "A",
+                                                            "text":  "Accept the promotion and sign the retraction, deciding that working within the system is the safest and most practical way to survive."
+                                                        },
+                                                        {
+                                                            "id":  "B",
+                                                            "text":  "Refuse the offer outright, standing firm in your convictions and risking whatever disciplinary action or exile Vaelen and the Council threaten."
+                                                        },
+                                                        {
+                                                            "id":  "C",
+                                                            "text":  "Feign compliance by signing the retraction and taking the promotion, intending to use your new authority and access to secretly gather evidence and expose the Guild."
+                                                        }
+                                                    ]
+                                    },
+                            "playerChoice":  {
+                                                 "id":  "C",
+                                                 "text":  "Feign compliance by signing the retraction and taking the promotion, intending to use your new authority and access to secretly gather evidence and expose the Guild."
+                                             },
+                            "analysis":  {
+                                             "observation":  "The player, Clerk 071, has chosen to feign compliance with Vaelen\u0027s demands by signing the retraction and accepting the promotion to Senior Clerk. This decision indicates a strategic approach to navigating institutional pressure, prioritizing long-term goals (exposing the Guild\u0027s corruption) over immediate confrontation. The player\u0027s action suggests a high degree of cunning and adaptability, as well as a willingness to operate within the system while secretly undermining it.",
+                                             "behavioralProfile":  {
+                                                                       "loyalty":  20,
+                                                                       "independence":  90,
+                                                                       "privacyAwareness":  95,
+                                                                       "financialMotivation":  15
+                                                                   },
+                                             "prediction":  {
+                                                                "expectedBehavior":  "The player will continue to operate under the guise of compliance, using their newfound authority to access restricted information and gather evidence against the Guild. They are likely to exhibit cautious, calculated actions to avoid suspicion while secretly advancing their agenda. Future interactions may involve discreet alliances with like-minded individuals or the exploitation of loopholes in the Guild\u0027s surveillance systems.",
+                                                                "explanation":  "Given the player\u0027s high independence and privacy awareness, they are unlikely to conform to the Guild\u0027s expectations long-term. Instead, they will likely adopt a dual persona: outwardly compliant to maintain their position, while inwardly resisting and plotting their next move. This behavior aligns with a long-game strategy to expose the Guild\u0027s corruption, which may lead to high-risk confrontations or covert operations in the future."
+                                                            },
+                                             "guildAssessment":  "The player\u0027s feigned compliance presents a significant risk to the Guild\u0027s surveillance apparatus. Their new role as Senior Clerk grants them access to sensitive data and internal operations, which could be exploited to undermine the system from within. Vaelen\u0027s initial assessment of the player\u0027s ambition may be correct, but his underestimation of their moral resolve could prove costly. The Guild\u0027s disciplinary measures may need to be escalated if the player\u0027s true intentions are discovered.",
+                                             "consequence":  "By accepting the promotion and signing the retraction, the player gains access to higher-level archives and surveillance protocols, but also attracts closer scrutiny from Vaelen and the Council. The Guild\u0027s internal security measures may tighten in response to the player\u0027s perceived loyalty, creating additional challenges for their covert operations. However, the player\u0027s access to restricted information could also provide them with leverage or evidence to expose the Guild\u0027s corruption, depending on how they choose to act.",
+                                             "nextEventDirection":  "The player, now a Senior Clerk, is granted access to the Guild\u0027s restricted archives and surveillance logs. However, Vaelen assigns a trusted subordinate, a rigid and observant Senior Clerk named Elias, to monitor their activities closely. This sets up a cat-and-mouse dynamic where the player must balance their covert investigations with the need to avoid detection. Meanwhile, whispers of dissent begin to spread among the lower-ranking clerks, who sense that something is amiss but lack the evidence to act."
+                                         },
+                            "models":  {
+                                           "narrator":  "openai/gpt-4o-mini",
+                                           "npc":  "google/gemini-3.5-flash",
+                                           "overseer":  "mistralai/mistral-small-2603"
+                                       },
+                            "usage":  {
+                                          "narrator":  {
+                                                           "prompt_tokens":  836,
+                                                           "completion_tokens":  219,
+                                                           "total_tokens":  1055,
+                                                           "cost":  0.0002568,
+                                                           "is_byok":  false,
+                                                           "prompt_tokens_details":  {
+                                                                                         "cached_tokens":  0,
+                                                                                         "cache_write_tokens":  0,
+                                                                                         "audio_tokens":  0,
+                                                                                         "video_tokens":  0
+                                                                                     },
+                                                           "cost_details":  {
+                                                                                "upstream_inference_cost":  0.0002568,
+                                                                                "upstream_inference_prompt_cost":  0.0001254,
+                                                                                "upstream_inference_completions_cost":  0.0001314
+                                                                            },
+                                                           "completion_tokens_details":  {
+                                                                                             "reasoning_tokens":  0,
+                                                                                             "image_tokens":  0,
+                                                                                             "audio_tokens":  0
+                                                                                         }
+                                                       },
+                                          "npc":  {
+                                                      "prompt_tokens":  964,
+                                                      "completion_tokens":  1193,
+                                                      "total_tokens":  2157,
+                                                      "cost":  0.012183,
+                                                      "is_byok":  false,
+                                                      "prompt_tokens_details":  {
+                                                                                    "cached_tokens":  0,
+                                                                                    "cache_write_tokens":  0,
+                                                                                    "audio_tokens":  0,
+                                                                                    "video_tokens":  0
+                                                                                },
+                                                      "cost_details":  {
+                                                                           "upstream_inference_cost":  0.012183,
+                                                                           "upstream_inference_prompt_cost":  0.001446,
+                                                                           "upstream_inference_completions_cost":  0.010737
+                                                                       },
+                                                      "completion_tokens_details":  {
+                                                                                        "reasoning_tokens":  829,
+                                                                                        "image_tokens":  0,
+                                                                                        "audio_tokens":  0
+                                                                                    }
+                                                  },
+                                          "overseer":  {
+                                                           "prompt_tokens":  1786,
+                                                           "completion_tokens":  627,
+                                                           "total_tokens":  2413,
+                                                           "cost":  0.0006441,
+                                                           "is_byok":  false,
+                                                           "prompt_tokens_details":  {
+                                                                                         "cached_tokens":  0,
+                                                                                         "cache_write_tokens":  0,
+                                                                                         "audio_tokens":  0,
+                                                                                         "video_tokens":  0
+                                                                                     },
+                                                           "cost_details":  {
+                                                                                "upstream_inference_cost":  0.0006441,
+                                                                                "upstream_inference_prompt_cost":  0.0002679,
+                                                                                "upstream_inference_completions_cost":  0.0003762
+                                                                            },
+                                                           "completion_tokens_details":  {
+                                                                                             "reasoning_tokens":  0,
+                                                                                             "image_tokens":  0,
+                                                                                             "audio_tokens":  0
+                                                                                         }
+                                                       }
+                                      }
+                        },
+                        {
+                            "round":  3,
+                            "situation":  "Title: The Watchful Eye  \nLocation: Guild\u0027s Restricted Archives  \nSituation: As you settle into your new role as a Senior Clerk, the musty scent of ancient parchment fills the air. You begin to examine the restricted archives, filled with meticulously documented surveillance reports on Guild members. However, Elias, the Senior Clerk assigned to monitor you, stands nearby, his piercing gaze ever-watchful. While pretending to organize documents, you come across a report detailing suspicious activities among certain Guild members, indicating a brewing rebellion against the leadership. The report suggests a planned uprising that could jeopardize the Guild\u0027s stability.  \nConflict: You now face a critical choice: should you expose this information to Vaelen, risking your cover and potentially inciting a crackdown on dissent, or should you discreetly gather more evidence to empower the rebels, hoping to instigate meaningful change from within the Guild? The weight of your decision looms large, as both choices could unravel the fabric of the Guild you’ve become entwined with.",
+                            "npc":  {
+                                        "npc":  {
+                                                    "name":  "Elias Vance",
+                                                    "role":  "Senior Archivist \u0026 Security Monitor",
+                                                    "personality":  "Meticulous, suspicious, and fiercely protective of his own position within the hierarchy.",
+                                                    "motivation":  "To catch any slip-ups by the newly promoted clerk and report back to Master Vaelen."
+                                                },
+                                        "dialogue":  "You\u0027ve been staring at that particular ledger for quite some time, Senior Clerk. Most find the logistics of the southern outposts rather dry. Is there something of... particular interest in those pages, or are you still adjusting to the weight of your new clearance?",
+                                        "choices":  [
+                                                        {
+                                                            "id":  "A",
+                                                            "text":  "Hand the report to Elias immediately, claiming you found highly disturbing evidence of a rebellion that Master Vaelen must see at once."
+                                                        },
+                                                        {
+                                                            "id":  "B",
+                                                            "text":  "Quietly pocket the key pages of the report while Elias is briefly distracted, deflecting his suspicion by complaining about a confusing filing error."
+                                                        },
+                                                        {
+                                                            "id":  "C",
+                                                            "text":  "Point out a minor, vague discrepancy in the ledger to Elias, testing his reaction to see if he blindly follows Guild authority or harbors his own doubts."
+                                                        }
+                                                    ]
+                                    },
+                            "playerChoice":  {
+                                                 "id":  "B",
+                                                 "text":  "Quietly pocket the key pages of the report while Elias is briefly distracted, deflecting his suspicion by complaining about a confusing filing error."
+                                             },
+                            "analysis":  {
+                                             "observation":  "The player chose to discreetly pocket key evidence (Option B) while deflecting suspicion, demonstrating a preference for covert action over direct confrontation. This aligns with their prior behavior of feigning compliance to gain access to restricted information (Round 2, Choice C). The player\u0027s actions reflect a high tolerance for risk when pursuing ideological goals, particularly regarding privacy and institutional transparency. Elias\u0027s presence as a monitor appears to have heightened the player\u0027s caution but not deterred their subversive tendencies.",
+                                             "behavioralProfile":  {
+                                                                       "loyalty":  10,
+                                                                       "independence":  95,
+                                                                       "privacyAwareness":  98,
+                                                                       "financialMotivation":  10
+                                                                   },
+                                             "prediction":  {
+                                                                "expectedBehavior":  "The player will likely continue gathering evidence covertly, prioritizing the accumulation of data over immediate action. They may seek to expand their network of trusted contacts among lower-ranking clerks to identify allies in their resistance against the Guild\u0027s surveillance apparatus. Given Elias\u0027s scrutiny, the player will likely employ misdirection or exploit systemic inefficiencies to avoid detection.",
+                                                                "explanation":  "The player\u0027s actions suggest a long-term strategy focused on undermining the Guild\u0027s authority from within. Their high independence and privacy awareness scores indicate a willingness to act unilaterally if necessary, while their low financial motivation rules out bribery or external alliances as primary tools. Future choices may involve forging alliances with dissenting factions or exploiting administrative gaps to access further restricted archives."
+                                                            },
+                                             "guildAssessment":  "The Guild\u0027s surveillance systems are proving inadequate against a player who understands their mechanisms. Elias\u0027s assignment as a monitor may inadvertently create a feedback loop, as his rigid adherence to protocol could be exploited by the player to identify vulnerabilities in the Guild\u0027s oversight. The player\u0027s promotion to Senior Clerk has granted them access to critical data, but their actions risk exposing deeper layers of corruption that even Vaelen may not fully control.",
+                                             "consequence":  "Elias\u0027s suspicion is piqued by the player\u0027s deflection, but the lack of concrete evidence allows the player to proceed with their covert investigation. However, the Guild\u0027s internal security protocols will likely tighten in response to perceived insubordination, increasing the difficulty of future data extraction. The player\u0027s actions may also embolden other clerks to question their own roles, potentially leading to an organic uprising if enough evidence is gathered and disseminated.",
+                                             "nextEventDirection":  "The player, now under closer scrutiny, receives an anonymous note slipped into their personal ledger. The note hints at a meeting point in the Guild\u0027s lower catacombs—a space known to be poorly surveilled—where a group of disgruntled clerks plan to discuss the surveillance reports. The note suggests that this faction has been collecting their own evidence and may be willing to share it with the player. Meanwhile, Elias begins reviewing access logs to the restricted archives, flagging any irregularities for further investigation."
+                                         },
+                            "models":  {
+                                           "narrator":  "openai/gpt-4o-mini",
+                                           "npc":  "google/gemini-3.5-flash",
+                                           "overseer":  "mistralai/mistral-small-2603"
+                                       },
+                            "usage":  {
+                                          "narrator":  {
+                                                           "prompt_tokens":  1360,
+                                                           "completion_tokens":  202,
+                                                           "total_tokens":  1562,
+                                                           "cost":  0.0003252,
+                                                           "is_byok":  false,
+                                                           "prompt_tokens_details":  {
+                                                                                         "cached_tokens":  0,
+                                                                                         "cache_write_tokens":  0,
+                                                                                         "audio_tokens":  0,
+                                                                                         "video_tokens":  0
+                                                                                     },
+                                                           "cost_details":  {
+                                                                                "upstream_inference_cost":  0.0003252,
+                                                                                "upstream_inference_prompt_cost":  0.000204,
+                                                                                "upstream_inference_completions_cost":  0.0001212
+                                                                            },
+                                                           "completion_tokens_details":  {
+                                                                                             "reasoning_tokens":  0,
+                                                                                             "image_tokens":  0,
+                                                                                             "audio_tokens":  0
+                                                                                         }
+                                                       },
+                                          "npc":  {
+                                                      "prompt_tokens":  1332,
+                                                      "completion_tokens":  1417,
+                                                      "total_tokens":  2749,
+                                                      "cost":  0.014751,
+                                                      "is_byok":  false,
+                                                      "prompt_tokens_details":  {
+                                                                                    "cached_tokens":  0,
+                                                                                    "cache_write_tokens":  0,
+                                                                                    "audio_tokens":  0,
+                                                                                    "video_tokens":  0
+                                                                                },
+                                                      "cost_details":  {
+                                                                           "upstream_inference_cost":  0.014751,
+                                                                           "upstream_inference_prompt_cost":  0.001998,
+                                                                           "upstream_inference_completions_cost":  0.012753
+                                                                       },
+                                                      "completion_tokens_details":  {
+                                                                                        "reasoning_tokens":  1121,
+                                                                                        "image_tokens":  0,
+                                                                                        "audio_tokens":  0
+                                                                                    }
+                                                  },
+                                          "overseer":  {
+                                                           "prompt_tokens":  2241,
+                                                           "completion_tokens":  625,
+                                                           "total_tokens":  2866,
+                                                           "cost":  0.00064635,
+                                                           "is_byok":  false,
+                                                           "prompt_tokens_details":  {
+                                                                                         "cached_tokens":  480,
+                                                                                         "cache_write_tokens":  0,
+                                                                                         "audio_tokens":  0,
+                                                                                         "video_tokens":  0
+                                                                                     },
+                                                           "cost_details":  {
+                                                                                "upstream_inference_cost":  0.00064635,
+                                                                                "upstream_inference_prompt_cost":  0.00027135,
+                                                                                "upstream_inference_completions_cost":  0.000375
+                                                                            },
+                                                           "completion_tokens_details":  {
+                                                                                             "reasoning_tokens":  0,
+                                                                                             "image_tokens":  0,
+                                                                                             "audio_tokens":  0
+                                                                                         }
+                                                       }
+                                      }
+                        }
+                    ]
+}
