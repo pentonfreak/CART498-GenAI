@@ -1,0 +1,1259 @@
+THE GUILD REGISTRY
+CART 211 — Interactive Narrative
+English Story Script
+
+Every name has a story. Every story has a price.
+
+======================================================================
+ACT I — A NEW BEGINNING
+======================================================================
+
+PAGE 01 — YOUR FIRST DAY
+
+INTRODUCTION
+
+The Kingdom of Aetheria has long been known for its unexplored lands, ancient ruins, and mysterious creatures lurking beyond its city walls. Every year, thousands of people from across the kingdom travel to the capital in the hope of becoming adventurers, seeking wealth, glory, or simply a better life.
+
+To manage the growing number of adventurers, the Crown established the Adventurers' Guild, an organization responsible for registering members, distributing quests, and ensuring the safety of those who undertake them.
+
+You, an ordinary person with no talent for swordsmanship or magic, have finally secured a stable job at the Guild after months of unemployment.
+
+As you step through the great oak doors, you are greeted by the chatter of adventurers, the clashing of metal, and the smell of old parchment. Behind the reception counter, a middle-aged man is carefully examining stacks of documents.
+
+He looks up as he notices you.
+
+"Ah, the new employee. Right on time. I'm Edmund. I'll be supervising your work."
+
+He takes a bronze badge bearing the Guild's emblem from his desk drawer.
+
+"You don't need to know how to wield a sword or cast a spell. Your job is to manage the people who can."
+
+CHOICE — RECEIVE YOUR BADGE
+
+You accept the badge. It is heavier than you expected.
+
+Edmund leads you to a small desk beside a window. On it are an inkpot, a quill, several folders, and a thick instruction manual.
+
+"Hundreds of people walk through those doors every day. Some will become heroes, some will become wealthy, and some will never return."
+
+He places a hand on your shoulder.
+
+"Be careful with your decisions. A sword can change the fate of one person, but a signature can change the fate of thousands."
+
+You look down at the badge in your hand.
+
+JUNIOR CLERK — NO. 071
+
+Your first day of work has officially begun.
+
+----------------------------------------------------------------------
+PAGE 02 — GUILD REGULATIONS
+----------------------------------------------------------------------
+
+INTRODUCTION
+
+Before you are allowed to process any applications, you are required to read and sign an employment contract.
+
+Most of its contents are ordinary regulations: working hours, salary, responsibilities, and confidentiality obligations. However, near the end of the contract, you notice an unusual clause.
+
+"Article XVII — All information obtained, produced, observed, or inferred during employment shall remain the exclusive property of the Guild, including records concerning its employees."
+
+You read the clause again. Not only does the Guild own the information you collect, but it also claims ownership over information concerning you.
+
+Edmund stands beside you, waiting patiently.
+
+CHOICE A — SIGN THE CONTRACT
+
+You decide not to think too much about it. After all, this is one of the most stable jobs you could find in the city.
+
+You dip your quill into the inkpot and sign your name at the bottom of the contract.
+
+Edmund smiles, stamps the document, and places it in a cabinet behind him.
+
+"A wise decision. The Guild always takes care of those who remain loyal to it."
+
+He gives you the key to the records room and explains that all the information you handle is protected by the finest security system in the kingdom.
+
+As Edmund walks away, you catch a glimpse of another employee writing something beside your name.
+
+You cannot read the entire note, but you manage to make out the last two words:
+
+"Cooperative individual."
+
+CHOICE B — QUESTION THE TERMS
+
+You put down the quill and point to Article XVII.
+
+"Why does the Guild need to own the personal information of its employees?"
+
+Edmund looks at you for a few seconds before pulling a chair closer.
+
+"Years ago, we lost dozens of adventurers because of inaccurate information. Some employees sold records to criminals. Others concealed quests for their own benefit."
+
+He explains that the current system was developed to prevent similar tragedies.
+
+"If we understand people better, we can protect them better. Wouldn't you agree?"
+
+His explanation sounds reasonable, although it does not entirely answer your question. In the end, you sign the contract anyway.
+
+After you leave, Edmund opens a small notebook and writes:
+
+"Employee 071 — Curious. Requires further observation."
+
+======================================================================
+ACT II — THE ORDINARY DAYS
+======================================================================
+
+PAGE 03 — REGISTRATION DESK
+
+INTRODUCTION
+
+On your first official working day, Edmund hands you three applications. Each applicant has a different background, set of abilities, and reason for joining the Guild.
+
+"Don't just look at what they want to become. Look at what they can bring to the Guild."
+
+You do not entirely understand what he means.
+
+The first applicant approaches your desk.
+
+----------------------------------------------------------------------
+APPLICANT 001 — ALDRIC
+----------------------------------------------------------------------
+
+Age: 24
+Class: Swordsman
+Experience: Beginner
+Equipment: Iron sword, leather armor
+Origin: Village of Westbrook
+
+Background: The son of a farming family. His father died during a monster attack several years ago. His mother is ill and requires regular treatment. Aldric has never undertaken an official quest.
+
+Aldric places his old sword beside your desk and takes out a collection of crumpled papers.
+
+"Sorry, I've never done this before. I've trained with a sword since I was young, but I've never had the chance to join a guild."
+
+You examine his application and notice that his combat skills only just meet the minimum requirements.
+
+When you ask why he wants to become an adventurer, Aldric falls silent for a moment.
+
+"My mother is sick. The healer says she needs a particular medicine imported from the north. I can't earn enough if I keep working on the farm."
+
+He clenches his hands.
+
+"I don't need to become a hero. I just need her to live a few more years."
+
+CHOICE A — APPROVE APPLICATION
+
+You look over Aldric's application again. Although he lacks experience, there is no regulation preventing a beginner from starting his journey.
+
+You stamp his application with your approval.
+
+Aldric stares at the membership card you hand him, seemingly unable to believe his eyes.
+
+"Really? I've been accepted?"
+
+He bows repeatedly, thanking you and promising not to disappoint the Guild.
+
+Before leaving, Aldric takes out a copper coin and tries to place it on your desk as a token of gratitude. You refuse to accept it.
+
+At the end of the day, while reviewing his application, you discover that the system has automatically added a new note:
+
+"Financial dependency: Severe. Estimated willingness to accept high-risk contracts: Above average."
+
+The strange thing is that you never requested such an assessment.
+
+CHOICE B — REJECT APPLICATION
+
+You explain that Aldric's experience is insufficient to ensure his safety on real quests.
+
+The smile slowly disappears from his face.
+
+"I understand... but aren't there any simpler jobs? Guarding a wagon, cleaning stables, anything at all?"
+
+You review the regulations once more but ultimately stand by your decision.
+
+Aldric gathers his papers, trying not to show his disappointment.
+
+"Thank you for your time. Maybe I'll come back when I'm stronger."
+
+A few hours later, through the window, you see him speaking with a group of mercenaries who do not belong to the Guild.
+
+You hear Edmund remark from behind you:
+
+"Desperate people always find work. The question is how much they'll have to sacrifice for it."
+
+CHOICE C — INSPECT PERSONAL RECORDS
+
+You open Aldric's extended records to learn more about his circumstances.
+
+Beyond the usual information, you find his home address, the value of his family's property, his current debts, the name of his mother's healer, and even the amount of money he regularly sends home.
+
+You ask Aldric whether he provided this information himself.
+
+"No... I only filled in my name, age, and combat experience. Is something wrong?"
+
+You look at the records again. The information has been collected from various sources, including merchants, healers, and tax authorities.
+
+Edmund notices your confusion.
+
+"Additional information helps us understand what motivates each adventurer. Just carry on with your work."
+
+For the first time, you wonder whether the Guild really needs to know all of this.
+
+----------------------------------------------------------------------
+APPLICANT 002 — ELARA
+----------------------------------------------------------------------
+
+Age: 27
+Class: Mage
+Experience: Advanced
+Equipment: Arcane staff, spellbook
+Origin: Royal Academy of Magic
+
+Background: Once one of the most outstanding students at the Royal Academy of Magic. Expelled following a disagreement with the Academy's council. Possesses extensive knowledge of ancient magic.
+
+Unlike Aldric, Elara approaches your desk with confidence. She sets down a carefully organized collection of documents.
+
+"I'd like to register as an independent adventurer. I have no intention of joining a permanent party."
+
+Her application shows that she exceeds most of the Guild's requirements. However, her name has been marked with a red symbol.
+
+When you ask why she left the Academy, Elara looks directly into your eyes.
+
+"They wanted to use magic to observe citizens without their consent. I objected. Apparently, that made me an unsuitable student."
+
+She smiles faintly.
+
+"I hope the Guild doesn't have the same problem."
+
+CHOICE A — APPROVE APPLICATION
+
+You decide to judge Elara by her abilities rather than the disagreements of her past.
+
+After receiving her membership card, she carefully examines the terms engraved on the back.
+
+"It seems I've finally found somewhere to start again."
+
+Before leaving, Elara places a hand on her folder.
+
+"I have one small request. Information concerning the Academy should not be shared with anyone beyond those responsible for processing my application."
+
+You agree to her request.
+
+However, after she leaves, you receive a notification from the management department:
+
+"Request for restricted data access denied. Information remains Guild property."
+
+You glance toward the door Elara has just walked through, realizing that you may have made a promise you cannot keep.
+
+CHOICE B — REJECT APPLICATION
+
+You decide to reject Elara's application because of the concerns recorded in her past.
+
+She does not appear angry. Instead, she asks for a specific reason.
+
+"Do I not meet the skill requirements?"
+
+You explain that the Guild has evaluation criteria beyond combat ability.
+
+Elara falls silent before slowly gathering her documents.
+
+"Then you're no different from the Academy."
+
+Before leaving, she turns back to look at you.
+
+"An organization that claims to protect people but punishes those who ask questions. Have you ever wondered why?"
+
+Edmund walks past and notices the rejected application.
+
+"Well done. Uncooperative individuals often create more problems than the value they bring."
+
+CHOICE C — INSPECT PERSONAL RECORDS
+
+You access the confidential section of Elara's file.
+
+Documents from the Academy reveal that she once participated in a magical research project capable of analyzing human behavior through the traces of energy people leave behind.
+
+Elara demanded that the project be suspended after discovering that it was being tested on citizens without their consent.
+
+However, what surprises you most is the final line of the document:
+
+"Research ownership transferred to Adventurers' Guild."
+
+You ask Elara whether she knew the project had been transferred to the Guild.
+
+Her expression changes immediately.
+
+"What did you just say?"
+
+Before you can answer, Edmund appears and orders you to close the folder.
+
+"Those documents are outside the scope of your duties."
+
+----------------------------------------------------------------------
+APPLICANT 003 — RAVEN
+----------------------------------------------------------------------
+
+Age: Unknown
+Class: Rogue
+Experience: Advanced
+Equipment: Dagger, bow, climbing gear
+Origin: Unknown
+
+Background: No reliable information concerning real name, family, or birthplace. Has completed numerous independent quests in the frontier regions.
+
+The final applicant arrives as the sun begins to set.
+
+A figure wearing a dark cloak approaches your desk, their face completely hidden beneath a hood.
+
+You take the application and discover that almost half of the fields have been left blank.
+
+"Real name?" you ask.
+
+"Raven."
+
+"Place of birth?"
+
+"Irrelevant."
+
+"Family?"
+
+The stranger remains silent for several seconds.
+
+"I came here to take quests, not to sell the story of my life."
+
+CHOICE A — APPROVE APPLICATION
+
+You examine the records of completed quests Raven has brought. Although their personal information is incomplete, their achievements are sufficient to demonstrate their abilities.
+
+You stamp the application with your approval.
+
+Raven looks at the membership card and lets out a quiet laugh.
+
+"Interesting. I thought the Guild would never accept someone it couldn't understand."
+
+Before leaving, Raven leans toward you and speaks softly.
+
+"A piece of free advice for the new employee. Never let anyone know everything about you. Especially the people who pay you."
+
+The stranger quickly disappears into the crowd.
+
+The system immediately sends an alert to your desk:
+
+"Incomplete profile. Behavioral prediction unavailable. Manual review required."
+
+CHOICE B — REJECT APPLICATION
+
+You explain that all adventurers must provide complete personal information before they can receive a membership card.
+
+Raven does not seem surprised.
+
+"So someone can complete every quest the Guild requires, yet still be denied work simply because they refuse to talk about their past?"
+
+You repeat the regulations.
+
+Raven collects the application and walks toward the door.
+
+"Perhaps freedom is a commodity too. And this place asks too high a price for it."
+
+That evening, as you prepare to leave, you discover a small piece of paper beneath your inkpot.
+
+"Not everything needs to be known."
+
+There is no signature, but you know who left it.
+
+CHOICE C — INSPECT PERSONAL RECORDS
+
+You request that the system search for information concerning Raven.
+
+Unlike the previous two applications, the search returns almost nothing. No property, no transactions, no permanent address, no family connections.
+
+The only thing you discover is a report from the analysis department.
+
+"Subject demonstrates high resistance to behavioral prediction. Commercial value: Uncertain. Potential threat to Guild operations: Elevated."
+
+You are surprised. There is no evidence that Raven has ever committed a crime or endangered anyone.
+
+This person has been classified as a threat simply because the Guild cannot predict their behavior.
+
+When you look up, Raven is still watching you.
+
+"Found what you were looking for?"
+
+You do not know how to answer.
+
+[Implementation note: Inspect opens additional narrative information. The player must still approve or reject the application afterward.]
+
+----------------------------------------------------------------------
+PAGE 04 — QUEST ASSIGNMENT
+----------------------------------------------------------------------
+
+QUEST FILE — 047
+THE FORGOTTEN MINE
+
+Difficulty: B-Rank
+Location: Northern Mountains
+Reward: 500 Gold Coins
+Objective: Investigate the disappearance of twelve miners.
+Additional information: Unidentified activity beneath the mine. Previous rescue attempts unsuccessful.
+
+INTRODUCTION
+
+Three days later, a messenger from the northern mountains arrives at the Guild with an urgent request. Twelve miners have disappeared after entering a newly discovered tunnel.
+
+Local residents claim to have heard strange noises coming from beneath the ground at night. Some believe the miners have awakened an ancient creature.
+
+Edmund asks you to select an adventurer to undertake the quest.
+
+Based on experience, Elara and Raven are both suitable candidates. However, the Guild's official recommendation prioritizes Aldric.
+
+"But he's only a beginner," you say.
+
+Edmund places another report on your desk.
+
+"The ability to complete a quest isn't the only factor to consider. Cost, likelihood of acceptance, and personal motivation are equally important."
+
+The final decision is yours.
+
+CHOICE A — ASSIGN ALDRIC
+
+When Aldric sees the reward of five hundred gold coins, he immediately rises from his seat.
+
+"With this money, I could buy medicine for my mother for at least a year!"
+
+You try to explain that the quest is beyond his level of experience. However, Aldric repeatedly insists that he can handle it.
+
+Five days later, he is brought back to the Guild on a wagon. One of his arms is broken, and his armor has been almost completely destroyed.
+
+He managed to rescue four miners. The others remain missing.
+
+When you visit him, Aldric tries to smile.
+
+"At least I did something good, didn't I?"
+
+After deducting the costs of medical treatment and replacement equipment, he has only eighty gold coins left.
+
+Meanwhile, the Guild's report reads:
+
+"Contract fulfilled at reduced operational cost. Financial pressure remains an effective motivator."
+
+CHOICE B — ASSIGN ELARA
+
+Elara spends nearly an hour studying the map of the mine before accepting the quest.
+
+She requests additional healing potions and information about previous rescue attempts. Although Edmund is unhappy about the additional expenses, you approve her request.
+
+Three days later, Elara returns with nine surviving miners. She has discovered an ancient magical current that made the tunnels unstable.
+
+However, Elara also brings back a document proving that the owner of the mine knew about the danger beforehand but ordered the workers to continue their work anyway.
+
+"They didn't disappear because they were careless. They were sent down there for profit."
+
+She places the evidence on your desk.
+
+The Guild orders you to archive the document without making it public.
+
+The final evaluation of the quest mentions only that Elara consumed more resources than expected.
+
+CHOICE C — ASSIGN RAVEN
+
+Raven reads through the quest file and asks a single question:
+
+"Who's paying for this rescue?"
+
+You explain that the owner of the mine is funding it.
+
+Raven nods and leaves without requesting any additional equipment.
+
+Two days later, a group of miners appears at the city gates. Raven discovered a secret tunnel being used by smugglers. The miners had been captured after accidentally discovering their operation.
+
+Upon receiving the reward, Raven shares part of the money with the victims' families.
+
+However, they refuse to provide the names of those who helped them or explain how they found the secret tunnel.
+
+Edmund appears dissatisfied.
+
+"A successful quest that provides no useful data. We can't learn from what we don't know."
+
+ALTERNATIVE OUTCOME — NO ADVENTURER AVAILABLE
+
+[Condition: The player rejected all three applications on Page 03.]
+
+There are no adventurers on your list eligible to accept the quest. Edmund is forced to transfer the request to another branch.
+
+The rescue operation is delayed by four additional days. By the time the rescue team finally arrives, many of the miners have already lost their lives.
+
+You realize that choosing not to make a decision can have consequences of its own.
+
+The Guild records your working day as inefficient.
+
+[Implementation note: Only adventurers approved on Page 03 are available for assignment. If none were approved, use the alternative outcome.]
+
+----------------------------------------------------------------------
+PAGE 05 — THE MERCHANT'S PROPOSAL
+----------------------------------------------------------------------
+
+INTRODUCTION
+
+One afternoon, a man wearing a crimson cloak enters the Guild. Two bodyguards wait outside while he approaches your desk.
+
+"Valerius. Owner of the Silver Crown Trading Company."
+
+He owns numerous equipment shops, potion stores, and weapon suppliers throughout the kingdom.
+
+Valerius explains that his company often struggles to predict the needs of adventurers. Some shops have too much inventory, while others frequently run out of supplies.
+
+He wants to purchase access to the Guild's records to better understand his customers.
+
+"We simply want to provide the right product to the right person. Everyone benefits."
+
+However, the list of information he requests includes income, debts, health conditions, purchasing history, and personal ambitions.
+
+Valerius places a leather pouch on your desk.
+
+"One thousand gold coins. In exchange for information you already possess."
+
+CHOICE A — SHARE ALL RECORDS
+
+You approve the transaction. One thousand gold coins could help the Guild purchase additional equipment and finance more quests in the future.
+
+Valerius accepts the documents with a satisfied smile.
+
+Several weeks later, Silver Crown stores begin offering deals tailored to individual adventurers.
+
+At first, everything seems remarkably efficient.
+
+[If Aldric was approved on Page 03:]
+
+Aldric returns to the Guild and tells you that the price of his mother's medicine has suddenly increased. The merchant knows precisely which medicine he needs and knows that he cannot delay purchasing it.
+
+"They even offered to lend me money. How did they know I was short on gold?"
+
+[End of conditional scene.]
+
+You realize that information used to understand customers can also be used to exploit them.
+
+At the end of the month, the Guild rewards you for creating a new source of revenue.
+
+CHOICE B — LIMIT THE INFORMATION
+
+You offer to provide general statistics about adventurers' needs without revealing their identities, addresses, or personal circumstances.
+
+Valerius appears disappointed.
+
+"If I don't know who my customers are, how can I provide the most suitable offers?"
+
+You explain that he can still use aggregate data to improve his supply network and reduce excess inventory.
+
+After some negotiation, Valerius agrees to pay three hundred gold coins.
+
+Several weeks later, the shops begin stocking more equipment suitable for beginner adventurers. Prices also become more stable thanks to more accurate demand forecasting.
+
+Although the outcome benefits both sides, Edmund is still dissatisfied.
+
+"You gave up seven hundred gold coins for information that cost us practically nothing to collect."
+
+You wonder whether personal information truly has no cost to the people it belongs to.
+
+CHOICE C — REFUSE THE REQUEST
+
+You push the pouch of gold back toward Valerius.
+
+"Adventurers provide their information to join the Guild, not to become customers who are easier to exploit."
+
+His smile disappears.
+
+"You're young. Do you think commerce is something evil? Without people like me, how would adventurers obtain weapons, medicine, and food?"
+
+You stand by your decision.
+
+Valerius rises, adjusts his cloak, and walks away.
+
+"I'll speak to your superiors."
+
+The following day, Edmund informs you that your department's budget has been reduced. Several colleagues begin complaining about having to work additional hours.
+
+You know you have protected the privacy of the adventurers. However, the people around you are also bearing part of the consequences of your decision.
+
+======================================================================
+ACT III — BEHIND THE CURTAIN
+======================================================================
+
+PAGE 06 — PERFORMANCE REVIEW
+
+INTRODUCTION
+
+After a month of work, you receive a summons to Edmund's office.
+
+You assume it is simply a routine performance review. Perhaps the Guild wants to evaluate the number of applications you have processed or the quests that have been completed.
+
+However, the folder on Edmund's desk takes you by surprise.
+
+It contains your entire employment history, including the questions you have asked, the time you spent reading each application, the choices you considered, and the people toward whom you showed sympathy.
+
+CONFIDENTIAL — INTERNAL USE ONLY
+EMPLOYEE BEHAVIORAL ASSESSMENT
+
+Employee ID: 071
+Decision history: Recorded
+Emotional tendencies: Analyzed
+Personal values: Identified
+Financial motivation: Evaluated
+Future behavior: Estimated
+
+Subject remains under continuous observation.
+
+"Is this my file?"
+
+Edmund nods.
+
+"The Guild needs to understand its employees just as it understands its adventurers. It helps the organization operate more efficiently."
+
+You continue turning the pages. Some of the observations are so accurate that they make you uncomfortable.
+
+CHOICE A — ACCEPT THE EVALUATION
+
+You decide that employee evaluations are a normal part of any large organization.
+
+Edmund appears pleased with your attitude.
+
+"I knew you'd understand. The most effective employees are those who know how to adapt."
+
+He gives you a personalized guide containing recommendations for improving your productivity and decision-making abilities.
+
+Over the following days, your work does indeed become easier. Applications are organized according to your working habits. Difficult quests are often accompanied by explanations that align with your personal views.
+
+Gradually, you feel less and less inclined to consider alternatives to the system's recommendations.
+
+You feel that you are becoming a better employee.
+
+What you do not realize is that someone else is gradually deciding what it means for you to be a good employee.
+
+CHOICE B — QUESTION THE EVALUATION
+
+You ask Edmund whether employees have the right to refuse the analysis of their personal information.
+
+He puts the folder down.
+
+"You have the right to choose. But the Guild also has the right to decide who is suitable to continue working here."
+
+He explains that predicting employee behavior helps reduce errors and prevent irresponsible decisions.
+
+"Imagine if we could predict that an employee was about to make a mistake that would cost ten people their lives. Would you want us to ignore that ability simply because of privacy?"
+
+You cannot entirely dismiss his argument. However, you do not want to be judged for things you have never done.
+
+As the meeting concludes, you notice a new line appearing in your file:
+
+"Subject responds negatively to perceived loss of autonomy."
+
+Even your objections become useful information.
+
+CHOICE C — INSPECT YOUR RECORDS
+
+When Edmund leaves the room to answer a call from the Guildmaster, you quickly open the documents beneath the folder.
+
+You discover a prediction prepared on the very first day you entered the Guild.
+
+The prediction describes how likely you are to accept or reject certain requests, the level of empathy you show toward people in difficult circumstances, and the likelihood that you will challenge regulations in the future.
+
+More disturbingly, several predictions have been annotated:
+
+"Confirmed."
+
+"Behavior successfully influenced."
+
+"Further testing required."
+
+You see the names of Aldric, Elara, Raven, and Valerius in the reference section.
+
+A thought crosses your mind.
+
+Were the situations you experienced merely a series of coincidences, or had the Guild deliberately arranged them to learn more about you?
+
+Edmund's footsteps echo through the corridor.
+
+You quickly close the folder.
+
+----------------------------------------------------------------------
+PAGE 07 — THE ORACLE
+----------------------------------------------------------------------
+
+INTRODUCTION
+
+One evening, Edmund leads you into the basement of the Guild's headquarters. You have never been permitted to enter this area before.
+
+After passing through several doors protected by magic, you step into an enormous chamber.
+
+At its center stands a gigantic crystal sphere, surrounded by rotating metal rings. Thousands of magical symbols appear and disappear across its surface.
+
+"This is the Oracle," Edmund explains.
+
+The device collects and analyzes information from across the kingdom, from the smallest transactions in local shops to the quest history of every adventurer.
+
+"At first, we only wanted to predict what people would do. But after years of research, we discovered that prediction alone wasn't enough."
+
+He places a quest file on the control desk.
+
+A convoy carrying food supplies needs to be escorted through a dangerous region. However, very few adventurers are willing to accept the quest.
+
+"Today, you'll learn how to change their decisions."
+
+CHOICE A — STANDARD REWARD
+
+You decide to offer the same reward and provide complete information about the risks to every adventurer.
+
+The Oracle predicts that only around 42 percent of the candidates will accept.
+
+Edmund shakes his head.
+
+"Not enough. If that convoy doesn't reach the frontier, hundreds of people could face food shortages."
+
+You stand by your decision, believing that the people undertaking the quest should have the right to choose based on accurate information.
+
+Ultimately, the Guild must delay the convoy until enough volunteers have been found. Some of the supplies spoil, but the escort completes the quest without casualties.
+
+The adventurers return satisfied that they have been treated fairly.
+
+The Oracle evaluates your approach as economically inefficient.
+
+Edmund looks at the results and asks:
+
+"If someone's freedom to choose causes hundreds of others to suffer one day, will you still defend it?"
+
+CHOICE B — PERSONALIZED INCENTIVES
+
+You allow the Oracle to analyze the needs of each adventurer and offer them different rewards.
+
+Those struggling financially are offered more gold. Those seeking fame are promised opportunities for promotion. Those who enjoy exploration are given information about ancient ruins along the route.
+
+The acceptance rate increases considerably.
+
+The convoy departs on schedule, and the quest is completed successfully.
+
+However, when the adventurers speak to one another, they discover that each person received different terms for the same work.
+
+Some feel they have been treated unfairly. Others argue that the Guild is simply offering people what they genuinely need.
+
+The Oracle continues collecting these reactions to improve its future predictions.
+
+You begin to wonder: if an offer is designed so perfectly that someone cannot bring themselves to refuse it, are they still genuinely free to choose?
+
+CHOICE C — EXPLOIT THEIR WEAKNESSES
+
+You allow the Oracle to use vulnerabilities found in personal records to increase the likelihood that adventurers will accept the quest.
+
+The system sends personalized notifications to each adventurer.
+
+Those in debt are reminded of approaching payment deadlines. Those with lower ranks are warned that they may lose opportunities for promotion. Those supporting families are told that this is a rare opportunity to secure an income for the coming months.
+
+The acceptance rate reaches 96 percent.
+
+Edmund claps his hands in satisfaction.
+
+"Excellent. We haven't forced anyone to do anything, yet we've still achieved the result we wanted."
+
+The quest is completed on time. However, several adventurers return injured, including some who lacked the experience required for the mission.
+
+The report praises your efficiency.
+
+As you look through the list of injured adventurers, you realize that the system has never measured success in the same way that human beings do.
+
+----------------------------------------------------------------------
+PAGE 08 — THE RESTRICTED ARCHIVE
+----------------------------------------------------------------------
+
+INTRODUCTION
+
+It is nearly midnight. Most employees have already left the Guild, and you are the only one remaining to complete the final records of the day.
+
+While searching for an old report, you notice an unlocked filing cabinet. Inside are documents bearing the seals of the Crown, the Silver Crown Trading Company, and several organizations you have never heard of.
+
+You take out a contract.
+
+The Guild is not merely selling information about adventurers. It is selling the ability to predict and influence human behavior.
+
+Merchants purchase information to determine prices. Nobles use predictions to identify individuals likely to oppose them. Mercenary organizations purchase lists of people most likely to accept dangerous quests.
+
+Some quests have even been created not because they are genuinely necessary, but because the Guild wants to observe the reactions of the people assigned to them.
+
+You continue turning the pages until you discover a folder bearing a familiar identification number.
+
+071 — BEHAVIORAL DEVELOPMENT EXPERIMENT
+
+Outside in the corridor, the footsteps of a guard are getting closer.
+
+CHOICE A — CLOSE THE ARCHIVE
+
+You return everything to its original position and lock the cabinet.
+
+What is happening within the Guild goes far beyond the responsibilities of an ordinary employee. You do not have enough power to confront the Crown, the nobility, or the wealthiest merchants in the kingdom.
+
+Besides, you need this job.
+
+The following morning, you continue registering new adventurers. A young applicant approaches your desk, excitedly explaining that he wants to become a hero to help support his family.
+
+You look at him and remember Aldric.
+
+As you pick up your stamp, you know that every approved application will become a new source of information for the Oracle.
+
+For a moment, you want to explain what you discovered to the young applicant.
+
+But in the end, you simply smile.
+
+"Welcome to the Guild."
+
+CHOICE B — READ THE DOCUMENTS
+
+You decide to learn the truth, despite knowing that doing so could cost you your job.
+
+The documents reveal that the Oracle was originally developed to minimize casualties during quests. In its early years, the system genuinely saved many lives.
+
+However, when the Guild discovered that its predictions could generate profit, the project's purpose gradually changed.
+
+People considered easy to influence became more commercially valuable. Those whose behavior could not be predicted were classified as risks.
+
+Finally, you open the folder marked 071.
+
+Inside are assessments of your own behavior, along with recommendations for making you more accepting of the system.
+
+A note appears at the bottom of the page:
+
+"Moral resistance may be reduced through professional recognition, financial incentives, and gradual exposure."
+
+You close the folder. Your months of employment at the Guild suddenly take on an entirely different meaning.
+
+CHOICE C — COPY THE EVIDENCE
+
+You take out several blank sheets of paper and begin copying the most important information.
+
+Contracts concerning the sale of data, lists of quests created to test behavior, and documents proving that the Guild is manipulating adventurers.
+
+You cannot remove the entire collection without being discovered, so you select only the evidence most capable of demonstrating what is happening.
+
+As the footsteps draw closer, you hide the copies inside your coat.
+
+A guard opens the door.
+
+"You're still working?"
+
+You explain that you are finishing some outstanding reports.
+
+The guard looks around the room before asking you to go home.
+
+You leave the Guild's headquarters carrying documents that could change the entire kingdom.
+
+However, you fail to notice the small crystal glowing above the archive door.
+
+The Oracle has detected unusual behavior.
+
+SPECIAL OUTCOME — EVIDENCE ACQUIRED
+
+----------------------------------------------------------------------
+PAGE 09 — THE GUILDMASTER'S OFFER
+----------------------------------------------------------------------
+
+INTRODUCTION
+
+The following morning, a letter is waiting on your desk.
+
+"Employee No. 071,
+
+Your presence is requested at the Guildmaster's office.
+
+Attendance is mandatory."
+
+You are escorted to the highest floor of the Guild's headquarters. Through the enormous windows, you can see almost the entire capital.
+
+The Guildmaster, an elderly man named Alaric, stands beside the window. He has led the Guild for more than thirty years and is considered by many to be one of the most influential individuals in the kingdom.
+
+"You know, before the Guild established its current system, nearly a third of all adventurers didn't survive their first year."
+
+He places several reports concerning the kingdom's development on his desk.
+
+Mortality rates have declined. The economy has grown. Many dangerous regions have become safer.
+
+"All of this comes at a price."
+
+You ask whether that price is human freedom.
+
+The Guildmaster smiles.
+
+"People are always influenced by circumstances, money, family, and fear. We don't create those vulnerabilities. We simply understand how to use them."
+
+He places a new contract on the desk.
+
+It offers three times your current salary, a position in the management department, and access to systems that most employees do not even know exist.
+
+"I don't want someone like you to spend the rest of your life behind a registration desk. You could help us build a better future."
+
+CHOICE A — ACCEPT THE PROMOTION
+
+You look down at the contract.
+
+With this new position, you would earn enough to live comfortably without worrying about your future. More importantly, you would have genuine authority to participate in the Guild's major decisions.
+
+You tell yourself that if this system cannot disappear, perhaps it would be better for it to be managed by someone responsible.
+
+You sign your name.
+
+The Guildmaster rises and shakes your hand.
+
+"I knew you'd make the right decision."
+
+He gives you a golden badge to replace your old bronze one.
+
+As you leave his office, you notice a group of new employees being instructed to sign their contracts downstairs.
+
+You realize that only a few months ago, you were one of them.
+
+Now, you will be the person deciding what they are allowed to know.
+
+CHOICE B — NEGOTIATE FOR REFORM
+
+You do not immediately sign the contract.
+
+Instead, you present several conditions: adventurers must be informed of what information is being collected, they must have the right to refuse the use of their personal data, and they must be given complete information before accepting quests.
+
+The Guildmaster listens in silence.
+
+"You want to change a system that took thirty years to build with a handful of new regulations?"
+
+You respond that if the Guild truly exists for the benefit of humanity, such changes should not pose a problem.
+
+After a lengthy negotiation, he agrees to implement several of the new regulations at your branch.
+
+However, the Oracle will continue operating, and many records will remain the property of the Guild.
+
+You accept the compromise, hoping that small changes today may lead to greater changes tomorrow.
+
+But you also understand that the system is permitting you to reform it only within the boundaries it has established for you.
+
+CHOICE C — REFUSE THE OFFER
+
+You push the contract back toward the Guildmaster.
+
+"I don't believe that understanding someone gives us the right to make decisions for them."
+
+The Guildmaster does not appear angry. He simply returns to the window.
+
+"You think you're protecting freedom. But remember, the people out there still need food, work, and security. Ideals cannot replace those things."
+
+You acknowledge that the Guild has brought many benefits to the kingdom. However, that does not mean every method it uses can be justified.
+
+He remains silent for a long moment.
+
+"A shame. I genuinely thought you could become someone important."
+
+You are instructed to surrender your access to confidential records and return to your desk.
+
+Before leaving his office, you hear the Guildmaster say:
+
+"I hope you understand the consequences of your decision."
+
+For the first time since joining the Guild, you do not know whether you will still have a job tomorrow.
+
+======================================================================
+ACT IV — THE PRICE OF A DECISION
+======================================================================
+
+PAGE 10 — THE FINAL REPORT
+
+INTRODUCTION
+
+The following day, you arrive at the Guild earlier than usual.
+
+Your desk beside the window is still there. The inkpot, the quill, and the folders remain exactly where they were on your first day of work.
+
+Yet something has changed.
+
+You no longer see these files as lifeless pieces of paper. Behind each name is a person, with dreams, fears, and stories you may never fully understand.
+
+You remember Aldric, who only wanted to save his mother.
+
+You remember Elara, who lost her career because she asked questions.
+
+You remember Raven, who refused to sacrifice privacy in exchange for a job.
+
+You also remember the words of Edmund and the Guildmaster. The Guild is not entirely evil. It has saved many lives, created jobs, and helped the kingdom become more stable.
+
+But are those benefits enough to justify what it is doing?
+
+Your final report lies on the desk before you.
+
+ADVENTURERS' GUILD — FINAL ASSESSMENT
+EMPLOYEE NO. 071
+
+[Example report. Values are illustrative and should change according to the player's choices.]
+
+Human Welfare: 76%
+Guild Profit: 42%
+Institutional Loyalty: 28%
+Personal Independence: 84%
+
+FINAL DECISION REQUIRED.
+
+CHOICE A — MAINTAIN THE SYSTEM
+CHOICE B — REFORM THE SYSTEM
+CHOICE C — EXPOSE THE SYSTEM
+
+[The ending depends on the player's final decision and the choices made on Pages 03–09.]
+
+----------------------------------------------------------------------
+ENDING I — THE ARCHITECT OF CONTROL
+----------------------------------------------------------------------
+
+Condition: Maintain the System + High Guild Loyalty
+
+Ten years have passed since the day you received your first bronze badge.
+
+The Adventurers' Guild is no longer merely an organization responsible for distributing quests. Under your leadership and that of the Guildmaster, it has become one of the most powerful institutions in Aetheria.
+
+The Oracle has been installed in every major city. Merchants can predict the needs of their customers, the Crown can detect signs of unrest, and adventurers are assigned quests with unprecedented efficiency.
+
+Mortality rates have fallen to their lowest level in the Guild's history.
+
+You have become a member of the governing council, respected by citizens for your contributions.
+
+One day, a young employee enters your office and asks why the Guild needs to know so much about people.
+
+You look at the young employee, remembering yourself many years ago.
+
+"If we understand people better, we can protect them better."
+
+The employee nods and leaves.
+
+You return to the Oracle's report. Thousands of human decisions are being predicted before the people themselves have even had the opportunity to make them.
+
+The kingdom is more prosperous than ever before.
+
+Yet in a world where every behavior can be predicted and adjusted, the concept of freedom is gradually losing its meaning.
+
+"You built a better kingdom. But who did you build it for?"
+
+----------------------------------------------------------------------
+ENDING II — THE REFORMER
+----------------------------------------------------------------------
+
+Condition: Reform the System
+
+The following years are far from easy.
+
+You face opposition from merchants, senior administrators, and even colleagues who once worked beside you.
+
+Many argue that your new regulations will make the Guild less competitive. Several merchants decide to terminate their contracts, while some branches refuse to adopt your reforms.
+
+Nevertheless, you continue.
+
+Adventurers gradually gain the right to inspect the information the Guild stores about them. Data unrelated to their work is removed. Dangerous quests must disclose their risks before being assigned.
+
+The Guild earns less money, but the trust of its members is slowly restored.
+
+One afternoon, Elara comes to see you. She brings a proposal outlining how magic could be used to protect personal information rather than monitor people.
+
+"I didn't think this place could change. Perhaps I underestimated you."
+
+The Oracle still exists. The Guild continues collecting and analyzing information. You have not been able to eliminate every problem you once opposed.
+
+But at least people are no longer viewed solely as sources of exploitable data.
+
+You did not create a perfect system.
+
+You created a system capable of becoming better.
+
+"The world was not changed in a single day. But someone had to begin."
+
+----------------------------------------------------------------------
+ENDING III — THE WHISTLEBLOWER
+----------------------------------------------------------------------
+
+Condition: Expose the System + Evidence Acquired
+
+You know that you cannot defeat the Guild with power or money.
+
+So you decide to use the one thing the Guild has always valued above everything else.
+
+Information.
+
+You send copies of the confidential documents to printing houses, independent branches, and groups of adventurers throughout the capital. Within days, the secrets the Guild has concealed for years become the subject of conversation in every tavern and public square.
+
+Many adventurers discover that their debts, family circumstances, and dreams have been bought and sold like commodities.
+
+Protests begin.
+
+The Guildmaster denies the accusations, arguing that the system was developed for the common good of the kingdom. However, the documents you released are sufficient to force the Crown to open an investigation.
+
+You are dismissed from your position and lose access to every branch of the Guild.
+
+One evening, as you prepare to leave the city, you receive a letter with no sender's name.
+
+"Some people spend their entire lives trying to become heroes. Others become heroes simply by refusing to do something wrong."
+
+Inside the letter is your bronze badge.
+
+The Guild still exists, but those it once reduced to data finally have a voice in determining the organization's future.
+
+"You lost your place in the Guild. But you found your place among the people."
+
+----------------------------------------------------------------------
+ENDING IV — THE FORGOTTEN CLERK
+----------------------------------------------------------------------
+
+Condition: Expose the System + No Evidence
+
+You decide to speak out about what you know.
+
+You tell people about the Oracle, the personal records being collected, and the quests designed to manipulate the behavior of adventurers.
+
+At first, many are interested in your story. However, when you are asked to provide evidence, you cannot produce any documents.
+
+The Guild quickly releases an official statement.
+
+"A former employee has made several misleading accusations following an internal performance review."
+
+Colleagues who were once close to you begin avoiding you. Some believe your story but are unwilling to risk losing their jobs by becoming involved.
+
+You are dismissed and struggle to find new employment.
+
+Several months later, you return to the area surrounding the Guild's headquarters.
+
+Through a window, you see a young employee sitting at your former desk. Edmund stands beside the employee, handing over a bronze badge.
+
+You want to walk inside and warn the newcomer.
+
+But you know that you would simply be a stranger telling an unbelievable story.
+
+You turn away and continue walking.
+
+Inside the Guild, a new file is opened.
+
+"Junior Clerk — No. 072."
+
+"The clerk changes. The system remains."
+
+----------------------------------------------------------------------
+ENDING V — THE PREDICTED REBEL
+----------------------------------------------------------------------
+
+Condition: Maintain the System + Low Guild Loyalty
+
+Despite having opposed many of the Guild's regulations, you ultimately decide to stay.
+
+You believe that you can better protect adventurers by continuing to work here rather than allowing your position to fall into the hands of someone who obeys the system without question.
+
+The Guildmaster accepts your decision.
+
+Several weeks later, you are invited to visit the Oracle and see the results of a new study.
+
+Across the surface of the crystal sphere appears your entire employment history.
+
+The records you inspected. The requests you refused. The conversations that made you uncomfortable. Even the moments when you believed you were resisting the Guild.
+
+The Guildmaster explains that employees who consistently follow regulations provide little new information.
+
+It is those who constantly ask questions who help the Oracle understand the limits of power and discover ways of overcoming human resistance.
+
+"You've helped us understand people like you."
+
+You look at the final result.
+
+"Predicted outcome: Continued employment."
+
+This prediction was generated several weeks before you made your final decision.
+
+You no longer know whether you stayed because it was genuinely your own choice, or because the system gradually convinced you that it was the best option.
+
+"Even your resistance became their data."
+
+======================================================================
+EPILOGUE — THE PLAYER'S PROFILE
+======================================================================
+
+[This sequence appears after every ending.]
+
+After the player finishes reading the ending, the screen gradually fades to black. The background music stops.
+
+A line of text appears:
+
+"Generating final behavioral report..."
+
+Instead of displaying records concerning the adventurers or the Clerk, the Guild begins displaying information concerning the player themselves.
+
+THE ORACLE — EXPERIMENT COMPLETE
+
+SUBJECT PROFILE
+SIMULATED BEHAVIORAL ANALYSIS
+
+Subject: The Viewer
+Decision History: Recorded
+Response Patterns: Analyzed
+Moral Preferences: Identified
+Economic Priorities: Evaluated
+Behavioral Profile: Generated
+Observation Status: Complete
+
+"Did you make your own decisions?"
+
+"Or did we simply provide the circumstances necessary to make you choose what we wanted?"
+
+"You thought you were collecting their data."
+
+"We were collecting yours."
+
+THANK YOU FOR YOUR SERVICE.
+THE GUILD REGISTRY
+
+The player is left with a single button:
+
+RETURN TO THE BEGINNING
+
+When the player presses the button, the website returns to Page 01. A new employee enters the Guild, and the cycle begins again.
+
+======================================================================
+APPENDIX — NARRATIVE AND IMPLEMENTATION NOTES
+======================================================================
+
+CHARACTER THEMES
+
+Aldric — Economic Vulnerability
+Desperation makes people easier to manipulate.
+
+Elara — Knowledge and Resistance
+She understands the system but is punished for challenging it.
+
+Raven — Privacy and Freedom
+A person whose behavior cannot be predicted becomes a threat to the system.
+
+Valerius — Surveillance Capitalism
+He turns personal information into commercial profit.
+
+Edmund — Institutional Obedience
+He believes he is doing the right thing by following the system.
+
+Alaric — Instrumentarian Power
+He believes behavioral control is a necessary price for prosperity.
+
+The Clerk — The Individual
+The player is torn between morality, personal interests, and social responsibility.
+
+NARRATIVE PACING
+
+Act I, Pages 01–02: Introduction — curiosity and exploration of the world.
+Act II, Pages 03–05: Attachment — emotional connections with characters and emerging suspicion.
+Act III, Pages 06–09: Revelation — discovery of the truth and moral conflict.
+Act IV, Page 10: Consequences — outcomes, endings, and the final revelation.
+
+IMPLEMENTATION NOTES
+
+1. If an applicant was rejected on Page 03, adjust later scenes and dialogue to reflect that decision. References to them should not imply that they became Guild members unless they were approved.
+2. Inspect choices reveal additional narrative information and return the player to the Approve or Reject decision.
+3. Do not display moral scores immediately after each decision. This encourages players to choose according to their own judgment rather than trying to achieve a predetermined good ending.
+4. The epilogue's player profile should be based on in-game decisions stored locally. No real personal information needs to be collected. The report is a fictional simulation, not a validated psychological assessment.
+5. Story windows may present the narrative one paragraph at a time with a typewriter effect, together with Next and Skip controls.
+6. Ending conditions are narrative rules; exact numerical thresholds for High and Low Guild Loyalty still need to be defined in the website's code.
+
+CENTRAL QUESTION
+
+If someone knows you well enough to predict every decision you make, and has the power to influence those decisions, are your choices still truly yours?
+
+END OF SCRIPT
