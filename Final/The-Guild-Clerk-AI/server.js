@@ -201,11 +201,19 @@ app.post("/api/overseer", async (req, res, next) => {
 
 // Start a new game session
 
-app.post("/api/game/start", async (req, res, next) => {
 
+app.post("/api/game/start", async (req, res, next) => {
     try {
 
-        const game = await startGame();
+        const { mode = "C" } = req.body || {};
+
+        if (!["A", "B", "C"].includes(mode)) {
+            return res.status(400).json({
+                error: "Experiment mode must be A, B or C."
+            });
+        }
+
+        const game = await startGame(mode);
 
         res.json({
             success: true,
@@ -215,6 +223,7 @@ app.post("/api/game/start", async (req, res, next) => {
     } catch (error) {
 
         next(error);
+
     }
 });
 
