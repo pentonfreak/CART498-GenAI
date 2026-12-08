@@ -1,0 +1,458 @@
+
+// The Guild Clerk - AI Edition
+// Dynamic Gameplay Controller
+
+
+// ========================================
+// 1. GAME CONFIGURATION
+// ========================================
+
+const params = new URLSearchParams(
+    window.location.search
+);
+
+const requestedMode = params.get("mode");
+
+const mode = ["A", "B", "C"].includes(requestedMode)
+    ? requestedMode
+    : "C";
+
+let game = null;
+let busy = false;
+let retryAction = null;
+
+const romanNumbers = ["I", "II", "III"];
+
+
+// ========================================
+// 2. DOM ELEMENTS
+// ========================================
+
+const $ = id => document.getElementById(id);
+
+const elements = {
+
+    title: $("story-title"),
+    location: $("story-location"),
+    situation: $("story-situation"),
+
+    npcName: $("npc-name"),
+    npcRole: $("npc-role"),
+    dialogue: $("npc-dialogue"),
+
+    choices: $("choice-list"),
+
+    loading: $("loading-message"),
+    error: $("error-message"),
+
+    retry: $("retry-button"),
+
+    narrativePanel: $("narrative-panel"),
+    npcPanel: $("npc-panel"),
+    choicePanel: $("choice-panel"),
+
+    chapter: $("chapter-number"),
+    chapterIndex: $("chapter-index"),
+
+    playerName: $("player-name"),
+    playerRole: $("player-role"),
+    playerGold: $("player-gold"),
+
+    records: $("record-count"),
+    roundStatus: $("round-status"),
+    modeStatus: $("mode-status"),
+    gameStatus: $("game-status"),
+    serverStatus: $("server-status"),
+    notice: $("guild-notice")
+};
+
+
+// ========================================
+// 3. API COMMUNICATION
+// ========================================
+
+async function requestAPI(endpoint, data) {
+
+    const response = await fetch(endpoint, {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify(data)
+
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+
+        throw new Error(
+            result.error || "The Guild server failed."
+        );
+
+    }
+
+    return result;
+}
+
+
+// ========================================
+// 4. LOADING AND ERROR STATES
+// ========================================
+
+function setLoading(active, message = "") {
+
+    busy = active;
+
+    elements.loading.hidden = !active;
+    elements.loading.textContent = message;
+
+    elements.gameStatus.textContent =
+        active ? "Processing" : "Active";
+
+    elements.choices
+        .querySelectorAll("button")
+        .forEach(button => {
+
+            button.disabled = active;
+
+        });
+}
+
+function clearError() {
+
+    elements.error.hidden = true;
+    elements.retry.hidden = true;
+    retryAction = null;
+}
+
+function showError(error, action) {
+
+    elements.error.hidden = false;
+
+    elements.error.textContent = error.message;
+
+    elements.gameStatus.textContent = "Interrupted";
+
+    retryAction = action;
+    elements.retry.hidden = !action;
+
+    console.error(error);
+}
+
+elements.retry.addEventListener("click", () => {
+
+    if (!busy && retryAction) {
+        retryAction();
+    }
+
+});
+
+
+// ========================================
+// 5. CHAPTER INDEX
+// ========================================
+
+function renderChapters() {
+
+    elements.chapterIndex.replaceChildren();
+
+    for (
+        let i = 1;
+        i <= game.maxRounds;
+        i++
+    ) {
+
+        const chapter = document.createElement("div");
+
+        chapter.className = "chapter";
+
+        const number = document.createElement("span");
+
+        number.textContent = romanNumbers[i - 1] || i;
+
+        const label = document.createElement("small");
+
+        if (i < game.round) {
+
+            label.textContent = "Completed";
+
+        } else if (i === game.round) {
+
+            label.textContent = "Current Assignment";
+
+            chapter.setAttribute(
+                "aria-current",
+                "page"
+            );
+
+        } else {
+
+            label.textContent = "Locked";
+
+            chapter.setAttribute(
+                "aria-disabled",
+                "true"
+            );
+        }
+
+        chapter.append(number, label);
+
+        elements.chapterIndex.appendChild(chapter);
+    }
+
+    const finalChapter = document.createElement("div");
+
+    finalChapter.className = "chapter";
+
+    finalChapter.textContent = "IV — The Final Report";
+
+    elements.chapterIndex.appendChild(finalChapter);
+}
+
+
+// ========================================
+// 6. RENDER AI NARRATIVE
+// ========================================
+
+function renderNarrative() {
+
+    const narrative = game.situation;
+
+    // Remove basic Markdown bold formatting
+
+    const cleaned = narrative.replace(/\*\*/g, "");
+
+    // Extract title and location
+
+    const title = cleaned.match(
+        /^Title:\s*(.+)$/im
+    );
+
+    const location = cleaned.match(
+        /^Location:\s*(.+)$/im
+    );
+
+    elements.title.textContent =
+        title ? title[1].trim() : "Guild Assignment";
+
+    elements.location.textContent =
+        location ? location[1].trim() : "";
+
+    // Remove title and location from main narrative
+
+    const story = cleaned
+        .replace(/^Title:.*$/im, "")
+        .replace(/^Location:.*$/im, "")
+        .trim();
+
+    elements.situation.textContent = story;
+
+    elements.narrativePanel.hidden = false;
+}
+
+
+// ========================================
+// 7. RENDER NPC AND PLAYER CHOICES
+// ========================================
+
+function renderNPC() {
+
+    elements.npcName.textContent = game.npc.name;
+
+    elements.npcRole.textContent = game.npc.role;
+
+    elements.dialogue.textContent = game.dialogue;
+
+    elements.npcPanel.hidden = false;
+}
+
+function renderChoices() {
+
+    elements.choices.replaceChildren();
+
+    game.choices.forEach(choice => {
+
+        const button = document.createElement("button");
+
+        button.className = "story-button";
+
+        button.type = "button";
+
+        button.textContent =
+            `${choice.id}. ${choice.text}`;
+
+        button.addEventListener("click", () => {
+
+            submitChoice(choice.id);
+
+        });
+
+        elements.choices.appendChild(button);
+
+    });
+
+    elements.choicePanel.hidden = false;
+}
+
+
+// ========================================
+// 8. UPDATE INTERFACE
+// ========================================
+
+function renderGame() {
+
+    elements.playerName.textContent = game.player.name;
+
+    elements.playerRole.textContent = game.player.role;
+
+    elements.playerGold.textContent = game.player.gold;
+
+    elements.records.textContent = game.round - 1;
+
+    elements.chapter.textContent =
+        `Chapter ${romanNumbers[game.round - 1]}`;
+
+    elements.roundStatus.textContent =
+        `${game.round} / ${game.maxRounds}`;
+
+    elements.modeStatus.textContent =
+        game.experimentMode;
+
+    elements.serverStatus.textContent = "Guild Online";
+
+    elements.notice.textContent =
+        "Your current assignment requires a decision.";
+
+    renderChapters();
+
+    renderNarrative();
+
+    renderNPC();
+
+    renderChoices();
+
+    $("story-content").scrollTop = 0;
+}
+
+
+// ========================================
+// 9. START A NEW GAME
+// ========================================
+
+async function startGame() {
+
+    if (busy) return;
+
+    clearError();
+
+    setLoading(
+        true,
+        "The Guild is preparing your first assignment..."
+    );
+
+    try {
+
+        game = await requestAPI(
+            "/api/game/start",
+            { mode }
+        );
+
+        renderGame();
+
+        setLoading(false);
+
+    } catch (error) {
+
+        setLoading(false);
+
+        showError(error, startGame);
+    }
+}
+
+
+// ========================================
+// 10. PROCESS PLAYER DECISION
+// ========================================
+
+async function submitChoice(choiceId) {
+
+    if (busy || !game) return;
+
+    clearError();
+
+    setLoading(
+        true,
+        "Your decision is being processed by the Guild..."
+    );
+
+    try {
+
+        game = await requestAPI(
+            "/api/game/choose",
+            {
+                sessionId: game.sessionId,
+                choiceId,
+                round: game.round
+            }
+        );
+
+        if (game.status === "completed") {
+
+            openEnding();
+
+            return;
+        }
+
+        renderGame();
+
+        setLoading(false);
+
+    } catch (error) {
+
+        setLoading(false);
+
+        showError(
+            error,
+            () => submitChoice(choiceId)
+        );
+    }
+}
+
+
+// ========================================
+// 11. TRANSITION TO ENDING
+// ========================================
+
+function openEnding() {
+
+    try {
+
+        sessionStorage.setItem(
+            "guild-ending",
+            JSON.stringify(game)
+        );
+
+        window.location.href = "ending.html";
+
+    } catch (error) {
+
+        setLoading(false);
+
+        elements.choicePanel.hidden = true;
+
+        showError(error, openEnding);
+    }
+}
+
+
+// ========================================
+// 12. INITIALIZE
+// ========================================
+
+elements.modeStatus.textContent = mode;
+
+startGame();

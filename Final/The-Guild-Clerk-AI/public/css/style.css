@@ -635,3 +635,74 @@ footer {
     background-color: var(--panel);
     color: var(--cream);
 }
+
+
+/* Dynamic AI Gameplay */
+
+[hidden] {
+    display: none !important;
+}
+
+#story-situation {
+    white-space: pre-wrap;
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+#story-location {
+    color: var(--gold);
+    font-style: italic;
+}
+
+#npc-role {
+    color: var(--dim);
+}
+
+#loading-message {
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px solid var(--line);
+    color: var(--gold);
+
+    animation: guild-loading 1.5s infinite;
+}
+
+#error-message {
+    padding: 12px;
+    border: 1px solid var(--danger);
+    color: var(--danger);
+    overflow-wrap: anywhere;
+}
+
+#choice-list button {
+    line-height: 1.5;
+    transition:
+        background-color 200ms ease,
+        transform 200ms ease;
+}
+
+#choice-list button:hover:not(:disabled) {
+    transform: translateX(3px);
+}
+
+@keyframes guild-loading {
+
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #loading-message {
+        animation: none;
+    }
+
+    #choice-list button {
+        transition: none;
+    }
+}
