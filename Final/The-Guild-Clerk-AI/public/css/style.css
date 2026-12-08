@@ -706,3 +706,95 @@ footer {
         transition: none;
     }
 }
+
+
+
+/* ========================================
+   CART 498 - FINAL REPORT
+   ======================================== */
+
+#ending-narrative {
+    white-space: pre-wrap;
+    line-height: 1.7;
+}
+
+#ending-artwork {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 16px 0;
+    border: 1px solid var(--gold);
+}
+
+#image-status {
+    color: var(--dim);
+    font-style: italic;
+}
+
+#ending-error {
+    color: var(--danger);
+    padding: 12px;
+    border: 1px solid var(--danger);
+}
+
+.profile-row {
+    margin: 14px 0;
+}
+
+.profile-label {
+    margin-bottom: 6px;
+    color: var(--gold);
+}
+
+.profile-track {
+    height: 9px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background-color: var(--ink);
+}
+
+.profile-bar {
+    height: 100%;
+    background-color: var(--gold);
+    animation: reveal-profile 1s ease;
+}
+
+.decision-record {
+    padding: 12px;
+    margin: 14px 0;
+    border: 1px solid var(--line);
+}
+
+.decision-record p {
+    overflow-wrap: anywhere;
+}
+
+#surveillance-report {
+    margin-top: 20px;
+}
+
+#reveal-report {
+    letter-spacing: 0.04em;
+}
+
+a.story-button {
+    text-decoration: none;
+}
+
+@keyframes reveal-profile {
+    from {
+        transform: scaleX(0);
+        transform-origin: left;
+    }
+
+    to {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-bar {
+        animation: none;
+    }
+}
