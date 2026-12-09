@@ -90,7 +90,8 @@ state.maxRounds = 3;
 
     const npc = await generateNPC(
         narrator.content,
-        npcContext
+        npcContext,
+        { reasoningEffort: "default" } // Preserve original research configuration.
     );
 
 

@@ -13,7 +13,9 @@ const systemPrompt = fs.readFileSync(
     "utf-8"
 );
 
-async function generateNPC(situation, worldState = {}) {
+async function generateNPC(situation, worldState = {}, options = {}) {
+    const reasoningEffort = options.reasoningEffort ??
+        (process.env.NPC_REASONING_EFFORT?.trim().toLowerCase() || "default");
 
     const userPrompt = `
 Current situation from the Narrator:
@@ -36,7 +38,8 @@ Return only valid JSON.
         systemPrompt: systemPrompt,
         userPrompt: userPrompt,
         temperature: 0.8,
-        maxTokens: 2500
+        maxTokens: 2500,
+        reasoningEffort
     });
 
     const cleanedContent = result.content
@@ -44,12 +47,20 @@ Return only valid JSON.
         .replace(/^```(?:json)?\s*/i, "")
         .replace(/\s*```$/, "");
 
+    // Keep usage and latency even if the model produces invalid JSON.
+    function invalidNPC(message) {
+        return Object.assign(new Error(message), {
+            performance: result.performance,
+            output: result.content
+        });
+    }
+
     let parsedContent;
 
     try {
         parsedContent = JSON.parse(cleanedContent);
     } catch {
-        throw new Error("NPC Manager returned invalid JSON.");
+        throw invalidNPC("NPC Manager returned invalid JSON.");
     }
 
     // Validate the generated content
@@ -65,7 +76,7 @@ Return only valid JSON.
             choice.text.trim().length > 0
         )
     ) {
-        throw new Error("Invalid NPC response structure.");
+        throw invalidNPC("Invalid NPC response structure.");
     }
 
     return {

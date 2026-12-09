@@ -12,8 +12,12 @@ async function generateCompletion({
     systemPrompt,
     userPrompt,
     temperature = 0.8,
-    maxTokens = 1000
+    maxTokens = 1000,
+    reasoningEffort = "default"
 }) {
+    if (!["default", "minimal", "low", "medium", "high"].includes(reasoningEffort)) {
+        throw new Error("Invalid reasoning effort.");
+    }
     const apiKey = process.env.OPENROUTER_API_KEY;
 
     if (!apiKey) {
@@ -39,7 +43,11 @@ async function generateCompletion({
                     { role: "user", content: userPrompt }
                 ],
                 temperature: temperature,
-                max_tokens: maxTokens
+                max_tokens: maxTokens,
+                ...(reasoningEffort === "default" ? {} : {
+                    reasoning: { effort: reasoningEffort },
+                    provider: { require_parameters: true }
+                })
             }),
             signal: AbortSignal.timeout(60000)
         });
@@ -61,7 +69,7 @@ async function generateCompletion({
 
         status = "success";
         const metrics = buildMetrics({
-            agent, model, data, startedAt, status, httpStatus
+            agent, model, data, startedAt, status, httpStatus, reasoningEffort
         });
 
         console.log("[PERFORMANCE]", JSON.stringify(metrics));
@@ -74,22 +82,24 @@ async function generateCompletion({
         };
     } catch (error) {
         const metrics = buildMetrics({
-            agent, model, data, startedAt, status, httpStatus
+            agent, model, data, startedAt, status, httpStatus, reasoningEffort
         });
         // Do not log API keys, prompts, or raw provider responses.
         console.log("[PERFORMANCE]", JSON.stringify(metrics));
+        error.performance = metrics;
         throw error;
     }
 }
 
 // Missing provider usage is unknown, not zero.
-function buildMetrics({ agent, model, data, startedAt, status, httpStatus }) {
+function buildMetrics({ agent, model, data, startedAt, status, httpStatus, reasoningEffort }) {
     const usage = data?.usage;
     const known = value => Number.isFinite(value) ? value : null;
 
     return {
         agent,
         model: data?.model || model,
+        requestedReasoningEffort: reasoningEffort,
         status,
         httpStatus,
         durationMs: Math.round(performance.now() - startedAt),

@@ -48,6 +48,20 @@ async function main() {
         assert.equal(captured.temperature, 0.8);
         assert.equal(captured.messages[1].content, "Test user");
         assert.equal(captured.agent, undefined);
+        assert.equal(captured.reasoning, undefined);
+        assert.equal(captured.provider, undefined);
+        assert.equal(result.performance.requestedReasoningEffort, "default");
+
+        const reduced = await generateCompletion({
+            ...input, reasoningEffort: "low"
+        });
+        assert.equal(captured.reasoning.effort, "low");
+        assert.equal(captured.provider.require_parameters, true);
+        assert.equal(reduced.performance.requestedReasoningEffort, "low");
+        assert.equal(captured.max_tokens, 700);
+        await assert.rejects(() => generateCompletion({
+            ...input, reasoningEffort: "none"
+        }), /Invalid reasoning effort/);
 
         global.fetch = async () => ({
             ok: true, status: 200,
