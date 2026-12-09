@@ -1,11 +1,14 @@
 
 // OpenRouter API Service
 
+const { performance } = require("node:perf_hooks");
+
 const API_URL =
     "https://openrouter.ai/api/v1/chat/completions";
 
 async function generateCompletion({
     model,
+    agent = "Unknown",
     systemPrompt,
     userPrompt,
     temperature = 0.8,
@@ -17,54 +20,84 @@ async function generateCompletion({
         throw new Error("OpenRouter API key is missing.");
     }
 
-    const response = await fetch(API_URL, {
-        method: "POST",
+    const startedAt = performance.now();
+    let data;
+    let status = "failed";
+    let httpStatus = null;
 
-        headers: {
-            "Authorization": `Bearer ${apiKey}`,
-            "Content-Type": "application/json"
-        },
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Authorization": `Bearer ${apiKey}`,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                model: model,
+                messages: [
+                    { role: "system", content: systemPrompt },
+                    { role: "user", content: userPrompt }
+                ],
+                temperature: temperature,
+                max_tokens: maxTokens
+            }),
+            signal: AbortSignal.timeout(60000)
+        });
 
-        body: JSON.stringify({
-            model: model,
+        httpStatus = response.status;
+        data = await response.json();
 
-            messages: [
-                {
-                    role: "system",
-                    content: systemPrompt
-                },
-                {
-                    role: "user",
-                    content: userPrompt
-                }
-            ],
+        if (!response.ok || data.error) {
+            throw new Error(
+                data.error?.message || `OpenRouter error: ${response.status}`
+            );
+        }
 
-            temperature: temperature,
-            max_tokens: maxTokens
-        }),
+        const content = data.choices?.[0]?.message?.content;
 
-        signal: AbortSignal.timeout(60000)
-    });
+        if (!content) {
+            throw new Error("The AI returned an empty response.");
+        }
 
-    const data = await response.json();
+        status = "success";
+        const metrics = buildMetrics({
+            agent, model, data, startedAt, status, httpStatus
+        });
 
-    if (!response.ok || data.error) {
-        throw new Error(
-            data.error?.message ||
-            `OpenRouter error: ${response.status}`
-        );
+        console.log("[PERFORMANCE]", JSON.stringify(metrics));
+
+        return {
+            model: data.model || model,
+            content,
+            usage: data.usage,
+            performance: metrics
+        };
+    } catch (error) {
+        const metrics = buildMetrics({
+            agent, model, data, startedAt, status, httpStatus
+        });
+        // Do not log API keys, prompts, or raw provider responses.
+        console.log("[PERFORMANCE]", JSON.stringify(metrics));
+        throw error;
     }
+}
 
-    const content = data.choices?.[0]?.message?.content;
-
-    if (!content) {
-        throw new Error("The AI returned an empty response.");
-    }
+// Missing provider usage is unknown, not zero.
+function buildMetrics({ agent, model, data, startedAt, status, httpStatus }) {
+    const usage = data?.usage;
+    const known = value => Number.isFinite(value) ? value : null;
 
     return {
-        model: data.model || model,
-        content: content,
-        usage: data.usage
+        agent,
+        model: data?.model || model,
+        status,
+        httpStatus,
+        durationMs: Math.round(performance.now() - startedAt),
+        promptTokens: known(usage?.prompt_tokens),
+        completionTokens: known(usage?.completion_tokens),
+        reasoningTokens: known(usage?.completion_tokens_details?.reasoning_tokens),
+        totalTokens: known(usage?.total_tokens),
+        costUSD: known(usage?.cost)
     };
 }
 

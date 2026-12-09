@@ -1,6 +1,7 @@
 
 // AI Agent 4 - The Illustrator
 
+const { performance } = require("node:perf_hooks");
 const fs = require("fs/promises");
 const path = require("path");
 const { randomUUID } = require("crypto");
@@ -14,6 +15,7 @@ const {
 } = require("../services/replicate");
 
 async function illustrateScene(narrative) {
+    const startedAt = performance.now();
 
     // Load the artistic direction
 
@@ -25,6 +27,7 @@ async function illustrateScene(narrative) {
     // Convert narrative into an image prompt
 
     const visualPrompt = await generateCompletion({
+        agent: "Illustrator Prompt",
         model: process.env.NARRATOR_MODEL,
         systemPrompt,
 
@@ -43,11 +46,15 @@ Preserve its most important visual elements.
 
     // Generate an image using Stable Diffusion XL
 
+    const diffusionStartedAt = performance.now();
     const result = await generateImage(
         visualPrompt.content
     );
 
+    const diffusionDurationMs = Math.round(performance.now() - diffusionStartedAt);
+
     // Download the generated image
+    const downloadStartedAt = performance.now();
 
     const response = await fetch(result.imageUrl, {
         signal: AbortSignal.timeout(30000)
@@ -98,6 +105,15 @@ Preserve its most important visual elements.
         imageBuffer
     );
 
+    const imagePerformance = {
+        durationMs: Math.round(performance.now() - startedAt),
+        prompt: visualPrompt.performance,
+        diffusionDurationMs,
+        downloadAndSaveMs: Math.round(performance.now() - downloadStartedAt)
+    };
+
+    console.log("[PERFORMANCE] Illustration", JSON.stringify(imagePerformance));
+
     // Return data for the frontend and experiments
 
     return {
@@ -112,7 +128,8 @@ Preserve its most important visual elements.
 
         imageUrl: `/generated/${filename}`,
 
-        metrics: result.metrics
+        metrics: result.metrics,
+        performance: imagePerformance
     };
 }
 

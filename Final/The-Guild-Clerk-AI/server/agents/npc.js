@@ -31,6 +31,7 @@ Return only valid JSON.
 `;
 
     const result = await generateCompletion({
+        agent: "NPC Manager",
         model: process.env.NPC_MODEL,
         systemPrompt: systemPrompt,
         userPrompt: userPrompt,
@@ -70,7 +71,8 @@ Return only valid JSON.
     return {
         model: result.model,
         content: parsedContent,
-        usage: result.usage
+        usage: result.usage,
+        performance: result.performance
     };
 }
 

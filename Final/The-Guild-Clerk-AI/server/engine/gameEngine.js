@@ -2,6 +2,8 @@
 // The Guild Clerk - Game Engine
 // Version 1.0.6 - Experimental Control System
 
+const { performance } = require("node:perf_hooks");
+
 const {
     generateSituation
 } = require("../agents/narrator");
@@ -41,6 +43,7 @@ function gameError(message, status = 400) {
 // ========================================
 
 async function generateRound(state) {
+    const startedAt = performance.now();
 
     console.log(
         `[EXPERIMENT ${state.experimentMode}] ` +
@@ -65,9 +68,17 @@ async function generateRound(state) {
         npcContext
     );
 
+    const roundGenerationMs = Math.round(performance.now() - startedAt);
+    console.log("[PERFORMANCE] Round generation", JSON.stringify({
+        mode: state.experimentMode,
+        round: state.round,
+        durationMs: roundGenerationMs
+    }));
+
     return {
         narrator,
         npc,
+        roundGenerationMs,
 
         context: {
             narrator: narratorContext,
@@ -102,6 +113,7 @@ function publicState(state) {
 
         result.endingModel = state.ending.model;
         result.endingUsage = state.ending.usage;
+        result.endingPerformance = state.ending.performance;
 
         result.finalReport = state.history;
 
@@ -198,6 +210,7 @@ async function processChoice(
     }
 
     state.busy = true;
+    const decisionStartedAt = performance.now();
 
     try {
 
@@ -269,6 +282,15 @@ async function processChoice(
                     overseer.model
             },
 
+            // Timing for this round and its decision.
+            // Next-round timing is added after the transaction succeeds.
+            performance: {
+                narrator: state.current.narrator.performance,
+                npc: state.current.npc.performance,
+                overseer: overseer.performance,
+                roundGenerationMs: state.current.roundGenerationMs
+            },
+
             // Token usage and API costs
 
             usage: {
@@ -314,6 +336,16 @@ async function processChoice(
                 }))
             );
 
+            event.performance.ending = ending.performance;
+            event.performance.decisionProcessingMs =
+                Math.round(performance.now() - decisionStartedAt);
+
+            console.log("[PERFORMANCE] Decision", JSON.stringify({
+                mode: state.experimentMode,
+                round: state.round,
+                durationMs: event.performance.decisionProcessingMs
+            }));
+
             state.history = updatedHistory;
             state.ending = ending;
             state.status = "completed";
@@ -342,6 +374,16 @@ async function processChoice(
         const nextRound = await generateRound(
             nextState
         );
+
+        event.performance.nextRoundGenerationMs = nextRound.roundGenerationMs;
+        event.performance.decisionProcessingMs =
+            Math.round(performance.now() - decisionStartedAt);
+
+        console.log("[PERFORMANCE] Decision", JSON.stringify({
+            mode: state.experimentMode,
+            round: state.round,
+            durationMs: event.performance.decisionProcessingMs
+        }));
 
         // Commit changes only after generation
         // has completed successfully

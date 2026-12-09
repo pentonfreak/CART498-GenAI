@@ -136,6 +136,8 @@ state.maxRounds = 3;
 
         metrics: {
             durationMs: Date.now() - startedAt,
+            narratorDurationMs: narrator.performance?.durationMs ?? null,
+            npcDurationMs: npc.performance?.durationMs ?? null,
             totalCostUSD: totalCost
         }
     };

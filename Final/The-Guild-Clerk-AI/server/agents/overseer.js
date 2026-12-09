@@ -48,6 +48,7 @@ Return only valid JSON.
 `;
 
     const result = await generateCompletion({
+        agent: "Overseer",
         model: process.env.OVERSEER_MODEL,
         systemPrompt: systemPrompt,
         userPrompt: userPrompt,
@@ -109,7 +110,8 @@ Return only valid JSON.
     return {
         model: result.model,
         content: analysis,
-        usage: result.usage
+        usage: result.usage,
+        performance: result.performance
     };
 }
 
@@ -153,6 +155,7 @@ Keep the complete ending under 400 words.
 `;
 
     const result = await generateCompletion({
+        agent: "Ending",
         model: process.env.OVERSEER_MODEL,
         systemPrompt: endingPrompt,
 

@@ -27,6 +27,7 @@ continuity with previous events.
 `;
 
     const result = await generateCompletion({
+        agent: "Narrator",
         model: process.env.NARRATOR_MODEL,
         systemPrompt: systemPrompt,
         userPrompt: userPrompt,
