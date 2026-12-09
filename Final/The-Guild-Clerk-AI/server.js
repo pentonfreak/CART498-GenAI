@@ -53,6 +53,7 @@ async function archiveIfCompleted(game) {
 // 4. Initialize server
 const app = express();
 const PORT = process.env.PORT || 3000;
+const VERSION = "1.0.7";
 
 // 5. Middleware
 app.disable("x-powered-by");
@@ -70,7 +71,8 @@ app.get("/api/health", (req, res) => {
     res.json({
         status: "online",
         project: "The Guild Clerk - AI Edition",
-        version: "1.0.5",
+        version: VERSION,
+        researchArchive: true,
 
         agents: [
             "Narrator",
@@ -374,6 +376,9 @@ app.use((err, req, res, next) => {
 // START SERVER
 // ==========================================
 
+module.exports = app;
+
+if (require.main === module) {
 const server = app.listen(PORT, () => {
     console.log("====================================");
     console.log(" THE GUILD CLERK - AI EDITION");
@@ -382,7 +387,7 @@ const server = app.listen(PORT, () => {
     console.log(` Server: http://localhost:${PORT}`);
     console.log(` Health: http://localhost:${PORT}/api/health`);
     console.log(" Narrator endpoint: REGISTERED");
-    console.log(" Version: 1.0.4");
+    console.log(` Version: ${VERSION}`);
     console.log("====================================");
 });
 
@@ -390,3 +395,4 @@ server.on("error", (error) => {
     console.error("Server startup failed:", error.message);
     process.exit(1);
 });
+}

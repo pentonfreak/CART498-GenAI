@@ -42,6 +42,28 @@ const GuildResearchSession = (() => {
             data: { ...data, artwork, exportedAt: now() }
         };
     }
-    return { save, load, exportReport };
+    // Only offer explicit recovery of the old same-tab snapshot; never
+    // substitute it for a requested, different session.
+    function legacySession(storage, search) {
+        if (new URLSearchParams(search).has("session")) return null;
+        const raw = storage.getItem("guild-ending");
+        if (!raw) return null;
+        try {
+            const data = JSON.parse(raw);
+            return validate(data, data?.sessionId);
+        } catch {
+            return null;
+        }
+    }
+    function recoverLegacy(storage, search) {
+        const data = legacySession(storage, search);
+        if (!data) throw new Error("No recoverable legacy session in this tab.");
+        const existing = storage.getItem(key(data.sessionId));
+        if (existing && existing !== JSON.stringify(data)) {
+            throw new Error("A different snapshot already exists for this session.");
+        }
+        return save(storage, data);
+    }
+    return { save, load, exportReport, legacySession, recoverLegacy };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = GuildResearchSession;

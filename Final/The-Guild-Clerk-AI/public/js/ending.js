@@ -430,6 +430,24 @@ function initialize() {
 
         $("ending-error").after(link);
 
+        // Explicit recovery only, with the exact old session identified.
+        const legacy = GuildResearchSession.legacySession(sessionStorage, window.location.search);
+        if (legacy) {
+            const recover = document.createElement("button");
+            recover.type = "button";
+            recover.className = "story-button";
+            recover.textContent = "Recover saved session " + legacy.sessionId;
+            recover.addEventListener("click", () => {
+                try {
+                    window.location.href = GuildResearchSession.recoverLegacy(
+                        sessionStorage, window.location.search);
+                } catch (recoveryError) {
+                    $("ending-error").textContent = recoveryError.message;
+                }
+            });
+            link.after(recover);
+        }
+
         console.error(error);
     }
 }

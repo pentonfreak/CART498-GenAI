@@ -31,6 +31,14 @@ async function main() {
         assert.equal(exported.data.ending, game.ending);
     }
     assert.throws(() => browser.load(storage, ""), /session ID/);
+    assert.equal(browser.legacySession(storage, "").sessionId, games[0].sessionId);
+    assert.equal(browser.recoverLegacy(storage, ""), urls[0]);
+    assert.equal(browser.legacySession(storage, query(urls[1])), null);
+    assert.throws(() => browser.recoverLegacy(storage, query(urls[1])), /No recoverable/);
+    const empty = { getItem: () => null };
+    assert.equal(browser.legacySession(empty, ""), null);
+    storage.setItem("guild-ending-" + games[0].sessionId, JSON.stringify({...games[0], ending: "different"}));
+    assert.throws(() => browser.recoverLegacy(storage, ""), /different snapshot/);
     assert.throws(() => browser.exportReport(games[0], null, query(urls[1])), /does not match/);
     storage.setItem("guild-ending-" + games[1].sessionId, JSON.stringify(games[0]));
     assert.throws(() => browser.load(storage, query(urls[1])), /does not match/);
