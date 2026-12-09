@@ -99,7 +99,9 @@ async function testMode(mode) {
     let game = await h.engine.startGame(mode);
     h.calls.length = 0;
     const gate = h.holdOverseer();
-    const pending = h.engine.processChoice(game.sessionId, "B", 1);
+    const pending = h.engine.processChoice(game.sessionId, "B", 1, data => {
+        h.calls.push({ agent: "narrative-event", data });
+    });
     await flush();
 
     assert.equal(h.calls[0].agent, "overseer");
@@ -133,6 +135,13 @@ async function testMode(mode) {
     assert.deepEqual(json(narrator.context), json(world.getNarratorContext(expected)));
     assert.deepEqual(json(npc.context), json(world.getNPCContext(expected)));
     assert.equal(npc.situation, "Situation 2");
+    const eventIndex = h.calls.findIndex(call => call.agent === "narrative-event");
+    assert.ok(eventIndex > h.calls.findIndex(call => call.agent === "narrator"));
+    assert.ok(eventIndex < h.calls.findIndex(call => call.agent === "npc"));
+    const provisional = h.calls[eventIndex].data;
+    assert.equal(provisional.round, 2);
+    assert.equal(provisional.situation, "Situation 2");
+    assert.equal(provisional.choices, undefined);
 
     // Complete all remaining decisions. Endings always depend on analysis.
     while (game.round < game.maxRounds) {

@@ -42,7 +42,7 @@ function gameError(message, status = 400) {
 // 2. ROUND GENERATION
 // ========================================
 
-async function generateRound(state) {
+async function generateRound(state, onNarrative = () => {}) {
     const startedAt = performance.now();
 
     console.log(
@@ -60,6 +60,18 @@ async function generateRound(state) {
     const narrator = await generateSituation(
         narratorContext
     );
+
+    // A provisional event: not a committed chapter or playable decision.
+    onNarrative({
+        sessionId: state.sessionId,
+        experimentMode: state.experimentMode,
+        experiment: state.experiment,
+        round: state.round,
+        maxRounds: state.maxRounds,
+        player: state.player,
+        status: "playing",
+        situation: narrator.content
+    });
 
     // AI 2 - NPC Manager
 
@@ -140,7 +152,7 @@ function publicState(state) {
 // 4. START GAME
 // ========================================
 
-async function startGame(mode = "C") {
+async function startGame(mode = "C", onNarrative = () => {}) {
 
     const state = createWorldState(mode);
 
@@ -153,7 +165,7 @@ async function startGame(mode = "C") {
         state.experiment.name
     );
 
-    state.current = await generateRound(state);
+    state.current = await generateRound(state, onNarrative);
 
     sessions.set(state.sessionId, state);
 
@@ -168,7 +180,8 @@ async function startGame(mode = "C") {
 async function processChoice(
     sessionId,
     choiceId,
-    round
+    round,
+    onNarrative = () => {}
 ) {
 
     const state = sessions.get(sessionId);
@@ -257,7 +270,7 @@ async function processChoice(
             // session locked until all in-flight work has settled.
             const [analysisResult, generationResult] = await Promise.allSettled([
                 analyze(),
-                generateRound(provisionalState)
+                generateRound(provisionalState, onNarrative)
             ]);
 
             if (analysisResult.status === "rejected") {
@@ -416,7 +429,7 @@ async function processChoice(
         // to the selected experimental mode
 
         if (!parallel) {
-            nextRound = await generateRound(nextState);
+            nextRound = await generateRound(nextState, onNarrative);
         }
 
         event.performance.nextRoundGenerationMs = nextRound.roundGenerationMs;

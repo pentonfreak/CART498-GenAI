@@ -20,11 +20,13 @@ const mode = ["A", "B", "C"].includes(requestedMode)
 let game = null;
 let busy = false;
 let retryAction = null;
+let committedGame = null;
+let chapterPending = false;
+let activeScene = null;
 
 const AUTO_ILLUSTRATE = true;
 
-// A short synchronization window; set to 0 for immediate text.
-const SCENE_REVEAL_WAIT_MS = 8000;
+// Narrative is revealed as soon as the Narrator event arrives.
 
 let sceneRequestId = 0;
 
@@ -238,9 +240,7 @@ function typeText(element, text, speed = 12) {
     elements.continueButton.hidden = true;
     elements.skipTypingButton.hidden = false;
 
-    typingComplete = () => {
-        elements.continueButton.hidden = false;
-    };
+    typingComplete = updateContinueButton;
 
     if (
         !text ||
@@ -282,6 +282,8 @@ function resetVNFlow() {
     elements.choicePanel.hidden = true;
 
     elements.continueButton.hidden = true;
+    elements.continueButton.disabled = false;
+    elements.continueButton.textContent = "Continue";
     elements.skipTypingButton.hidden = true;
 
     elements.portrait.hidden = true;
@@ -289,40 +291,41 @@ function resetVNFlow() {
 }
 
 
-// Wait briefly for the scene, but never let artwork block gameplay.
-async function waitForScene(pending, maxWait) {
-    if (!pending || maxWait <= 0) return;
-
-    let timer;
-    try {
-        await Promise.race([
-            pending,
-            new Promise(resolve => {
-                timer = setTimeout(resolve, maxWait);
-            })
-        ]);
-    } finally {
-        clearTimeout(timer);
-    }
+function updateContinueButton() {
+    if (typing || currentPhase === "choices" || currentPhase === "idle") return;
+    const needsNPC = currentPhase === "conflict" ||
+        (currentPhase === "narrative" && !conflictText.trim());
+    elements.continueButton.hidden = false;
+    elements.continueButton.disabled = chapterPending && needsNPC;
+    elements.continueButton.textContent = elements.continueButton.disabled
+        ? "Preparing dialogue..." : "Continue";
 }
 
-async function renderNarrativeVN() {
-
+function beginNarrative(partial) {
+    game = partial;
+    chapterPending = true;
     resetVNFlow();
     renderNarrative();
-
     const situationText = elements.situation.textContent;
     conflictText = $("story-conflict").textContent;
     $("story-conflict").hidden = true;
+    elements.choices.replaceChildren();
+    elements.portraitStatus.textContent = "Preparing character...";
+    elements.loading.textContent = "The Guild is preparing dialogue and choices...";
+    // Start SDXL via the existing rate-limited endpoint while NPC LLM runs.
+    activeScene = {
+        sessionId: game.sessionId,
+        round: game.round,
+        promise: renderSceneArtwork()
+    };
+    // Sidebar remains at the last committed chapter until completion.
+    $("story-content").scrollTop = 0;
+    typeText(elements.situation, situationText);
+}
 
-    // Prioritize the scene on low-credit accounts.
-    // Prefetch portraits after the scene settles, without blocking reading.
-    elements.narrativePanel.hidden = true;
-
+function prefetchPortrait(sceneReady) {
     const sessionId = game.sessionId;
     const round = game.round;
-    const sceneReady = renderSceneArtwork();
-
     elements.portraitStatus.textContent = AUTO_GENERATE_PORTRAITS
         ? "Portrait queued after the scene illustration..."
         : "Portrait generation disabled.";
@@ -335,22 +338,77 @@ async function renderNarrativeVN() {
         void generatePortrait();
     } else if (AUTO_GENERATE_PORTRAITS) {
         void Promise.resolve(sceneReady).then(() => {
-            if (
-                game && game.status === "playing" &&
-                game.sessionId === sessionId && game.round === round
-            ) {
+            if (game && game.status === "playing" &&
+                game.sessionId === sessionId && game.round === round &&
+                !chapterPending) {
                 return generatePortrait();
             }
         }).catch(error => console.error(error));
     }
+}
 
-    if (AUTO_ILLUSTRATE && SCENE_REVEAL_WAIT_MS > 0) {
-        setLoading(true, "Preparing your chapter and illustration...");
-        await waitForScene(sceneReady, SCENE_REVEAL_WAIT_MS);
+function commitChapter(result) {
+    const same = activeScene &&
+        activeScene.sessionId === result.sessionId &&
+        activeScene.round === result.round &&
+        game?.situation === result.situation && chapterPending;
+
+    if (!same) beginNarrative(result);
+    game = result;
+    committedGame = result;
+    chapterPending = false;
+    renderGame();
+    prefetchPortrait(activeScene?.promise);
+    setLoading(false);
+    updateContinueButton();
+}
+
+// A streamed narrative is provisional; on failure restore the last
+// committed chapter, including choices and already completed artwork.
+function rollbackChapter() {
+    if (!chapterPending) return;
+    if (game) sceneIllustrations.delete(game.round);
+    sceneRequestId++;
+    activeScene = null;
+    chapterPending = false;
+    stopTyping(false);
+    currentPhase = "idle";
+    elements.continueButton.hidden = true;
+    elements.continueButton.disabled = false;
+    elements.continueButton.textContent = "Continue";
+    game = committedGame;
+
+    if (!game) {
+        elements.title.textContent = "Preparing your assignment...";
+        elements.narrativePanel.hidden = true;
+        elements.npcPanel.hidden = true;
+        elements.choicePanel.hidden = true;
+        return;
     }
 
-    elements.narrativePanel.hidden = false;
-    typeText(elements.situation, situationText);
+    renderGame();
+    renderNarrative();
+    renderNPC();
+    const scene = sceneIllustrations.get(game.round);
+    const image = $("scene-image");
+    const button = $("generate-scene-image");
+    image.hidden = !scene;
+    image.removeAttribute("src");
+    if (scene) image.src = scene.imageUrl;
+    button.hidden = Boolean(scene);
+    button.disabled = false;
+    button.textContent = "Retry Illustration";
+    $("scene-image-status").textContent = scene
+        ? "Guild Chronicle — AI-generated illustration"
+        : "Illustration unavailable. You may continue.";
+    const portrait = portraitIllustrations.get(game.round);
+    elements.portrait.hidden = !portrait;
+    elements.portrait.removeAttribute("src");
+    if (portrait) elements.portrait.src = portrait.imageUrl;
+    elements.portraitStatus.textContent = portrait
+        ? "Character portrait generated." : "Portrait unavailable. You may continue.";
+    currentPhase = "choices";
+    renderChoices();
 }
 
 
@@ -429,6 +487,69 @@ async function requestAPI(endpoint, data) {
     return result;
 }
 
+
+// NDJSON framing is independent of network chunk boundaries.
+async function readGameStream(response, onNarrative) {
+    if (!response.ok ||
+        !String(response.headers.get("content-type")).includes("application/x-ndjson")) {
+        const result = await response.json();
+        if (!response.ok || !result?.success) {
+            throw new Error(result?.error || "The Guild server failed.");
+        }
+        return result;
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    let complete = null;
+    function line(text) {
+        if (!text.trim()) return;
+        const event = JSON.parse(text);
+        if (event.type === "narrative") onNarrative(event.data);
+        else if (event.type === "complete") complete = event.data;
+        else if (event.type === "error") throw new Error(event.data?.error || "Chapter failed.");
+    }
+
+    try {
+        while (!complete) {
+            const { value, done } = await reader.read();
+            buffer += done ? decoder.decode() : decoder.decode(value, { stream: true });
+            let index;
+            while ((index = buffer.indexOf("\n")) !== -1) {
+                line(buffer.slice(0, index));
+                buffer = buffer.slice(index + 1);
+            }
+            if (done) {
+                if (buffer.trim()) line(buffer);
+                break;
+            }
+        }
+        if (!complete?.success) {
+            throw new Error("Connection interrupted. Retry to recover your chapter.");
+        }
+        return complete;
+    } finally {
+        try { await reader.cancel(); } catch {}
+        reader.releaseLock();
+    }
+}
+
+async function requestGame(endpoint, data, requestId, onNarrative) {
+    const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Accept: "application/x-ndjson"
+        },
+        body: JSON.stringify({ ...data, requestId })
+    });
+    return readGameStream(response, onNarrative);
+}
+
+function newRequestId() {
+    return crypto.randomUUID();
+}
 
 // ========================================
 // 4. LOADING AND ERROR STATES
@@ -804,7 +925,7 @@ function renderChoices() {
 // 8. UPDATE INTERFACE
 // ========================================
 
-async function renderGame() {
+function renderGame() {
 
     elements.playerName.textContent = game.player.name;
 
@@ -829,10 +950,6 @@ async function renderGame() {
         "Your current assignment requires a decision.";
 
     renderChapters();
-
-    await renderNarrativeVN();
-
-    $("story-content").scrollTop = 0;
 }
 
 
@@ -840,33 +957,20 @@ async function renderGame() {
 // 9. START A NEW GAME
 // ========================================
 
-async function startGame() {
-
+async function startGame(requestId = newRequestId()) {
     if (busy) return;
-
     clearError();
-
-    setLoading(
-        true,
-        "The Guild is preparing your first assignment..."
-    );
+    setLoading(true, "The Guild is preparing your first assignment...");
 
     try {
-
-        game = await requestAPI(
-            "/api/game/start",
-            { mode }
+        const result = await requestGame(
+            "/api/game/start", { mode }, requestId, beginNarrative
         );
-
-        await renderGame();
-
-        setLoading(false);
-
+        commitChapter(result);
     } catch (error) {
-
+        rollbackChapter();
         setLoading(false);
-
-        showError(error, startGame);
+        showError(error, () => startGame(requestId));
     }
 }
 
@@ -875,50 +979,34 @@ async function startGame() {
 // 10. PROCESS PLAYER DECISION
 // ========================================
 
-async function submitChoice(choiceId) {
-
-    if (busy || !game) return;
-
+async function submitChoice(choiceId, requestId = newRequestId()) {
+    if (busy || !committedGame || chapterPending) return;
+    const previous = committedGame;
     clearError();
-
-    setLoading(
-        true,
+    setLoading(true,
         "Your decision is being processed by the Guild...\n" +
-        (game.round === game.maxRounds
+        (previous.round === previous.maxRounds
             ? "Preparing your final report."
             : "Preparing your next chapter.")
     );
 
     try {
-
-        game = await requestAPI(
+        const result = await requestGame(
             "/api/game/choose",
-            {
-                sessionId: game.sessionId,
-                choiceId,
-                round: game.round
-            }
+            { sessionId: previous.sessionId, choiceId, round: previous.round },
+            requestId, beginNarrative
         );
-
-        if (game.status === "completed") {
-
+        if (result.status === "completed") {
+            game = result;
+            committedGame = result;
             openEnding();
-
             return;
         }
-
-        await renderGame();
-
-        setLoading(false);
-
+        commitChapter(result);
     } catch (error) {
-
+        rollbackChapter();
         setLoading(false);
-
-        showError(
-            error,
-            () => submitChoice(choiceId)
-        );
+        showError(error, () => submitChoice(choiceId, requestId));
     }
 }
 
@@ -987,7 +1075,11 @@ elements.continueButton.addEventListener(
     "click",
     () => {
 
-        if (busy || typing || !game) return;
+        if (typing || !game || currentPhase === "idle") return;
+        // Reading the narrative/conflict is allowed during NPC generation.
+        if (chapterPending &&
+            (currentPhase !== "narrative" || !conflictText.trim())) return;
+        if (busy && !chapterPending) return;
 
         elements.continueButton.hidden = true;
 

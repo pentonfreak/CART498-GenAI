@@ -32,6 +32,9 @@ const {
     illustrateScene
 } = require("./server/agents/illustrator");
 
+const { createGameRequestRegistry } = require("./server/engine/gameRequests");
+const gameRequests = createGameRequestRegistry();
+
 // 4. Initialize server
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -199,6 +202,53 @@ app.post("/api/overseer", async (req, res, next) => {
 
 // GAME ENGINE API
 
+// Opt-in NDJSON transport; ordinary JSON callers remain unchanged.
+async function sendGame(req, res, next, fingerprint, run) {
+    if (!String(req.headers.accept || "").includes("application/x-ndjson")) {
+        return res.json({ success: true, ...await run(() => {}) });
+    }
+
+    const id = req.body?.requestId;
+    if (typeof id !== "string" || !/^[a-zA-Z0-9-]{16,80}$/.test(id)) {
+        return res.status(400).json({ error: "Invalid game request ID." });
+    }
+
+    res.set({
+        "Content-Type": "application/x-ndjson; charset=utf-8",
+        "Cache-Control": "no-cache, no-transform",
+        "X-Accel-Buffering": "no"
+    });
+    res.flushHeaders();
+
+    const emit = (type, data) => {
+        if (!res.destroyed && !res.writableEnded) {
+            res.write(JSON.stringify({ type, data }) + "\n");
+        }
+    };
+    let subscription;
+    const detach = () => subscription?.unsubscribe();
+    res.on("close", detach);
+
+    try {
+        subscription = gameRequests.execute(
+            id, fingerprint, run, data => emit("narrative", data)
+        );
+        const game = await subscription.promise;
+        emit("complete", { success: true, ...game });
+    } catch (error) {
+        console.error("[SERVER ERROR]", error.message);
+        emit("error", {
+            status: error.status || 500,
+            error: error.status && error.status < 500
+                ? error.message
+                : "The Guild could not complete this chapter. Please try again."
+        });
+    } finally {
+        detach();
+        if (!res.destroyed && !res.writableEnded) res.end();
+    }
+}
+
 // Start a new game session
 
 
@@ -213,12 +263,8 @@ app.post("/api/game/start", async (req, res, next) => {
             });
         }
 
-        const game = await startGame(mode);
-
-        res.json({
-            success: true,
-            ...game
-        });
+        await sendGame(req, res, next, JSON.stringify(["start", mode]),
+            onNarrative => startGame(mode, onNarrative));
 
     } catch (error) {
 
@@ -240,16 +286,9 @@ app.post("/api/game/choose", async (req, res, next) => {
             round
         } = req.body || {};
 
-        const game = await processChoice(
-            sessionId,
-            choiceId,
-            round
-        );
-
-        res.json({
-            success: true,
-            ...game
-        });
+        await sendGame(req, res, next,
+            JSON.stringify(["choose", sessionId, choiceId, round]),
+            onNarrative => processChoice(sessionId, choiceId, round, onNarrative));
 
     } catch (error) {
 
