@@ -916,6 +916,7 @@ a.story-button {
     display: flex;
     align-items: center;
     gap: 12px;
+    white-space: pre-line;
 
     margin-top: 20px;
     padding: 16px;
@@ -952,7 +953,3 @@ a.story-button {
     }
 }
 
-#loading-message {
-    white-space: pre-line;
-    margin-top: 20px;
-}

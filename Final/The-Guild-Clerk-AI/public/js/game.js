@@ -385,35 +385,20 @@ function setLoading(active, message = "") {
     elements.gameStatus.textContent =
         active ? "Processing" : "Active";
 
-    elements.choices
-        .querySelectorAll("button")
-        .forEach(button => {
-
-            button.disabled = active;
-
-        });
-
-    // Automatically scroll to loading message
-
-    if (active) {
-
-        elements.loading.scrollIntoView({
-
-            behavior: "smooth",
-            block: "end"
-
-        });
-
-    }
-
-    if (active) {
-
-    elements.loading.scrollIntoView({
-        behavior: "smooth",
-        block: "end"
+    elements.choices.querySelectorAll("button").forEach(button => {
+        button.disabled = active;
     });
 
-}
+    if (active) {
+        const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        elements.loading.scrollIntoView({
+            behavior: reduceMotion ? "auto" : "smooth",
+            block: "end"
+        });
+    }
 }
 
 
@@ -434,6 +419,10 @@ function showError(error, action) {
 
     retryAction = action;
     elements.retry.hidden = !action;
+
+    (action ? elements.retry : elements.error).scrollIntoView({
+        block: "nearest"
+    });
 
     console.error(error);
 }
@@ -831,10 +820,12 @@ async function submitChoice(choiceId) {
     clearError();
 
     setLoading(
-    true,
-    "Your decision is being processed by the Guild...\n" +
-    "Preparing your next chapter."
-);
+        true,
+        "Your decision is being processed by the Guild...\n" +
+        (game.round === game.maxRounds
+            ? "Preparing your final report."
+            : "Preparing your next chapter.")
+    );
 
     try {
 
