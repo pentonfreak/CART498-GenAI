@@ -14,28 +14,7 @@ let generating = false;
 // ========================================
 
 function loadGame() {
-
-    const savedGame = sessionStorage.getItem(
-        "guild-ending"
-    );
-
-    if (!savedGame) {
-        throw new Error(
-            "No completed Guild session was found."
-        );
-    }
-
-    const result = JSON.parse(savedGame);
-
-    if (
-        result.status !== "completed" ||
-        !Array.isArray(result.finalReport) ||
-        typeof result.ending !== "string"
-    ) {
-        throw new Error("Invalid completed session.");
-    }
-
-    return result;
+    return GuildResearchSession.load(sessionStorage, window.location.search);
 }
 
 
@@ -77,8 +56,12 @@ $("ending-chapter").textContent =
     $("experiment-mode").textContent =
         game.experimentMode;
 
-    $("session-id").textContent =
-        game.sessionId.slice(0, 8);
+    $("session-id").textContent = game.sessionId.slice(0, 8);
+    $("session-id").title = game.sessionId;
+    $("research-archive-status").textContent =
+        game.researchArchive?.status === "saved"
+            ? "Server gameplay backup saved. Download to include available artwork metadata."
+            : "Server backup not confirmed. Download your research data before leaving.";
 
     $("ending-content").hidden = false;
 }
@@ -359,17 +342,17 @@ function revealReport() {
 
 function downloadReport() {
 
-    const researchData = {
-
-        ...game,
-
-        artwork,
-
-        exportedAt: new Date().toISOString()
-    };
+    let report;
+    try {
+        report = GuildResearchSession.exportReport(game, artwork, window.location.search);
+    } catch (error) {
+        $("ending-error").hidden = false;
+        $("ending-error").textContent = error.message;
+        return;
+    }
 
     const blob = new Blob(
-        [JSON.stringify(researchData, null, 2)],
+        [JSON.stringify(report.data, null, 2)],
         {
             type: "application/json"
         }
@@ -381,12 +364,12 @@ function downloadReport() {
 
     link.href = url;
 
-    link.download =
-        `guild-mode-${game.experimentMode}-${game.sessionId}.json`;
+    link.download = report.filename;
 
     document.body.appendChild(link);
 
     link.click();
+    $("research-export-status").textContent = "Download requested: " + report.filename;
 
     link.remove();
 

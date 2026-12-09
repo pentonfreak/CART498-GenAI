@@ -34,6 +34,21 @@ const {
 
 const { createGameRequestRegistry } = require("./server/engine/gameRequests");
 const gameRequests = createGameRequestRegistry();
+const { saveCompletedResearch } = require("./server/engine/researchArchive");
+const researchDirectory = path.join(__dirname, "experiments", "auto-saved");
+
+// Never rerun a committed decision because the backup disk failed.
+async function archiveIfCompleted(game) {
+    if (game.status !== "completed") return game;
+    try {
+        const filename = await saveCompletedResearch(game, researchDirectory);
+        console.log("[RESEARCH] Saved " + filename);
+        return { ...game, researchArchive: { status: "saved", filename } };
+    } catch (error) {
+        console.error("[RESEARCH ERROR]", error.message);
+        return { ...game, researchArchive: { status: "failed" } };
+    }
+}
 
 // 4. Initialize server
 const app = express();
@@ -288,7 +303,8 @@ app.post("/api/game/choose", async (req, res, next) => {
 
         await sendGame(req, res, next,
             JSON.stringify(["choose", sessionId, choiceId, round]),
-            onNarrative => processChoice(sessionId, choiceId, round, onNarrative));
+            async onNarrative => archiveIfCompleted(
+                await processChoice(sessionId, choiceId, round, onNarrative)));
 
     } catch (error) {
 

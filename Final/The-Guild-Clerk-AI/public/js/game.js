@@ -1019,22 +1019,12 @@ function openEnding() {
 
     try {
 
-        sessionStorage.setItem(
-    "guild-ending",
-    JSON.stringify({
-        ...game,
-
-        sceneIllustrations: Array.from(
-            sceneIllustrations.values()
-        ),
-
-        portraitIllustrations: Array.from(
-            portraitIllustrations.values()
-        )
-    })
-);
-
-        window.location.href = "ending.html";
+        const destination = GuildResearchSession.save(sessionStorage, {
+            ...game,
+            sceneIllustrations: Array.from(sceneIllustrations.values()),
+            portraitIllustrations: Array.from(portraitIllustrations.values())
+        });
+        window.location.href = destination;
 
     } catch (error) {
 
