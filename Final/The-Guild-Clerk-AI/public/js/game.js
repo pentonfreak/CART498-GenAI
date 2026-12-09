@@ -83,7 +83,7 @@ const elements = {
     modeStatus: $("mode-status"),
     gameStatus: $("game-status"),
     serverStatus: $("server-status"),
-    notice: $("guild-notice")
+    notice: $("guild-notice"),
 
     portrait: $("npc-portrait"),
     portraitStatus: $("npc-portrait-status"),
@@ -105,16 +105,29 @@ function buildPortraitNarrative() {
     `.trim();
 }
 
+
 async function generatePortrait() {
+
+    const sessionId = game.sessionId;
+    const round = game.round;
 
     const key = `${game.npc.name}::${game.npc.role}`;
 
+    const isCurrentNPC = () =>
+
+        game &&
+        game.status === "playing" &&
+        game.sessionId === sessionId &&
+        game.round === round;
+
+    elements.portrait.hidden = true;
+    elements.portrait.removeAttribute("src");
+
     if (portraitCache.has(key)) {
 
-        const cached = portraitCache.get(key);
-
-        elements.portrait.src = cached;
+        elements.portrait.src = portraitCache.get(key);
         elements.portrait.hidden = false;
+
         elements.portraitStatus.textContent =
             "Portrait loaded from archive.";
 
@@ -123,16 +136,14 @@ async function generatePortrait() {
 
     if (!AUTO_GENERATE_PORTRAITS) {
 
-        elements.portrait.hidden = true;
         elements.portraitStatus.textContent =
             "Portrait generation disabled.";
 
         return;
     }
 
-    elements.portrait.hidden = true;
     elements.portraitStatus.textContent =
-        "The Guild Chronicle is sketching this character...";
+        "The Illustrator is sketching this character...";
 
     try {
 
@@ -150,75 +161,112 @@ async function generatePortrait() {
             throw new Error("Invalid portrait URL.");
         }
 
+        const preview = new Image();
+
+        preview.src = result.imageUrl;
+
+        await preview.decode();
+
         portraitCache.set(key, result.imageUrl);
+
+        if (!isCurrentNPC()) return;
 
         elements.portrait.src = result.imageUrl;
         elements.portrait.hidden = false;
+
         elements.portraitStatus.textContent =
             "Character portrait generated.";
 
     } catch (error) {
 
+        if (!isCurrentNPC()) return;
+
         elements.portrait.hidden = true;
+
         elements.portraitStatus.textContent =
-            "Portrait unavailable.";
+            "Portrait unavailable. You may continue.";
 
         console.error(error);
     }
 }
 
 
+
+
+let typingComplete = null;
+
 function stopTyping(forceComplete = false) {
 
-    if (typingInterval) {
-        clearInterval(typingInterval);
-        typingInterval = null;
-    }
+    clearInterval(typingInterval);
+    typingInterval = null;
 
     if (forceComplete && typingTarget) {
         typingTarget.textContent = typingFinalText;
     }
 
     typing = false;
+
+    elements.skipTypingButton.hidden = true;
+
+    const complete = typingComplete;
+    typingComplete = null;
+
+    if (forceComplete && complete) {
+        complete();
+    }
 }
 
-function typeText(element, text, speed = 18) {
+
+function typeText(element, text, speed = 12) {
 
     stopTyping(false);
 
-    return new Promise(resolve => {
+    typing = true;
+    typingTarget = element;
+    typingFinalText = text;
 
-        typing = true;
-        typingTarget = element;
-        typingFinalText = text;
+    element.textContent = "";
 
-        element.textContent = "";
+    elements.continueButton.hidden = true;
+    elements.skipTypingButton.hidden = false;
 
-        let index = 0;
+    typingComplete = () => {
+        elements.continueButton.hidden = false;
+    };
 
-        elements.skipTypingButton.hidden = false;
+    if (
+        !text ||
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches
+    ) {
+        stopTyping(true);
+        return;
+    }
 
-        typingInterval = setInterval(() => {
+    let index = 0;
 
-            index++;
-            element.textContent = text.slice(0, index);
+    typingInterval = setInterval(() => {
 
-            if (index >= text.length) {
+        index += 2;
 
-                stopTyping(false);
+        element.textContent = text.slice(0, index);
 
-                elements.skipTypingButton.hidden = true;
+        if (index >= text.length) {
+            stopTyping(true);
+        }
 
-                resolve();
-            }
-
-        }, speed);
-
-    });
+    }, speed);
 }
 
 
+
+
+let conflictText = "";
+
 function resetVNFlow() {
+
+    stopTyping(false);
 
     currentPhase = "narrative";
 
@@ -227,7 +275,67 @@ function resetVNFlow() {
 
     elements.continueButton.hidden = true;
     elements.skipTypingButton.hidden = true;
+
+    elements.portrait.hidden = true;
+    elements.portrait.removeAttribute("src");
 }
+
+
+function renderNarrativeVN() {
+
+    resetVNFlow();
+
+    renderNarrative();
+
+    conflictText = $("story-conflict").textContent;
+
+    $("story-conflict").hidden = true;
+
+    renderSceneArtwork();
+
+    typeText(
+        elements.situation,
+        elements.situation.textContent
+    );
+}
+
+
+function renderConflictVN() {
+
+    currentPhase = "conflict";
+
+    $("story-conflict").hidden = false;
+
+    typeText(
+        $("story-conflict"),
+        conflictText
+    );
+}
+
+
+function renderDialogueVN() {
+
+    currentPhase = "dialogue";
+
+    elements.npcPanel.hidden = false;
+
+    elements.npcName.textContent = game.npc.name;
+    elements.npcRole.textContent = game.npc.role;
+
+    // Generate portrait without blocking dialogue
+
+    generatePortrait();
+
+    typeText(
+        elements.dialogue,
+        game.dialogue
+    );
+
+    elements.npcPanel.scrollIntoView({
+        block: "nearest"
+    });
+}
+
 
 
 // ========================================
@@ -647,7 +755,7 @@ function renderGame() {
 
     renderChapters();
 
-    renderNarrative();
+    renderNarrativeVN();
 
     renderNPC();
 
@@ -785,5 +893,57 @@ $("generate-scene-image").addEventListener(
     "click",
     generateSceneArtwork
 );
+
+
+elements.skipTypingButton.addEventListener(
+    "click",
+    () => {
+
+        if (typing) {
+            stopTyping(true);
+        }
+
+    }
+);
+
+
+elements.continueButton.addEventListener(
+    "click",
+    () => {
+
+        if (busy || typing || !game) return;
+
+        elements.continueButton.hidden = true;
+
+        if (currentPhase === "narrative") {
+
+            if (conflictText.trim()) {
+
+                renderConflictVN();
+
+            } else {
+
+                renderDialogueVN();
+
+            }
+
+        } else if (currentPhase === "conflict") {
+
+            renderDialogueVN();
+
+        } else if (currentPhase === "dialogue") {
+
+            currentPhase = "choices";
+
+            renderChoices();
+
+            elements.choicePanel.scrollIntoView({
+                block: "nearest"
+            });
+        }
+
+    }
+);
+
 
 startGame();
