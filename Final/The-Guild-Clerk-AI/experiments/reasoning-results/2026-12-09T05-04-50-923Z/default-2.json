@@ -1,0 +1,65 @@
+{
+  "trial": 2,
+  "effort": "default",
+  "status": "success",
+  "model": "google/gemini-3.5-flash",
+  "performance": {
+    "agent": "NPC Manager",
+    "model": "google/gemini-3.5-flash",
+    "requestedReasoningEffort": "default",
+    "status": "success",
+    "httpStatus": 200,
+    "durationMs": 6366,
+    "promptTokens": 975,
+    "completionTokens": 1216,
+    "reasoningTokens": 858,
+    "totalTokens": 2191,
+    "costUSD": 0.0124065
+  },
+  "usage": {
+    "prompt_tokens": 975,
+    "completion_tokens": 1216,
+    "total_tokens": 2191,
+    "cost": 0.0124065,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0124065,
+      "upstream_inference_prompt_cost": 0.0014625,
+      "upstream_inference_completions_cost": 0.010944
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 858,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "output": {
+    "npc": {
+      "name": "Master Vaelen Thorne",
+      "role": "Chief Archivist of the Guild",
+      "personality": "Pragmatic, calculating, and fiercely protective of the Guild's stability, yet possessing a cold respect for intellect.",
+      "motivation": "To neutralize the threat of exposure by co-opting the player into the system, ensuring the surveillance program remains secure."
+    },
+    "dialogue": "The Guild is a leviathan, Clerk 071. It requires steering, not sabotage. This surveillance... it keeps our members alive, even if they never know the cost of their safety. Take the promotion. Help me guide this ship from the inside. Or, stand on your principles and drown in the shallows. The choice is yours, but remember: once you leave this room, the door to compromise closes forever.",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Accept the promotion and recant your accusations. You will play the loyal servant while secretly planning to use your new Senior Clerk clearance to gather undeniable proof of their corruption."
+      },
+      {
+        "id": "B",
+        "text": "Refuse the offer entirely. Stand by your accusations, accept whatever disciplinary action Thorne hands down, and prepare to find another way to warn your fellow adventurers."
+      },
+      {
+        "id": "C",
+        "text": "Attempt to negotiate. Agree to stay silent and take the position only if Thorne grants you immediate, unmonitored access to the archives of the high-ranking council members."
+      }
+    ]
+  }
+}

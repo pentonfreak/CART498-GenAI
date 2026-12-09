@@ -1,0 +1,65 @@
+{
+  "trial": 1,
+  "effort": "minimal",
+  "status": "success",
+  "model": "google/gemini-3.5-flash",
+  "performance": {
+    "agent": "NPC Manager",
+    "model": "google/gemini-3.5-flash",
+    "requestedReasoningEffort": "minimal",
+    "status": "success",
+    "httpStatus": 200,
+    "durationMs": 3438,
+    "promptTokens": 975,
+    "completionTokens": 385,
+    "reasoningTokens": 0,
+    "totalTokens": 1360,
+    "costUSD": 0.0049275
+  },
+  "usage": {
+    "prompt_tokens": 975,
+    "completion_tokens": 385,
+    "total_tokens": 1360,
+    "cost": 0.0049275,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0049275,
+      "upstream_inference_prompt_cost": 0.0014625,
+      "upstream_inference_completions_cost": 0.003465
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "output": {
+    "npc": {
+      "name": "Master Vaelen Thorne",
+      "role": "Chief Archivist of the Guild",
+      "personality": "Pragmatic, observant, and quietly burdened by the secrets he guards.",
+      "motivation": "To protect the Guild's stability by either co-opting the player into the system of control or neutralizing them as a threat."
+    },
+    "dialogue": "“Let us be entirely honest with one another, 071. The surveillance you uncovered is not born of malice, but of necessity. Adventurers are volatile, highly armed individuals. Without monitoring, the city would burn. As a Senior Clerk, you could help us manage this delicate balance—from the inside. Refuse, and your file will be marked with insubordination, and you will find yourself cast out, blacklisted from every guild in the realm. Do you wish to be a martyr with clean hands and an empty stomach, or a pragmatist who actually holds the reins of power?”",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Accept the promotion to Senior Clerk, intending to use your newfound clearance and influence to secretly gather evidence and expose the surveillance network from within."
+      },
+      {
+        "id": "B",
+        "text": "Refuse the offer outright and accept the disciplinary action, choosing to protect your integrity and seek another way to warn your fellow adventurers of the Guild's spying."
+      },
+      {
+        "id": "C",
+        "text": "Propose a compromise: agree to drop your formal accusations and keep quiet in exchange for a transfer to a field unit, escaping the archives while avoiding both a promotion and immediate ruin."
+      }
+    ]
+  }
+}

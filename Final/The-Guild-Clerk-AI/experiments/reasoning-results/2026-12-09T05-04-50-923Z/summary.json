@@ -1,0 +1,58 @@
+{
+  "fixture": "controlled-results\\2026-12-08T17-18-42-229Z\\mode-C-trial-1.json",
+  "model": "google/gemini-3.5-flash",
+  "trialsPerEffort": 2,
+  "summary": [
+    {
+      "effort": "default",
+      "attempts": 2,
+      "validOutputs": 2,
+      "meanSuccessDurationMs": 7602,
+      "meanSuccessReasoningTokens": 1021,
+      "meanSuccessCostUSD": 0.0137835,
+      "totalReportedCostUSD": 0.027567
+    },
+    {
+      "effort": "low",
+      "attempts": 2,
+      "validOutputs": 2,
+      "meanSuccessDurationMs": 6222,
+      "meanSuccessReasoningTokens": 611.5,
+      "meanSuccessCostUSD": 0.0098775,
+      "totalReportedCostUSD": 0.019755
+    },
+    {
+      "effort": "minimal",
+      "attempts": 2,
+      "validOutputs": 2,
+      "meanSuccessDurationMs": 2932.5,
+      "meanSuccessReasoningTokens": 0,
+      "meanSuccessCostUSD": 0.004815,
+      "totalReportedCostUSD": 0.00963
+    }
+  ],
+  "input": {
+    "npcNarrativeInput": "Title: The High-Stakes Negotiation  \nLocation: Vault Room of the Adventurer's Guild  \nSituation: In the dimly lit Vault Room, lined with shelves of magical artifacts and important documents, you sit across from Master Vaelen Thorne. His demeanor is cool, but his eyes betray a flicker of concern. “You’ve crossed a line, Clerk 071,” he begins, his voice steady. “But I see potential in your passion. I offer you a choice: recant your accusations against the Guild and accept a promotion to Senior Clerk, where you will have access to more influential information. Or, refuse and face disciplinary action that could end your career before it truly begins.” The weight of his offer hangs in the air, leaving you to consider the implications of each path laid before you.  \nConflict: You must now grapple with the tension between ambition and ethics. Accepting the offer could grant you power and influence but may compromise your integrity and the trust of your fellow adventurers. Conversely, standing your ground could lead to grave consequences for your future in the Guild. What will you choose?",
+    "npcContext": {
+      "chapter": 2,
+      "location": "Adventurer's Guild",
+      "previousEvents": [
+        {
+          "round": 1,
+          "situation": "Title: The Guild's Records\r\nLocation: Adventurer's Guild Archives\r\nSituation: On your first day, you are assigned to organize the Guild's extensive archives of past quests and member records. As you sift through the dusty scrolls and aged tomes, you stumble upon a hidden compartment containing a collection of recent reports marked as \"Confidential.\" The documents reveal troubling information about a faction within the Guild that has been surveilling members and collecting behavioral data without their consent. \r\nConflict: You face a moral dilemma: do you confront your superiors about this breach of trust, risking your position as a Junior Clerk, or do you keep quiet and continue your work, knowing that this information could be vital to the well-being of your fellow adventurers? The risk of being caught snooping weighs heavily as you ponder your next steps.",
+          "npc": {
+            "name": "Master Vaelen Thorne",
+            "role": "Chief Archivist of the Guild",
+            "personality": "Pragmatic, observant, and quietly burdened by the secrets he guards.",
+            "motivation": "To maintain the Guild's delicate internal stability while testing the moral fiber and discretion of the new recruit."
+          },
+          "playerChoice": {
+            "id": "B",
+            "text": "Confront Vaelen about the morality of this surveillance, demanding to know how the Guild can justify spying on the very adventurers who risk their lives for it."
+          }
+        }
+      ]
+    }
+  },
+  "note": "Success means existing NPC JSON validation passed; assess narrative quality manually."
+}

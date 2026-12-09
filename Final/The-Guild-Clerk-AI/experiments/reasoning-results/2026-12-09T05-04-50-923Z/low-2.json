@@ -1,0 +1,65 @@
+{
+  "trial": 2,
+  "effort": "low",
+  "status": "success",
+  "model": "google/gemini-3.5-flash",
+  "performance": {
+    "agent": "NPC Manager",
+    "model": "google/gemini-3.5-flash",
+    "requestedReasoningEffort": "low",
+    "status": "success",
+    "httpStatus": 200,
+    "durationMs": 6138,
+    "promptTokens": 975,
+    "completionTokens": 991,
+    "reasoningTokens": 669,
+    "totalTokens": 1966,
+    "costUSD": 0.0103815
+  },
+  "usage": {
+    "prompt_tokens": 975,
+    "completion_tokens": 991,
+    "total_tokens": 1966,
+    "cost": 0.0103815,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0103815,
+      "upstream_inference_prompt_cost": 0.0014625,
+      "upstream_inference_completions_cost": 0.008919
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 669,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "output": {
+    "npc": {
+      "name": "Master Vaelen Thorne",
+      "role": "Chief Archivist of the Guild",
+      "personality": "Calculating, pragmatic, and weary of idealistic crusades.",
+      "motivation": "To neutralize the threat of a leak by co-opting the player into the system, or destroying their credibility."
+    },
+    "dialogue": "Do not mistake this for a simple bribe, Clerk. It is a lesson in governance. The surveillance you uncovered keeps this city safe from rogue mages and unstable sellswords. You cannot change a machine from the outside while broke and disgraced. Take the promotion, learn how the levers of power actually turn, or leave this room with nothing but your hollow righteousness. What is your answer?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Accept the promotion. Play along with Thorne to gain higher security clearance, intending to gather undeniable proof of their corruption from the inside."
+      },
+      {
+        "id": "B",
+        "text": "Refuse the offer. Stand by your principles, reject the corrupt promotion, and prepare to face whatever disciplinary action or exile they impose on you."
+      },
+      {
+        "id": "C",
+        "text": "Attempt to leverage what you know. Agree to stay silent only if Thorne destroys the specific files on your fellow clerks, prioritizing immediate harm reduction over your career."
+      }
+    ]
+  }
+}
