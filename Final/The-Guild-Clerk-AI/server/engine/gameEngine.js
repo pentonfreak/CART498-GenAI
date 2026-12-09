@@ -224,14 +224,56 @@ async function processChoice(
         const overseerContext =
             getStoryContext(state);
 
-        // AI 3 - Overseer
+        // In A/B, the next chapter does not depend on Overseer feedback.
+        // This provisional event contains exactly the narrative memory
+        // consumed by getNarratorContext/getNPCContext in those modes.
+        const memoryEvent = {
+            round: state.round,
+            situation: state.current.narrator.content,
+            npc: state.current.npc.content,
+            playerChoice
+        };
 
-        const overseer = await analyzeDecision(
-            state.current.narrator.content,
-            state.current.npc.content,
+        const analyze = () => analyzeDecision(
+            memoryEvent.situation,
+            memoryEvent.npc,
             playerChoice,
             overseerContext
         );
+
+        const parallel =
+            !state.experiment.feedback && state.round < state.maxRounds;
+        let overseer;
+        let nextRound;
+
+        if (parallel) {
+            const provisionalState = {
+                ...state,
+                round: state.round + 1,
+                history: [...state.history, memoryEvent]
+            };
+
+            // Wait for BOTH branches, even if one fails. This keeps the
+            // session locked until all in-flight work has settled.
+            const [analysisResult, generationResult] = await Promise.allSettled([
+                analyze(),
+                generateRound(provisionalState)
+            ]);
+
+            if (analysisResult.status === "rejected") {
+                throw analysisResult.reason;
+            }
+            if (generationResult.status === "rejected") {
+                throw generationResult.reason;
+            }
+
+            overseer = analysisResult.value;
+            nextRound = generationResult.value;
+        } else {
+            // Mode C needs the actual feedback. All endings need the
+            // final decision's analysis, irrespective of experiment mode.
+            overseer = await analyze();
+        }
 
 
         // ====================================
@@ -288,7 +330,8 @@ async function processChoice(
                 narrator: state.current.narrator.performance,
                 npc: state.current.npc.performance,
                 overseer: overseer.performance,
-                roundGenerationMs: state.current.roundGenerationMs
+                roundGenerationMs: state.current.roundGenerationMs,
+                executionStrategy: parallel ? "parallel" : "sequential"
             },
 
             // Token usage and API costs
@@ -343,6 +386,7 @@ async function processChoice(
             console.log("[PERFORMANCE] Decision", JSON.stringify({
                 mode: state.experimentMode,
                 round: state.round,
+                strategy: event.performance.executionStrategy,
                 durationMs: event.performance.decisionProcessingMs
             }));
 
@@ -371,9 +415,9 @@ async function processChoice(
         // Generate the next round according
         // to the selected experimental mode
 
-        const nextRound = await generateRound(
-            nextState
-        );
+        if (!parallel) {
+            nextRound = await generateRound(nextState);
+        }
 
         event.performance.nextRoundGenerationMs = nextRound.roundGenerationMs;
         event.performance.decisionProcessingMs =
@@ -382,6 +426,7 @@ async function processChoice(
         console.log("[PERFORMANCE] Decision", JSON.stringify({
             mode: state.experimentMode,
             round: state.round,
+                strategy: event.performance.executionStrategy,
             durationMs: event.performance.decisionProcessingMs
         }));
 
