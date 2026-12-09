@@ -757,12 +757,6 @@ function renderGame() {
 
     renderNarrativeVN();
 
-    renderNPC();
-
-    renderChoices();
-
-    renderSceneArtwork();
-
     $("story-content").scrollTop = 0;
 }
 
