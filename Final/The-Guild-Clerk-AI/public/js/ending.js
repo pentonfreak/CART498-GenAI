@@ -45,6 +45,15 @@ function loadGame() {
 
 function renderEnding() {
 
+    const romanNumbers = [
+    "I", "II", "III", "IV", "V",
+    "VI", "VII", "VIII", "IX", "X"
+];
+
+$("ending-chapter").textContent =
+    `Chapter ${romanNumbers[game.maxRounds] ||
+    game.maxRounds + 1}`;
+
     const narrative = game.ending.replace(/\*\*/g, "");
 
     const title = narrative.match(

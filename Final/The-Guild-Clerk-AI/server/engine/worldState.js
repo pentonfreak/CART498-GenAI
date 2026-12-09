@@ -3,7 +3,25 @@
 
 const { randomUUID } = require("crypto");
 
-const MAX_ROUNDS = 3;
+const MAX_ROUNDS = 7;
+
+const CHAPTER_DIRECTIONS = {
+
+    1: "Introduce the Guild, its daily activities and the player's duties. Keep the atmosphere welcoming.",
+
+    2: "Introduce administrative tasks and the collection of adventurers' information.",
+
+    3: "Gradually introduce suspicious records, unusual requests or hidden institutional practices.",
+
+    4: "Explore how information creates economic and political power.",
+
+    5: "Introduce behavioral prediction, surveillance and attempts to influence decisions.",
+
+    6: "Increase the stakes. Explore loyalty, resistance, cooperation and moral consequences.",
+
+    7: "Create a decisive moral dilemma. Prepare the story for its conclusion without deciding the ending."
+
+};
 
 // Experimental conditions
 
@@ -68,19 +86,43 @@ function createWorldState(mode = "C") {
 
 // Basic context available in every mode
 
+
 function getBaseContext(state) {
 
-    return {
+    const context = {
+
         chapter: state.round,
 
         player: state.player,
+
         location: state.location,
 
         currentObjective: state.round === 1
             ? state.currentObjective
             : "Generate the next situation."
+
     };
+
+    // Extended gameplay pacing
+
+    if (state.maxRounds === 7) {
+
+        context.totalChapters = state.maxRounds;
+
+        context.narrativeDirection =
+            CHAPTER_DIRECTIONS[state.round];
+
+        context.pacingInstruction =
+            "Use the narrative direction as a flexible " +
+            "thematic guide. Respect available story memory, " +
+            "player choices and Overseer feedback. " +
+            "Avoid premature conclusions and repetitive dilemmas.";
+
+    }
+
+    return context;
 }
+
 
 
 // Public narrative memory

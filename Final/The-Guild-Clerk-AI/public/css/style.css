@@ -798,3 +798,77 @@ a.story-button {
         animation: none;
     }
 }
+
+
+
+/* ========================================
+   ILLUSTRATED NARRATIVE
+   ======================================== */
+
+#scene-illustration {
+    margin: 20px 0;
+    padding: 8px;
+
+    border: 1px solid var(--line);
+    background: var(--panel);
+}
+
+#scene-image {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    border: 1px solid var(--gold);
+
+    animation: scene-appearance 0.8s ease;
+}
+
+#scene-image-status {
+    margin: 8px 0;
+
+    font-size: 0.8rem;
+    font-style: italic;
+    text-align: center;
+
+    color: var(--dim);
+}
+
+#story-conflict {
+    white-space: pre-wrap;
+    line-height: 1.7;
+    margin: 16px 0;
+}
+
+#npc-panel {
+    border-left: 3px solid var(--gold);
+    background: rgb(213 186 120 / 5%);
+}
+
+#npc-name {
+    color: var(--gold);
+}
+
+#npc-dialogue {
+    line-height: 1.7;
+    font-size: 1em;
+}
+
+@keyframes scene-appearance {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #scene-image {
+        animation: none;
+    }
+}

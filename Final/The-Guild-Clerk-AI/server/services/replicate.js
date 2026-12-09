@@ -41,10 +41,15 @@ async function generateImage(prompt) {
                 prompt,
 
                 negative_prompt:
-                    "blurry, low quality, distorted, text",
+                    "photorealistic, photography, 3D render, CGI, " +
+                    "anime, cartoon, glossy digital art, oil painting, " +
+                    "neon colors, oversaturated colors, modern clothing, " +
+                    "modern architecture, blurry, low quality, " +
+                    "bad anatomy, extra fingers, distorted faces, " +
+                    "text, watermark, logo, decorative border",
 
                 width: 1024,
-                height: 768,
+                height: 576,
                 num_outputs: 1,
                 num_inference_steps: 25,
                 guidance_scale: 7.5

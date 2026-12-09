@@ -58,6 +58,9 @@ async function runExperiment(mode, trial, firstEvent) {
 
     const state = createWorldState(mode);
 
+    // Preserve the original experimental configuration
+state.maxRounds = 3;
+
     // Every experiment begins from the same event
 
     state.round = 2;

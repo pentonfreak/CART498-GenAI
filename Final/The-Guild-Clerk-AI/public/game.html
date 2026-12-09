@@ -105,13 +105,42 @@
 
                 <!-- AI 1 - Narrator -->
 
-                <section id="narrative-panel" hidden>
+                
+<section id="narrative-panel" hidden>
 
-                    <p id="story-location"></p>
+    <p id="story-location"></p>
 
-                    <div id="story-situation"></div>
+    <!-- Story introduction -->
 
-                </section>
+    <div id="story-situation"></div>
+
+    <!-- AI Generated Scene -->
+
+    <figure id="scene-illustration">
+
+        <img id="scene-image"
+            alt="AI-generated illustration of the current scene"
+            hidden>
+
+        <figcaption id="scene-image-status"
+            role="status">
+            The Chronicle awaits illustration.
+        </figcaption>
+
+        <button id="generate-scene-image"
+            class="story-button"
+            type="button">
+            Generate Illustration
+        </button>
+
+    </figure>
+
+    <!-- Narrative conflict -->
+
+    <div id="story-conflict"></div>
+
+</section>
+
 
 
                 <!-- AI 2 - NPC Manager -->
@@ -178,7 +207,7 @@
                 <h2 class="side-title">Registry Status</h2>
 
                 <p>Current assignment:
-                    <strong id="round-status">1 / 3</strong>
+                    <strong id="round-status">1 / 7</strong>
                 </p>
 
                 <p>Experience Mode:

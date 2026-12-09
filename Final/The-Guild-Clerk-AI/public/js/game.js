@@ -21,7 +21,16 @@ let game = null;
 let busy = false;
 let retryAction = null;
 
-const romanNumbers = ["I", "II", "III"];
+const AUTO_ILLUSTRATE = true;
+
+let sceneRequestId = 0;
+
+const sceneIllustrations = new Map();
+
+const romanNumbers = [
+    "I", "II", "III", "IV", "V",
+    "VI", "VII", "VIII", "IX", "X"
+];
 
 
 // ========================================
@@ -208,7 +217,9 @@ function renderChapters() {
 
     finalChapter.className = "chapter";
 
-    finalChapter.textContent = "IV — The Final Report";
+    finalChapter.textContent =
+    `${romanNumbers[game.maxRounds] ||
+    game.maxRounds + 1} — The Final Report`;
 
     elements.chapterIndex.appendChild(finalChapter);
 }
@@ -218,15 +229,12 @@ function renderChapters() {
 // 6. RENDER AI NARRATIVE
 // ========================================
 
+
 function renderNarrative() {
 
     const narrative = game.situation;
 
-    // Remove basic Markdown bold formatting
-
     const cleaned = narrative.replace(/\*\*/g, "");
-
-    // Extract title and location
 
     const title = cleaned.match(
         /^Title:\s*(.+)$/im
@@ -236,23 +244,179 @@ function renderNarrative() {
         /^Location:\s*(.+)$/im
     );
 
-    elements.title.textContent =
-        title ? title[1].trim() : "Guild Assignment";
+    elements.title.textContent = title
+        ? title[1].trim()
+        : "Guild Assignment";
 
-    elements.location.textContent =
-        location ? location[1].trim() : "";
-
-    // Remove title and location from main narrative
+    elements.location.textContent = location
+        ? location[1].trim()
+        : "";
 
     const story = cleaned
         .replace(/^Title:.*$/im, "")
         .replace(/^Location:.*$/im, "")
         .trim();
 
-    elements.situation.textContent = story;
+    // Separate Situation and Conflict
+
+    const conflictMatch = story.match(
+        /(?:^|\n)\s*Conflict:\s*/i
+    );
+
+    let situation = story;
+    let conflict = "";
+
+    if (conflictMatch) {
+
+        situation = story.slice(
+            0,
+            conflictMatch.index
+        );
+
+        conflict = story.slice(
+            conflictMatch.index +
+            conflictMatch[0].length
+        );
+    }
+
+    elements.situation.textContent = situation
+        .replace(/^Situation:\s*/i, "")
+        .trim();
+
+    $("story-conflict").textContent =
+        conflict.trim();
+
+    $("story-conflict").hidden =
+        !conflict.trim();
 
     elements.narrativePanel.hidden = false;
 }
+
+
+// ========================================
+// SCENE ILLUSTRATION
+// ========================================
+
+function renderSceneArtwork() {
+
+    // Invalidate previous image requests
+
+    sceneRequestId++;
+
+    const image = $("scene-image");
+    const button = $("generate-scene-image");
+
+    image.hidden = true;
+    image.removeAttribute("src");
+
+    button.hidden = false;
+    button.disabled = false;
+
+    $("scene-image-status").textContent =
+        "The Chronicle awaits illustration.";
+
+    if (AUTO_ILLUSTRATE) {
+
+        generateSceneArtwork();
+
+    }
+}
+
+
+async function generateSceneArtwork() {
+
+    const button = $("generate-scene-image");
+
+    if (
+        !game ||
+        game.status !== "playing" ||
+        button.disabled
+    ) {
+        return;
+    }
+
+    const sessionId = game.sessionId;
+    const round = game.round;
+    const requestId = ++sceneRequestId;
+
+    const narrative = game.situation;
+
+    // Prevent old images appearing in new rounds
+
+    const isCurrentScene = () =>
+
+        requestId === sceneRequestId &&
+        game.sessionId === sessionId &&
+        game.round === round &&
+        game.status === "playing";
+
+    button.disabled = true;
+
+    $("scene-image-status").textContent =
+        "The Illustrator is painting this scene...";
+
+    try {
+
+        const result = await requestAPI(
+            "/api/illustrator",
+            { narrative }
+        );
+
+        if (!isCurrentScene()) return;
+
+        if (
+            typeof result.imageUrl !== "string" ||
+            !result.imageUrl.startsWith("/generated/")
+        ) {
+            throw new Error("Invalid illustration URL.");
+        }
+
+        // Verify that the image can be loaded
+
+        const preview = new Image();
+
+        preview.src = result.imageUrl;
+
+        await preview.decode();
+
+        if (!isCurrentScene()) return;
+
+        const image = $("scene-image");
+
+        image.src = result.imageUrl;
+        image.hidden = false;
+
+        sceneIllustrations.set(round, {
+            round,
+            ...result
+        });
+
+        $("scene-image-status").textContent =
+            "Guild Chronicle — AI-generated illustration";
+
+        button.hidden = true;
+
+    } catch (error) {
+
+        if (!isCurrentScene()) return;
+
+        $("scene-image-status").textContent =
+            "Illustration unavailable. You may continue.";
+
+        button.textContent = "Retry Illustration";
+
+        console.error(error);
+
+    } finally {
+
+        if (isCurrentScene()) {
+
+            button.disabled = false;
+
+        }
+    }
+}
+
 
 
 // ========================================
@@ -334,6 +498,8 @@ function renderGame() {
     renderNPC();
 
     renderChoices();
+
+    renderSceneArtwork();
 
     $("story-content").scrollTop = 0;
 }
@@ -432,9 +598,15 @@ function openEnding() {
     try {
 
         sessionStorage.setItem(
-            "guild-ending",
-            JSON.stringify(game)
-        );
+    "guild-ending",
+    JSON.stringify({
+        ...game,
+
+        sceneIllustrations: Array.from(
+            sceneIllustrations.values()
+        )
+    })
+);
 
         window.location.href = "ending.html";
 
@@ -454,5 +626,10 @@ function openEnding() {
 // ========================================
 
 elements.modeStatus.textContent = mode;
+
+$("generate-scene-image").addEventListener(
+    "click",
+    generateSceneArtwork
+);
 
 startGame();
