@@ -374,6 +374,7 @@ async function requestAPI(endpoint, data) {
 // 4. LOADING AND ERROR STATES
 // ========================================
 
+
 function setLoading(active, message = "") {
 
     busy = active;
@@ -391,7 +392,30 @@ function setLoading(active, message = "") {
             button.disabled = active;
 
         });
+
+    // Automatically scroll to loading message
+
+    if (active) {
+
+        elements.loading.scrollIntoView({
+
+            behavior: "smooth",
+            block: "end"
+
+        });
+
+    }
+
+    if (active) {
+
+    elements.loading.scrollIntoView({
+        behavior: "smooth",
+        block: "end"
+    });
+
 }
+}
+
 
 function clearError() {
 
@@ -807,9 +831,10 @@ async function submitChoice(choiceId) {
     clearError();
 
     setLoading(
-        true,
-        "Your decision is being processed by the Guild..."
-    );
+    true,
+    "Your decision is being processed by the Guild...\n" +
+    "Preparing your next chapter."
+);
 
     try {
 

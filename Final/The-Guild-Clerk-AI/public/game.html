@@ -94,6 +94,7 @@
                     Preparing your assignment...
                 </h1>
 
+    
                 <p id="loading-message"
                     role="status" aria-live="polite">
                     The Guild is preparing your records.
@@ -170,11 +171,7 @@
 </section>
 
 
-        <!-- Player Interaction -->
-
-        <section id="choice-panel" hidden>
-
-                   
+ 
 
 <!-- Visual Novel Controls -->
 
@@ -209,18 +206,24 @@
 </section>
 
 
+<!-- Loading Next Chapter -->
 
-                    <h2>What will you do?</h2>
+<p id="loading-message"
+    role="status"
+    aria-live="polite"
+    hidden>
+    Preparing your next chapter...
+</p>
 
-                    <div class="story-choices"
-                        id="choice-list"></div>
 
-                </section>
+<!-- Retry -->
 
-                <button class="story-button"
-                    id="retry-button" hidden>
-                    Try Again
-                </button>
+<button class="story-button"
+    id="retry-button"
+    type="button"
+    hidden>
+    Try Again
+</button>
 
             </article>
 
