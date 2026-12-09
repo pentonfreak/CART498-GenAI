@@ -145,22 +145,52 @@
 
                 <!-- AI 2 - NPC Manager -->
 
-                <section class="story-choice"
-                    id="npc-panel" hidden>
+                <section class="story-choice" id="npc-panel" hidden>
 
-                    <h2 id="npc-name"></h2>
+    <div class="npc-visual-block">
 
-                    <p id="npc-role"
-                        class="applicant-facts"></p>
+        <img id="npc-portrait"
+            alt="NPC portrait"
+            hidden>
 
-                    <blockquote id="npc-dialogue"></blockquote>
+        <div class="npc-portrait-status"
+            id="npc-portrait-status">
+            Portrait unavailable.
+        </div>
 
-                </section>
+    </div>
+
+    <h2 id="npc-name"></h2>
+
+    <p id="npc-role"
+        class="applicant-facts"></p>
+
+    <blockquote id="npc-dialogue"></blockquote>
+
+</section>
 
 
                 <!-- Player Interaction -->
 
                 <section id="choice-panel" hidden>
+
+                    <section id="vn-controls" class="story-choices">
+
+    <button class="story-button"
+        id="continue-button"
+        type="button"
+        hidden>
+        Continue
+    </button>
+
+    <button class="story-button secondary"
+        id="skip-typing-button"
+        type="button"
+        hidden>
+        Skip Text
+    </button>
+
+</section>
 
                     <h2>What will you do?</h2>
 

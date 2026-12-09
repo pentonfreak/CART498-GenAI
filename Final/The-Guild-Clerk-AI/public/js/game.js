@@ -32,6 +32,17 @@ const romanNumbers = [
     "VI", "VII", "VIII", "IX", "X"
 ];
 
+const AUTO_GENERATE_PORTRAITS = true;
+
+const portraitCache = new Map();
+
+
+let typing = false;
+let typingInterval = null;
+let typingTarget = null;
+let typingFinalText = "";
+let currentPhase = "idle";
+
 
 // ========================================
 // 2. DOM ELEMENTS
@@ -73,7 +84,150 @@ const elements = {
     gameStatus: $("game-status"),
     serverStatus: $("server-status"),
     notice: $("guild-notice")
+
+    portrait: $("npc-portrait"),
+    portraitStatus: $("npc-portrait-status"),
+    continueButton: $("continue-button"),
+    skipTypingButton: $("skip-typing-button")
 };
+
+function buildPortraitNarrative() {
+
+    const location = elements.location.textContent || "";
+
+    return `
+        Character portrait of ${game.npc.name}, ${game.npc.role}.
+        Personality: ${game.npc.personality || "Unknown"}.
+        Setting: ${location}.
+        Create a waist-up medieval fantasy storybook portrait.
+        Focus on facial expression, costume, and mood.
+        Single character only.
+    `.trim();
+}
+
+async function generatePortrait() {
+
+    const key = `${game.npc.name}::${game.npc.role}`;
+
+    if (portraitCache.has(key)) {
+
+        const cached = portraitCache.get(key);
+
+        elements.portrait.src = cached;
+        elements.portrait.hidden = false;
+        elements.portraitStatus.textContent =
+            "Portrait loaded from archive.";
+
+        return;
+    }
+
+    if (!AUTO_GENERATE_PORTRAITS) {
+
+        elements.portrait.hidden = true;
+        elements.portraitStatus.textContent =
+            "Portrait generation disabled.";
+
+        return;
+    }
+
+    elements.portrait.hidden = true;
+    elements.portraitStatus.textContent =
+        "The Guild Chronicle is sketching this character...";
+
+    try {
+
+        const result = await requestAPI(
+            "/api/illustrator",
+            {
+                narrative: buildPortraitNarrative()
+            }
+        );
+
+        if (
+            typeof result.imageUrl !== "string" ||
+            !result.imageUrl.startsWith("/generated/")
+        ) {
+            throw new Error("Invalid portrait URL.");
+        }
+
+        portraitCache.set(key, result.imageUrl);
+
+        elements.portrait.src = result.imageUrl;
+        elements.portrait.hidden = false;
+        elements.portraitStatus.textContent =
+            "Character portrait generated.";
+
+    } catch (error) {
+
+        elements.portrait.hidden = true;
+        elements.portraitStatus.textContent =
+            "Portrait unavailable.";
+
+        console.error(error);
+    }
+}
+
+
+function stopTyping(forceComplete = false) {
+
+    if (typingInterval) {
+        clearInterval(typingInterval);
+        typingInterval = null;
+    }
+
+    if (forceComplete && typingTarget) {
+        typingTarget.textContent = typingFinalText;
+    }
+
+    typing = false;
+}
+
+function typeText(element, text, speed = 18) {
+
+    stopTyping(false);
+
+    return new Promise(resolve => {
+
+        typing = true;
+        typingTarget = element;
+        typingFinalText = text;
+
+        element.textContent = "";
+
+        let index = 0;
+
+        elements.skipTypingButton.hidden = false;
+
+        typingInterval = setInterval(() => {
+
+            index++;
+            element.textContent = text.slice(0, index);
+
+            if (index >= text.length) {
+
+                stopTyping(false);
+
+                elements.skipTypingButton.hidden = true;
+
+                resolve();
+            }
+
+        }, speed);
+
+    });
+}
+
+
+function resetVNFlow() {
+
+    currentPhase = "narrative";
+
+    elements.npcPanel.hidden = true;
+    elements.choicePanel.hidden = true;
+
+    elements.continueButton.hidden = true;
+    elements.skipTypingButton.hidden = true;
+}
 
 
 // ========================================
