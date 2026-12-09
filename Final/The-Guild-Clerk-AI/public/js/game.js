@@ -315,12 +315,34 @@ async function renderNarrativeVN() {
     conflictText = $("story-conflict").textContent;
     $("story-conflict").hidden = true;
 
-    // Prepare both illustrations immediately, not at the next Continue.
-    // NPC text and choices still follow the original visual novel flow.
+    // Prioritize the scene on low-credit accounts.
+    // Prefetch portraits after the scene settles, without blocking reading.
     elements.narrativePanel.hidden = true;
 
+    const sessionId = game.sessionId;
+    const round = game.round;
     const sceneReady = renderSceneArtwork();
-    void generatePortrait();
+
+    elements.portraitStatus.textContent = AUTO_GENERATE_PORTRAITS
+        ? "Portrait queued after the scene illustration..."
+        : "Portrait generation disabled.";
+
+    const portraitKey = sessionId + "::" +
+        game.npc.name.trim().toLowerCase() + "::" +
+        String(game.npc.role || "").trim().toLowerCase();
+
+    if (portraitCache.has(portraitKey)) {
+        void generatePortrait();
+    } else if (AUTO_GENERATE_PORTRAITS) {
+        void Promise.resolve(sceneReady).then(() => {
+            if (
+                game && game.status === "playing" &&
+                game.sessionId === sessionId && game.round === round
+            ) {
+                return generatePortrait();
+            }
+        }).catch(error => console.error(error));
+    }
 
     if (AUTO_ILLUSTRATE && SCENE_REVEAL_WAIT_MS > 0) {
         setLoading(true, "Preparing your chapter and illustration...");
@@ -354,7 +376,7 @@ function renderDialogueVN() {
     elements.npcName.textContent = game.npc.name;
     elements.npcRole.textContent = game.npc.role;
 
-    // The portrait request started when the chapter was prepared.
+    // Portrait is prepared after the scene or reused from the cache.
 
     typeText(
         elements.dialogue,

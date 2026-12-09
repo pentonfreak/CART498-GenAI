@@ -5,6 +5,64 @@
 const API_URL =
     "https://api.replicate.com/v1/predictions";
 
+// Shared prediction-creation queue for this Node process.
+// Polling and downloads do not occupy the queue.
+function createPredictionQueue({
+    send = (url, options) => fetch(url, options),
+    now = Date.now,
+    sleep = ms => new Promise(resolve => setTimeout(resolve, ms)),
+    spacingMs = 11000,
+    maxRetries = 2
+} = {}) {
+    let tail = Promise.resolve();
+    let nextAllowedAt = 0;
+
+    function retryDelay(response) {
+        const value = response.headers.get("Retry-After");
+        if (value === null) return 0;
+        const seconds = Number(value);
+        if (Number.isFinite(seconds)) {
+            return Math.max(0, seconds * 1000);
+        }
+        const date = Date.parse(value);
+        return Number.isFinite(date) ? Math.max(0, date - now()) : 0;
+    }
+
+    async function create(options) {
+        for (let attempt = 0; ; attempt++) {
+            const wait = Math.max(0, nextAllowedAt - now());
+            if (wait > 0) await sleep(wait);
+            nextAllowedAt = now() + spacingMs;
+
+            // Start timeout only when the queued POST is sent.
+            const response = await send(API_URL, {
+                ...options,
+                signal: AbortSignal.timeout(60000)
+            });
+
+            if (response.status !== 429) return response;
+
+            const delay = retryDelay(response);
+            nextAllowedAt = Math.max(nextAllowedAt, now() + delay);
+
+            // Retry confirmed throttle rejections only, not timeouts.
+            if (attempt >= maxRetries || delay > 60000) return response;
+
+            if (response.body) {
+                try { await response.body.cancel(); } catch {}
+            }
+        }
+    }
+
+    return options => {
+        const task = tail.then(() => create(options));
+        tail = task.then(() => undefined, () => undefined);
+        return task;
+    };
+}
+
+const createPrediction = createPredictionQueue();
+
 async function generateImage(prompt) {
 
     const token = process.env.REPLICATE_API_TOKEN;
@@ -25,7 +83,7 @@ async function generateImage(prompt) {
 
     // Send image generation request
 
-    const response = await fetch(API_URL, {
+    const response = await createPrediction({
         method: "POST",
 
         headers: {
@@ -54,9 +112,7 @@ async function generateImage(prompt) {
                 num_inference_steps: 25,
                 guidance_scale: 7.5
             }
-        }),
-
-        signal: AbortSignal.timeout(60000)
+        })
     });
 
     let prediction = await response.json();
@@ -127,4 +183,4 @@ async function generateImage(prompt) {
     };
 }
 
-module.exports = { generateImage };
+module.exports = { generateImage, createPredictionQueue };
