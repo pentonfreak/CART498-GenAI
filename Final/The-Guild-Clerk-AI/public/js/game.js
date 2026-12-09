@@ -23,6 +23,9 @@ let retryAction = null;
 
 const AUTO_ILLUSTRATE = true;
 
+// A short synchronization window; set to 0 for immediate text.
+const SCENE_REVEAL_WAIT_MS = 8000;
+
 let sceneRequestId = 0;
 
 const sceneIllustrations = new Map();
@@ -34,7 +37,9 @@ const romanNumbers = [
 
 const AUTO_GENERATE_PORTRAITS = true;
 
+// Store in-flight promises as well as completed portraits.
 const portraitCache = new Map();
+const portraitIllustrations = new Map();
 
 
 let typing = false;
@@ -110,11 +115,11 @@ async function generatePortrait() {
 
     const sessionId = game.sessionId;
     const round = game.round;
-
-    const key = `${game.npc.name}::${game.npc.role}`;
+    const key = sessionId + "::" +
+        game.npc.name.trim().toLowerCase() + "::" +
+        String(game.npc.role || "").trim().toLowerCase();
 
     const isCurrentNPC = () =>
-
         game &&
         game.status === "playing" &&
         game.sessionId === sessionId &&
@@ -123,73 +128,76 @@ async function generatePortrait() {
     elements.portrait.hidden = true;
     elements.portrait.removeAttribute("src");
 
-    if (portraitCache.has(key)) {
-
-        elements.portrait.src = portraitCache.get(key);
-        elements.portrait.hidden = false;
-
-        elements.portraitStatus.textContent =
-            "Portrait loaded from archive.";
-
-        return;
-    }
-
     if (!AUTO_GENERATE_PORTRAITS) {
-
         elements.portraitStatus.textContent =
             "Portrait generation disabled.";
-
         return;
     }
 
+    const cached = portraitCache.has(key);
     elements.portraitStatus.textContent =
         "The Illustrator is sketching this character...";
 
-    try {
+    let pending = portraitCache.get(key);
 
-        const result = await requestAPI(
-            "/api/illustrator",
-            {
-                narrative: buildPortraitNarrative()
+    if (!pending) {
+        const narrative = buildPortraitNarrative();
+
+        pending = (async () => {
+            const result = await requestAPI(
+                "/api/illustrator",
+                { narrative }
+            );
+
+            if (
+                typeof result.imageUrl !== "string" ||
+                !result.imageUrl.startsWith("/generated/")
+            ) {
+                throw new Error("Invalid portrait URL.");
             }
-        );
 
-        if (
-            typeof result.imageUrl !== "string" ||
-            !result.imageUrl.startsWith("/generated/")
-        ) {
-            throw new Error("Invalid portrait URL.");
-        }
+            const preview = new Image();
+            preview.src = result.imageUrl;
+            await preview.decode();
+            return result;
+        })();
 
-        const preview = new Image();
+        portraitCache.set(key, pending);
+    }
 
-        preview.src = result.imageUrl;
-
-        await preview.decode();
-
-        portraitCache.set(key, result.imageUrl);
+    try {
+        const result = await pending;
 
         if (!isCurrentNPC()) return;
 
         elements.portrait.src = result.imageUrl;
         elements.portrait.hidden = false;
+        elements.portraitStatus.textContent = cached
+            ? "Portrait loaded from archive."
+            : "Character portrait generated.";
 
-        elements.portraitStatus.textContent =
-            "Character portrait generated.";
+        portraitIllustrations.set(round, {
+            round,
+            npcName: game.npc.name,
+            reused: cached,
+            ...result
+        });
 
     } catch (error) {
+
+        if (portraitCache.get(key) === pending) {
+            portraitCache.delete(key);
+        }
 
         if (!isCurrentNPC()) return;
 
         elements.portrait.hidden = true;
-
         elements.portraitStatus.textContent =
             "Portrait unavailable. You may continue.";
 
         console.error(error);
     }
 }
-
 
 
 
@@ -281,22 +289,46 @@ function resetVNFlow() {
 }
 
 
-function renderNarrativeVN() {
+// Wait briefly for the scene, but never let artwork block gameplay.
+async function waitForScene(pending, maxWait) {
+    if (!pending || maxWait <= 0) return;
+
+    let timer;
+    try {
+        await Promise.race([
+            pending,
+            new Promise(resolve => {
+                timer = setTimeout(resolve, maxWait);
+            })
+        ]);
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+async function renderNarrativeVN() {
 
     resetVNFlow();
-
     renderNarrative();
 
+    const situationText = elements.situation.textContent;
     conflictText = $("story-conflict").textContent;
-
     $("story-conflict").hidden = true;
 
-    renderSceneArtwork();
+    // Prepare both illustrations immediately, not at the next Continue.
+    // NPC text and choices still follow the original visual novel flow.
+    elements.narrativePanel.hidden = true;
 
-    typeText(
-        elements.situation,
-        elements.situation.textContent
-    );
+    const sceneReady = renderSceneArtwork();
+    void generatePortrait();
+
+    if (AUTO_ILLUSTRATE && SCENE_REVEAL_WAIT_MS > 0) {
+        setLoading(true, "Preparing your chapter and illustration...");
+        await waitForScene(sceneReady, SCENE_REVEAL_WAIT_MS);
+    }
+
+    elements.narrativePanel.hidden = false;
+    typeText(elements.situation, situationText);
 }
 
 
@@ -322,9 +354,7 @@ function renderDialogueVN() {
     elements.npcName.textContent = game.npc.name;
     elements.npcRole.textContent = game.npc.role;
 
-    // Generate portrait without blocking dialogue
-
-    generatePortrait();
+    // The portrait request started when the chapter was prepared.
 
     typeText(
         elements.dialogue,
@@ -356,9 +386,17 @@ async function requestAPI(endpoint, data) {
 
     });
 
-    const result = await response.json();
+    let result;
+    try {
+        result = await response.json();
+    } catch {
+        throw new Error(
+            "The Guild server returned an invalid response (HTTP " +
+            response.status + "). Use the Node.js server, not Go Live."
+        );
+    }
 
-    if (!response.ok || !result.success) {
+    if (!response.ok || !result?.success) {
 
         throw new Error(
             result.error || "The Guild server failed."
@@ -590,11 +628,13 @@ function renderSceneArtwork() {
     $("scene-image-status").textContent =
         "The Chronicle awaits illustration.";
 
+    button.textContent = "Generate Illustration";
+
     if (AUTO_ILLUSTRATE) {
-
-        generateSceneArtwork();
-
+        return generateSceneArtwork();
     }
+
+    return Promise.resolve();
 }
 
 
@@ -742,7 +782,7 @@ function renderChoices() {
 // 8. UPDATE INTERFACE
 // ========================================
 
-function renderGame() {
+async function renderGame() {
 
     elements.playerName.textContent = game.player.name;
 
@@ -768,7 +808,7 @@ function renderGame() {
 
     renderChapters();
 
-    renderNarrativeVN();
+    await renderNarrativeVN();
 
     $("story-content").scrollTop = 0;
 }
@@ -796,7 +836,7 @@ async function startGame() {
             { mode }
         );
 
-        renderGame();
+        await renderGame();
 
         setLoading(false);
 
@@ -845,7 +885,7 @@ async function submitChoice(choiceId) {
             return;
         }
 
-        renderGame();
+        await renderGame();
 
         setLoading(false);
 
@@ -876,6 +916,10 @@ function openEnding() {
 
         sceneIllustrations: Array.from(
             sceneIllustrations.values()
+        ),
+
+        portraitIllustrations: Array.from(
+            portraitIllustrations.values()
         )
     })
 );
