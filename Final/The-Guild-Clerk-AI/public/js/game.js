@@ -709,8 +709,8 @@ function renderNarrative() {
         : "";
 
     const story = cleaned
-        .replace(/^Title:.*$/im, "")
-        .replace(/^Location:.*$/im, "")
+        .replace(/^Title:\s*(.+)$/im, "")
+        .replace(/^Location:\s*(.+)$/im, "")
         .trim();
 
     // Separate Situation and Conflict
