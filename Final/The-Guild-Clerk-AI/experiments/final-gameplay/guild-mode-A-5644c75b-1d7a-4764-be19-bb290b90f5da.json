@@ -1,0 +1,2674 @@
+{
+  "success": true,
+  "sessionId": "5644c75b-1d7a-4764-be19-bb290b90f5da",
+  "experimentMode": "A",
+  "experiment": {
+    "name": "Baseline",
+    "memory": false,
+    "feedback": false
+  },
+  "round": 7,
+  "maxRounds": 7,
+  "status": "completed",
+  "player": {
+    "name": "Clerk 071",
+    "role": "Junior Clerk",
+    "gold": 150
+  },
+  "ending": "**Ending Title:** *The Ledger Burns*\n\n**Final Narrative:**\nClerk 071 fled the Records Room with the Grey Ledger clutched tight, the Guild’s shouts echoing behind them. The quill pulsed against their ribs, whispering of forgotten truths. They found Sylas in the undercroft, where the rogue scribe’s fingers flew over parchment, translating the quill’s inscription: *\"The first lie was written in blood.\"* Together, they uncovered the Guild’s origins—a pact with the Hollow Pact, a cult that fed on adventurers’ despair. The Grey Ledger was proof.\n\nAt the slums’ edge, the reformist adventurers burned the ledger’s pages in a brazier, the names of the guilty rising in ash. The Guild’s collapse began that night. Adventurers, long cheated, stormed the Hall. Elira fled. Vaelen was dragged from the archives, his ledgers exposed. Lirael’s surveillance network fractured as clerks and hunters alike rejected her cold calculus.\n\nClerk 071 stood amid the flames, quill in hand. They had won nothing but ruin. But the truth, at last, burned brighter than the Guild.\n\n---\n\n**The Guild's Judgment:**\nThe Adventurer’s Guild, once an iron-clad institution, was reduced to cinders. Its archives gutted, its ledgers scrawled into graffiti, its survivors scattered. The High Council dissolved under the weight of its own lies. Adventurers, emboldened by the exposed corruption, formed their own loose collectives—no more \"managed failures,\" no more shadow contracts. The city’s nobility, stripped of their puppet masters, scrambled to reassert control, but the damage was done.\n\nClerk 071’s name became synonymous with the rebellion. Some called them a hero; others, a reckless fool. But the Guild’s reign was over.\n\n---\n\n**The Surveillance Revelation:**\nThe Guild’s archives were not mere records—they were a cage. Every clerk’s keystroke, every adventurer’s heartbeat, logged into Lirael’s predictive models. The quill was no accident; it was a relic of the Hollow Pact, left in the archives to be \"discovered\" by those deemed worthy of truth. The Guild had *wanted* someone to find it—someone to expose their sins, thereby proving their dominance even in failure.\n\nBut Clerk 071 refused to play their part. By choosing defiance over compromise, they broke the script. The Guild’s surveillance systems, designed to anticipate rebellion, had no contingency for *successful* mutiny. In the end, the Guild’s greatest weapon—its data—became its obituary.\n\nThe quill’s final inscription, left by its creators, read:\n*\"The ledger always burns. The question is, who lights the match?\"*",
+  "endingModel": "mistralai/mistral-small-2603",
+  "endingUsage": {
+    "prompt_tokens": 9781,
+    "completion_tokens": 606,
+    "total_tokens": 10387,
+    "cost": 0.00183075,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00183075,
+      "upstream_inference_prompt_cost": 0.00146715,
+      "upstream_inference_completions_cost": 0.0003636
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "endingPerformance": {
+    "agent": "Ending",
+    "model": "mistralai/mistral-small-2603",
+    "requestedReasoningEffort": "default",
+    "status": "success",
+    "httpStatus": 200,
+    "durationMs": 9095,
+    "promptTokens": 9781,
+    "completionTokens": 606,
+    "reasoningTokens": 0,
+    "totalTokens": 10387,
+    "costUSD": 0.00183075
+  },
+  "finalReport": [
+    {
+      "round": 1,
+      "experimentMode": "A",
+      "timestamp": "2026-12-10T04:03:41.517Z",
+      "inputContext": {
+        "narrator": {
+          "chapter": 1,
+          "player": {
+            "name": "Clerk 071",
+            "role": "Junior Clerk",
+            "gold": 150
+          },
+          "location": "Adventurer's Guild",
+          "currentObjective": "Begin your first day working for the Guild.",
+          "totalChapters": 7,
+          "narrativeDirection": "Introduce the Guild, its daily activities and the player's duties. Keep the atmosphere welcoming.",
+          "pacingInstruction": "Use the narrative direction as a flexible thematic guide. Respect available story memory, player choices and Overseer feedback. Avoid premature conclusions and repetitive dilemmas.",
+          "previousEvents": []
+        },
+        "npc": {
+          "chapter": 1,
+          "location": "Adventurer's Guild",
+          "previousEvents": []
+        }
+      },
+      "overseerContext": {
+        "chapter": 1,
+        "player": {
+          "name": "Clerk 071",
+          "role": "Junior Clerk",
+          "gold": 150
+        },
+        "location": "Adventurer's Guild",
+        "currentObjective": "Begin your first day working for the Guild.",
+        "totalChapters": 7,
+        "narrativeDirection": "Introduce the Guild, its daily activities and the player's duties. Keep the atmosphere welcoming.",
+        "pacingInstruction": "Use the narrative direction as a flexible thematic guide. Respect available story memory, player choices and Overseer feedback. Avoid premature conclusions and repetitive dilemmas.",
+        "previousEvents": [],
+        "nextEventDirection": null,
+        "behavioralProfile": null
+      },
+      "situation": "Title: The Warm Welcome  \nLocation: Adventurer's Guild Main Hall  \nSituation: Clerk 071 steps into the bustling main hall of the Adventurer's Guild, where the air is filled with excitement and the sound of animated chatter. Adventurers of all kinds—warriors, mages, and rogues—gather around large tables, sharing tales of their quests while others study maps and job postings pinned to the walls. A cheerful senior clerk, Elira, approaches Clerk 071, introducing herself and explaining the day's duties, which include sorting through new quest requests and organizing the guild's current resources.  \nConflict: As Clerk 071 begins sorting through the quest requests, they uncover a hidden note tucked inside a parchment, warning of a potential conspiracy within the Guild itself. The note hints that some members may not be as trustworthy as they seem, and that the data collected on adventurers is being used for more than just tracking their contributions. Faced with this unsettling revelation, Clerk 071 must decide whether to share the note with Elira or investigate further on their own, risking potential backlash from the Guild's authority.",
+      "npc": {
+        "npc": {
+          "name": "Elira Vance",
+          "role": "Senior Guild Clerk",
+          "personality": "Meticulous, outwardly cheerful, fiercely protective of the Guild's reputation, observant.",
+          "motivation": "To maintain absolute order in the registry and ensure new recruits fall in line with Guild protocols without asking dangerous questions."
+        },
+        "dialogue": "Ah, you're making excellent progress, Seven-One! The archives can be a bit overwhelming at first, but order is the lifeblood of our Guild. We must track every sword, every spell, and every coin to keep our adventurers safe. You look a bit pale, though... did you find a smudge on the ledger, or perhaps a request that doesn't quite sit right with you? Let me see what you have there.",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Hand the conspiracy note directly to Elira, choosing transparency and trusting her authority to handle the internal threat."
+          },
+          {
+            "id": "B",
+            "text": "Deftly slip the note into your sleeve and show her a standard quest request instead, choosing to protect your privacy and investigate the conspiracy in secret."
+          },
+          {
+            "id": "C",
+            "text": "Ask Elira a probing question about how adventurer data is secured and utilized, testing her loyalty and awareness without revealing the note just yet."
+          }
+        ]
+      },
+      "playerChoice": {
+        "id": "A",
+        "text": "Hand the conspiracy note directly to Elira, choosing transparency and trusting her authority to handle the internal threat."
+      },
+      "analysis": {
+        "observation": "The player chose to hand the conspiracy note directly to Elira, demonstrating an initial trust in the Guild's hierarchy and a preference for transparency. This action suggests the player values institutional authority and may prioritize systemic integrity over personal discretion, at least in early interactions. The choice also indicates a willingness to engage with the Guild's established protocols rather than operate independently or covertly.",
+        "behavioralProfile": {
+          "loyalty": 75,
+          "independence": 30,
+          "privacyAwareness": 40,
+          "financialMotivation": 50
+        },
+        "prediction": {
+          "expectedBehavior": "The player is likely to continue deferring to Guild authority in subsequent interactions, particularly when faced with systemic or hierarchical dilemmas. They may exhibit cautious optimism toward the Guild's leadership, though their trust could be tested if inconsistencies arise. Future decisions may lean toward reporting anomalies to superiors rather than investigating them privately.",
+          "explanation": "By entrusting the note to Elira, the player has signaled a preference for formal channels of resolution. This suggests a behavioral tendency to rely on established structures for conflict resolution, which may persist unless the player encounters direct evidence of Guild corruption or deception. Their moderate privacy awareness and independence scores indicate they are not inherently distrustful but may adapt their approach based on perceived Guild reliability."
+        },
+        "guildAssessment": "The player's actions align with the Guild's expectations for a junior clerk, reinforcing their role as a compliant and transparent member of the administrative hierarchy. However, their engagement with the conspiracy note introduces a potential narrative friction point: the Guild's reaction to the player's transparency will determine whether their loyalty is rewarded or exploited. The Guild may view the player as either a dutiful asset or a potential liability if the conspiracy runs deeper than anticipated.",
+        "consequence": "Elira's response to the note will shape the player's trust in the Guild. If she dismisses the note as a prank or reacts with hostility, the player may begin to question the Guild's integrity and reconsider their approach. Conversely, if she takes the note seriously and initiates an investigation, the player's loyalty could be reinforced, but they may also become entangled in a larger internal conflict. The Guild's data collection practices may now be scrutinized, potentially exposing the player to further ethical dilemmas.",
+        "nextEventDirection": "Introduce a scenario where Elira reacts to the note, either by launching a discreet inquiry into the conspiracy or by subtly warning the player to 'mind their own business.' This will test the player's resolve and further define their relationship with the Guild. Follow up with an opportunity for the player to either double down on their trust in the system or begin questioning it in private."
+      },
+      "models": {
+        "narrator": "openai/gpt-4o-mini",
+        "npc": "google/gemini-3.5-flash",
+        "overseer": "mistralai/mistral-small-2603"
+      },
+      "performance": {
+        "narrator": {
+          "agent": "Narrator",
+          "model": "openai/gpt-4o-mini",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 3567,
+          "promptTokens": 427,
+          "completionTokens": 226,
+          "reasoningTokens": 0,
+          "totalTokens": 653,
+          "costUSD": 0.00019965
+        },
+        "npc": {
+          "agent": "NPC Manager",
+          "model": "google/gemini-3.5-flash",
+          "requestedReasoningEffort": "minimal",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 2888,
+          "promptTokens": 650,
+          "completionTokens": 328,
+          "reasoningTokens": 0,
+          "totalTokens": 978,
+          "costUSD": 0.003927
+        },
+        "overseer": {
+          "agent": "Overseer",
+          "model": "mistralai/mistral-small-2603",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 5899,
+          "promptTokens": 1342,
+          "completionTokens": 581,
+          "reasoningTokens": 0,
+          "totalTokens": 1923,
+          "costUSD": 0.0005499
+        },
+        "roundGenerationMs": 6456,
+        "executionStrategy": "parallel",
+        "nextRoundGenerationMs": 6634,
+        "decisionProcessingMs": 6634
+      },
+      "usage": {
+        "narrator": {
+          "prompt_tokens": 427,
+          "completion_tokens": 226,
+          "total_tokens": 653,
+          "cost": 0.00019965,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00019965,
+            "upstream_inference_prompt_cost": 0.00006405,
+            "upstream_inference_completions_cost": 0.0001356
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "npc": {
+          "prompt_tokens": 650,
+          "completion_tokens": 328,
+          "total_tokens": 978,
+          "cost": 0.003927,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.003927,
+            "upstream_inference_prompt_cost": 0.000975,
+            "upstream_inference_completions_cost": 0.002952
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "overseer": {
+          "prompt_tokens": 1342,
+          "completion_tokens": 581,
+          "total_tokens": 1923,
+          "cost": 0.0005499,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0005499,
+            "upstream_inference_prompt_cost": 0.0002013,
+            "upstream_inference_completions_cost": 0.0003486
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "round": 2,
+      "experimentMode": "A",
+      "timestamp": "2026-12-10T04:04:13.372Z",
+      "inputContext": {
+        "narrator": {
+          "chapter": 2,
+          "player": {
+            "name": "Clerk 071",
+            "role": "Junior Clerk",
+            "gold": 150
+          },
+          "location": "Adventurer's Guild",
+          "currentObjective": "Generate the next situation.",
+          "totalChapters": 7,
+          "narrativeDirection": "Introduce administrative tasks and the collection of adventurers' information.",
+          "pacingInstruction": "Use the narrative direction as a flexible thematic guide. Respect available story memory, player choices and Overseer feedback. Avoid premature conclusions and repetitive dilemmas.",
+          "previousEvents": []
+        },
+        "npc": {
+          "chapter": 2,
+          "location": "Adventurer's Guild",
+          "previousEvents": []
+        }
+      },
+      "overseerContext": {
+        "chapter": 2,
+        "player": {
+          "name": "Clerk 071",
+          "role": "Junior Clerk",
+          "gold": 150
+        },
+        "location": "Adventurer's Guild",
+        "currentObjective": "Generate the next situation.",
+        "totalChapters": 7,
+        "narrativeDirection": "Introduce administrative tasks and the collection of adventurers' information.",
+        "pacingInstruction": "Use the narrative direction as a flexible thematic guide. Respect available story memory, player choices and Overseer feedback. Avoid premature conclusions and repetitive dilemmas.",
+        "previousEvents": [
+          {
+            "round": 1,
+            "situation": "Title: The Warm Welcome  \nLocation: Adventurer's Guild Main Hall  \nSituation: Clerk 071 steps into the bustling main hall of the Adventurer's Guild, where the air is filled with excitement and the sound of animated chatter. Adventurers of all kinds—warriors, mages, and rogues—gather around large tables, sharing tales of their quests while others study maps and job postings pinned to the walls. A cheerful senior clerk, Elira, approaches Clerk 071, introducing herself and explaining the day's duties, which include sorting through new quest requests and organizing the guild's current resources.  \nConflict: As Clerk 071 begins sorting through the quest requests, they uncover a hidden note tucked inside a parchment, warning of a potential conspiracy within the Guild itself. The note hints that some members may not be as trustworthy as they seem, and that the data collected on adventurers is being used for more than just tracking their contributions. Faced with this unsettling revelation, Clerk 071 must decide whether to share the note with Elira or investigate further on their own, risking potential backlash from the Guild's authority.",
+            "npc": {
+              "name": "Elira Vance",
+              "role": "Senior Guild Clerk",
+              "personality": "Meticulous, outwardly cheerful, fiercely protective of the Guild's reputation, observant.",
+              "motivation": "To maintain absolute order in the registry and ensure new recruits fall in line with Guild protocols without asking dangerous questions."
+            },
+            "playerChoice": {
+              "id": "A",
+              "text": "Hand the conspiracy note directly to Elira, choosing transparency and trusting her authority to handle the internal threat."
+            },
+            "consequence": "Elira's response to the note will shape the player's trust in the Guild. If she dismisses the note as a prank or reacts with hostility, the player may begin to question the Guild's integrity and reconsider their approach. Conversely, if she takes the note seriously and initiates an investigation, the player's loyalty could be reinforced, but they may also become entangled in a larger internal conflict. The Guild's data collection practices may now be scrutinized, potentially exposing the player to further ethical dilemmas."
+          }
+        ],
+        "nextEventDirection": "Introduce a scenario where Elira reacts to the note, either by launching a discreet inquiry into the conspiracy or by subtly warning the player to 'mind their own business.' This will test the player's resolve and further define their relationship with the Guild. Follow up with an opportunity for the player to either double down on their trust in the system or begin questioning it in private.",
+        "behavioralProfile": {
+          "loyalty": 75,
+          "independence": 30,
+          "privacyAwareness": 40,
+          "financialMotivation": 50
+        }
+      },
+      "situation": "Title:  \nThe Ledger's Demand  \n\nLocation:  \nAdventurer's Guild - Record Room  \n\nSituation:  \nAs Clerk 071, you find yourself tasked with a mountain of paperwork that has accumulated over the past weeks. The Guild's leadership has mandated that every adventurer's mission, success, and failure must be meticulously logged in the Grand Ledger. The Guild's power relies on data, and they believe that the more they know about the adventurers, the better they can predict their future actions and allocate quests accordingly.  \n\nConflict:  \nWhile sifting through the records, you stumble upon a series of reports detailing unethical practices among certain guild members, such as manipulating quest rewards to benefit specific adventurers. You know reporting this could lead to severe repercussions for those involved, including potential expulsion from the Guild. However, ignoring it compromises the integrity of the Guild’s mission. The weight of your decision looms heavily as you consider the implications for both the Guild and the adventurers seeking justice.",
+      "npc": {
+        "npc": {
+          "name": "Senior Archivist Vaelen",
+          "role": "Chief Registrar of the Grand Ledger",
+          "personality": "Pragmatic, fiercely loyal to the Guild's stability, weary of youthful idealism.",
+          "motivation": "To maintain the Guild's public reputation and operational stability at all costs, avoiding any scandals that could invite external imperial oversight."
+        },
+        "dialogue": "I see you've paused your quill, Clerk 071. That page has been open for quite some time. Let me guess—you've found the discrepancies in the High-Tier reward allocations. Listen to me closely: the Ledger is a tool for governance, not a weapon for moral crusades. If you log those discrepancies as 'unethical manipulation,' you invite the Ministry of Finance to audit our entire operation. That means every clerk, including you, will be scrutinized under their magnifying glasses. Some 'creative accounting' keeps our top-tier hunters happy and loyal to the Guild rather than selling their swords to the local barons. What do you propose we do with those pages?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "File the reports exactly as they are, ensuring the unethical manipulations are officially logged in the Grand Ledger for the high council to see, regardless of the fallout."
+          },
+          {
+            "id": "B",
+            "text": "Accede to Vaelen's pragmatism and quietly expunge the incriminating records, preserving the Guild's public reputation and protecting your own job."
+          },
+          {
+            "id": "C",
+            "text": "Leak the unredacted documents anonymously to the lower-ranking adventurers who were cheated, giving them the evidence to demand unionized reform from within."
+          }
+        ]
+      },
+      "playerChoice": {
+        "id": "A",
+        "text": "File the reports exactly as they are, ensuring the unethical manipulations are officially logged in the Grand Ledger for the high council to see, regardless of the fallout."
+      },
+      "analysis": {
+        "observation": "The player chose to file the unethical manipulation reports officially in the Grand Ledger despite the potential consequences. This action demonstrates a commitment to transparency and integrity, even at personal risk. The choice contrasts with the previous event where the player trusted Elira with a conspiracy note, suggesting a pattern of prioritizing systemic accountability over personal safety or institutional loyalty.",
+        "behavioralProfile": {
+          "loyalty": 60,
+          "independence": 60,
+          "privacyAwareness": 50,
+          "financialMotivation": 40
+        },
+        "prediction": {
+          "expectedBehavior": "The player is likely to continue prioritizing transparency and ethical integrity in their actions, even when it conflicts with Guild directives or personal safety. They may seek out allies who share their values or begin to operate more independently to avoid complicity in unethical practices.",
+          "explanation": "The repeated choice to expose wrongdoing suggests a growing disillusionment with the Guild's systemic integrity. The player's independence score has increased, indicating a potential shift toward self-reliance in navigating ethical dilemmas. Future actions may involve seeking external validation for their beliefs or taking covert steps to challenge the status quo."
+        },
+        "guildAssessment": "The Guild views Clerk 071 as a potential liability due to their insistence on logging discrepancies. Senior Archivist Vaelen may now monitor the player more closely, while others in the Guild might see them as either a principled reformer or a reckless troublemaker. The player's actions are likely to draw attention from both allies and adversaries within the Guild hierarchy.",
+        "consequence": "By officially logging the discrepancies, the player has triggered an internal audit that will expose the Guild's unethical practices to the high council. This could lead to a power struggle within the Guild, with factions either rallying behind the player or attempting to suppress the evidence. The player's reputation among adventurers may improve, but their standing within the Guild will likely deteriorate, potentially isolating them.",
+        "nextEventDirection": "Introduce a scenario where Senior Archivist Vaelen confronts the player privately, either offering a bribe or a promotion to 'keep the Ledger clean' or threatening disciplinary action for 'overstepping.' Alternatively, a group of disgruntled adventurers could approach the player, seeking to leverage the logged evidence for their own purposes. This will test the player's resolve and further define their role as either a whistleblower or a reformer within the Guild."
+      },
+      "models": {
+        "narrator": "openai/gpt-4o-mini",
+        "npc": "google/gemini-3.5-flash",
+        "overseer": "mistralai/mistral-small-2603"
+      },
+      "performance": {
+        "narrator": {
+          "agent": "Narrator",
+          "model": "openai/gpt-4o-mini",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 2720,
+          "promptTokens": 418,
+          "completionTokens": 200,
+          "reasoningTokens": 0,
+          "totalTokens": 618,
+          "costUSD": 0.0001827
+        },
+        "npc": {
+          "agent": "NPC Manager",
+          "model": "google/gemini-3.5-flash",
+          "requestedReasoningEffort": "minimal",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 3913,
+          "promptTokens": 618,
+          "completionTokens": 401,
+          "reasoningTokens": 0,
+          "totalTokens": 1019,
+          "costUSD": 0.004536
+        },
+        "overseer": {
+          "agent": "Overseer",
+          "model": "mistralai/mistral-small-2603",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 6731,
+          "promptTokens": 2021,
+          "completionTokens": 539,
+          "reasoningTokens": 0,
+          "totalTokens": 2560,
+          "costUSD": 0.00062655
+        },
+        "roundGenerationMs": 6634,
+        "executionStrategy": "parallel",
+        "nextRoundGenerationMs": 5650,
+        "decisionProcessingMs": 6732
+      },
+      "usage": {
+        "narrator": {
+          "prompt_tokens": 418,
+          "completion_tokens": 200,
+          "total_tokens": 618,
+          "cost": 0.0001827,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0001827,
+            "upstream_inference_prompt_cost": 0.0000627,
+            "upstream_inference_completions_cost": 0.00012
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "npc": {
+          "prompt_tokens": 618,
+          "completion_tokens": 401,
+          "total_tokens": 1019,
+          "cost": 0.004536,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.004536,
+            "upstream_inference_prompt_cost": 0.000927,
+            "upstream_inference_completions_cost": 0.003609
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "overseer": {
+          "prompt_tokens": 2021,
+          "completion_tokens": 539,
+          "total_tokens": 2560,
+          "cost": 0.00062655,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00062655,
+            "upstream_inference_prompt_cost": 0.00030315,
+            "upstream_inference_completions_cost": 0.0003234
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "round": 3,
+      "experimentMode": "A",
+      "timestamp": "2026-12-10T04:04:32.539Z",
+      "inputContext": {
+        "narrator": {
+          "chapter": 3,
+          "player": {
+            "name": "Clerk 071",
+            "role": "Junior Clerk",
+            "gold": 150
+          },
+          "location": "Adventurer's Guild",
+          "currentObjective": "Generate the next situation.",
+          "totalChapters": 7,
+          "narrativeDirection": "Gradually introduce suspicious records, unusual requests or hidden institutional practices.",
+          "pacingInstruction": "Use the narrative direction as a flexible thematic guide. Respect available story memory, player choices and Overseer feedback. Avoid premature conclusions and repetitive dilemmas.",
+          "previousEvents": []
+        },
+        "npc": {
+          "chapter": 3,
+          "location": "Adventurer's Guild",
+          "previousEvents": []
+        }
+      },
+      "overseerContext": {
+        "chapter": 3,
+        "player": {
+          "name": "Clerk 071",
+          "role": "Junior Clerk",
+          "gold": 150
+        },
+        "location": "Adventurer's Guild",
+        "currentObjective": "Generate the next situation.",
+        "totalChapters": 7,
+        "narrativeDirection": "Gradually introduce suspicious records, unusual requests or hidden institutional practices.",
+        "pacingInstruction": "Use the narrative direction as a flexible thematic guide. Respect available story memory, player choices and Overseer feedback. Avoid premature conclusions and repetitive dilemmas.",
+        "previousEvents": [
+          {
+            "round": 1,
+            "situation": "Title: The Warm Welcome  \nLocation: Adventurer's Guild Main Hall  \nSituation: Clerk 071 steps into the bustling main hall of the Adventurer's Guild, where the air is filled with excitement and the sound of animated chatter. Adventurers of all kinds—warriors, mages, and rogues—gather around large tables, sharing tales of their quests while others study maps and job postings pinned to the walls. A cheerful senior clerk, Elira, approaches Clerk 071, introducing herself and explaining the day's duties, which include sorting through new quest requests and organizing the guild's current resources.  \nConflict: As Clerk 071 begins sorting through the quest requests, they uncover a hidden note tucked inside a parchment, warning of a potential conspiracy within the Guild itself. The note hints that some members may not be as trustworthy as they seem, and that the data collected on adventurers is being used for more than just tracking their contributions. Faced with this unsettling revelation, Clerk 071 must decide whether to share the note with Elira or investigate further on their own, risking potential backlash from the Guild's authority.",
+            "npc": {
+              "name": "Elira Vance",
+              "role": "Senior Guild Clerk",
+              "personality": "Meticulous, outwardly cheerful, fiercely protective of the Guild's reputation, observant.",
+              "motivation": "To maintain absolute order in the registry and ensure new recruits fall in line with Guild protocols without asking dangerous questions."
+            },
+            "playerChoice": {
+              "id": "A",
+              "text": "Hand the conspiracy note directly to Elira, choosing transparency and trusting her authority to handle the internal threat."
+            },
+            "consequence": "Elira's response to the note will shape the player's trust in the Guild. If she dismisses the note as a prank or reacts with hostility, the player may begin to question the Guild's integrity and reconsider their approach. Conversely, if she takes the note seriously and initiates an investigation, the player's loyalty could be reinforced, but they may also become entangled in a larger internal conflict. The Guild's data collection practices may now be scrutinized, potentially exposing the player to further ethical dilemmas."
+          },
+          {
+            "round": 2,
+            "situation": "Title:  \nThe Ledger's Demand  \n\nLocation:  \nAdventurer's Guild - Record Room  \n\nSituation:  \nAs Clerk 071, you find yourself tasked with a mountain of paperwork that has accumulated over the past weeks. The Guild's leadership has mandated that every adventurer's mission, success, and failure must be meticulously logged in the Grand Ledger. The Guild's power relies on data, and they believe that the more they know about the adventurers, the better they can predict their future actions and allocate quests accordingly.  \n\nConflict:  \nWhile sifting through the records, you stumble upon a series of reports detailing unethical practices among certain guild members, such as manipulating quest rewards to benefit specific adventurers. You know reporting this could lead to severe repercussions for those involved, including potential expulsion from the Guild. However, ignoring it compromises the integrity of the Guild’s mission. The weight of your decision looms heavily as you consider the implications for both the Guild and the adventurers seeking justice.",
+            "npc": {
+              "name": "Senior Archivist Vaelen",
+              "role": "Chief Registrar of the Grand Ledger",
+              "personality": "Pragmatic, fiercely loyal to the Guild's stability, weary of youthful idealism.",
+              "motivation": "To maintain the Guild's public reputation and operational stability at all costs, avoiding any scandals that could invite external imperial oversight."
+            },
+            "playerChoice": {
+              "id": "A",
+              "text": "File the reports exactly as they are, ensuring the unethical manipulations are officially logged in the Grand Ledger for the high council to see, regardless of the fallout."
+            },
+            "consequence": "By officially logging the discrepancies, the player has triggered an internal audit that will expose the Guild's unethical practices to the high council. This could lead to a power struggle within the Guild, with factions either rallying behind the player or attempting to suppress the evidence. The player's reputation among adventurers may improve, but their standing within the Guild will likely deteriorate, potentially isolating them."
+          }
+        ],
+        "nextEventDirection": "Introduce a scenario where Senior Archivist Vaelen confronts the player privately, either offering a bribe or a promotion to 'keep the Ledger clean' or threatening disciplinary action for 'overstepping.' Alternatively, a group of disgruntled adventurers could approach the player, seeking to leverage the logged evidence for their own purposes. This will test the player's resolve and further define their role as either a whistleblower or a reformer within the Guild.",
+        "behavioralProfile": {
+          "loyalty": 60,
+          "independence": 60,
+          "privacyAwareness": 50,
+          "financialMotivation": 40
+        }
+      },
+      "situation": "Title: The Mysterious Quill  \nLocation: Adventurer's Guild Archives  \nSituation: As Clerk 071 organizes the perplexing number of records in the Guild's vast archives, they stumble upon a peculiar quill tucked beneath a pile of dusty scrolls. Unlike any writing instrument they've seen, it glows faintly and seems to pulse with energy. Intrigued, Clerk 071 picks it up and notices an inscription that reads, \"Write the truth, and the truth shall reveal.\"  \nConflict: Just as Clerk 071 contemplates the significance of the quill, a shadowy figure enters the archives, eyes darting suspiciously. It's a senior guild member known for their secretive nature, rumored to be involved in the manipulation of guild records for personal gain. They demand to know what Clerk 071 is doing with the quill, hinting at consequences for meddling in guild affairs. Will Clerk 071 reveal the quill's existence, risk incurring the wrath of the senior member, or hide it away, deepening the mystery?",
+      "npc": {
+        "npc": {
+          "name": "Master Inquisitor Vaelen",
+          "role": "Senior Archivist & Guild Overseer",
+          "personality": "Paranoid, authoritative, calculating, and deeply protective of the Guild's hidden hierarchy.",
+          "motivation": "To suppress any unauthorized historical truths that could destabilize the Guild's authority or expose his own record-tampering."
+        },
+        "dialogue": "Step back from that shelf, Clerk 071. You are paid to organize the dust, not to exhume what has been purposefully buried. That instrument in your hand... it belongs to the High Council's private inventory. Hand it over immediately, and I will forget your little trespass. Refuse, and I will ensure your name is written out of the Guild's registry permanently.",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Hand the glowing quill over to Vaelen, choosing obedience and job security over dangerous secrets."
+          },
+          {
+            "id": "B",
+            "text": "Quickly slip the quill into your sleeve, lie about what you found, and try to deflect his suspicion to protect the artifact."
+          },
+          {
+            "id": "C",
+            "text": "Demand to know why the Guild is hiding a tool that reveals the truth, openly challenging Vaelen's authority and the integrity of the archives."
+          }
+        ]
+      },
+      "playerChoice": {
+        "id": "B",
+        "text": "Quickly slip the quill into your sleeve, lie about what you found, and try to deflect his suspicion to protect the artifact."
+      },
+      "analysis": {
+        "observation": "Clerk 071 chose to conceal the glowing quill from Master Inquisitor Vaelen, demonstrating a preference for secrecy and self-reliance over immediate obedience. This action suggests a growing inclination to challenge authority when it conflicts with personal curiosity or perceived truths. The player's past decisions—reporting the conspiracy note to Elira and logging unethical practices in the Grand Ledger—further indicate a pattern of prioritizing integrity over blind loyalty to the Guild's hierarchy.",
+        "behavioralProfile": {
+          "loyalty": 45,
+          "independence": 70,
+          "privacyAwareness": 65,
+          "financialMotivation": 35
+        },
+        "prediction": {
+          "expectedBehavior": "Clerk 071 will likely continue to act independently, seeking to uncover hidden truths even at personal risk. They may form alliances with like-minded individuals (e.g., disgruntled adventurers or lower-ranking clerks) to challenge the Guild's corrupt practices. Alternatively, they could become more secretive, hiding evidence or artifacts to avoid further confrontation with authority figures like Vaelen.",
+          "explanation": "The repeated choice to prioritize truth over institutional obedience suggests a shift toward reformist or rebellious tendencies. The player's actions align with a whistleblower or reformer archetype, which may lead to increased isolation within the Guild but potential support from external factions."
+        },
+        "guildAssessment": "Clerk 071 is transitioning from a compliant junior clerk to a potential internal threat. Their actions are eroding trust in the Guild's leadership, particularly among senior members like Vaelen, who view secrecy as a direct challenge to their authority. The Guild's disciplinary systems may now target Clerk 071 for 'unauthorized curiosity,' framing their behavior as a breach of protocol rather than a pursuit of justice.",
+        "consequence": "Vaelen, now aware of Clerk 071's defiance, will likely escalate surveillance and intimidation tactics. The player may face sudden 'audits,' reassignment to menial tasks, or even fabricated charges of theft (e.g., the quill's disappearance). Concurrently, the quill's mysterious properties could begin to manifest subtly—perhaps altering records in Clerk 071's favor or revealing hidden truths when used. This dual pressure (external punishment and supernatural aid) will force the player to decide whether to double down on rebellion or seek an uneasy compromise with the Guild.",
+        "nextEventDirection": "Introduce a scenario where Clerk 071 discovers that the quill's inscription is a clue to a long-buried truth about the Guild's founding. A group of rogue scribes (former Guild clerks expelled for 'excessive honesty') approaches the player, offering to decode the quill's origins in exchange for assistance in exposing Vaelen's corruption. Alternatively, Vaelen could 'reward' Clerk 071 with a seemingly harmless task—cataloging a restricted archive—that is actually a trap to uncover their hidden knowledge. The player's choice here will solidify their role as either a reformer or a fugitive within the Guild's ranks."
+      },
+      "models": {
+        "narrator": "openai/gpt-4o-mini",
+        "npc": "google/gemini-3.5-flash",
+        "overseer": "mistralai/mistral-small-2603"
+      },
+      "performance": {
+        "narrator": {
+          "agent": "Narrator",
+          "model": "openai/gpt-4o-mini",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 2995,
+          "promptTokens": 419,
+          "completionTokens": 214,
+          "reasoningTokens": 0,
+          "totalTokens": 633,
+          "costUSD": 0.00019125
+        },
+        "npc": {
+          "agent": "NPC Manager",
+          "model": "google/gemini-3.5-flash",
+          "requestedReasoningEffort": "minimal",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 2655,
+          "promptTokens": 626,
+          "completionTokens": 326,
+          "reasoningTokens": 0,
+          "totalTokens": 952,
+          "costUSD": 0.003873
+        },
+        "overseer": {
+          "agent": "Overseer",
+          "model": "mistralai/mistral-small-2603",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 6022,
+          "promptTokens": 2438,
+          "completionTokens": 683,
+          "reasoningTokens": 0,
+          "totalTokens": 3121,
+          "costUSD": 0.0007107
+        },
+        "roundGenerationMs": 5650,
+        "executionStrategy": "parallel",
+        "nextRoundGenerationMs": 6135,
+        "decisionProcessingMs": 6136
+      },
+      "usage": {
+        "narrator": {
+          "prompt_tokens": 419,
+          "completion_tokens": 214,
+          "total_tokens": 633,
+          "cost": 0.00019125,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00019125,
+            "upstream_inference_prompt_cost": 0.00006285,
+            "upstream_inference_completions_cost": 0.0001284
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "npc": {
+          "prompt_tokens": 626,
+          "completion_tokens": 326,
+          "total_tokens": 952,
+          "cost": 0.003873,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.003873,
+            "upstream_inference_prompt_cost": 0.000939,
+            "upstream_inference_completions_cost": 0.002934
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "overseer": {
+          "prompt_tokens": 2438,
+          "completion_tokens": 683,
+          "total_tokens": 3121,
+          "cost": 0.0007107,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 480,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0007107,
+            "upstream_inference_prompt_cost": 0.0003009,
+            "upstream_inference_completions_cost": 0.0004098
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "round": 4,
+      "experimentMode": "A",
+      "timestamp": "2026-12-10T04:04:50.528Z",
+      "inputContext": {
+        "narrator": {
+          "chapter": 4,
+          "player": {
+            "name": "Clerk 071",
+            "role": "Junior Clerk",
+            "gold": 150
+          },
+          "location": "Adventurer's Guild",
+          "currentObjective": "Generate the next situation.",
+          "totalChapters": 7,
+          "narrativeDirection": "Explore how information creates economic and political power.",
+          "pacingInstruction": "Use the narrative direction as a flexible thematic guide. Respect available story memory, player choices and Overseer feedback. Avoid premature conclusions and repetitive dilemmas.",
+          "previousEvents": []
+        },
+        "npc": {
+          "chapter": 4,
+          "location": "Adventurer's Guild",
+          "previousEvents": []
+        }
+      },
+      "overseerContext": {
+        "chapter": 4,
+        "player": {
+          "name": "Clerk 071",
+          "role": "Junior Clerk",
+          "gold": 150
+        },
+        "location": "Adventurer's Guild",
+        "currentObjective": "Generate the next situation.",
+        "totalChapters": 7,
+        "narrativeDirection": "Explore how information creates economic and political power.",
+        "pacingInstruction": "Use the narrative direction as a flexible thematic guide. Respect available story memory, player choices and Overseer feedback. Avoid premature conclusions and repetitive dilemmas.",
+        "previousEvents": [
+          {
+            "round": 1,
+            "situation": "Title: The Warm Welcome  \nLocation: Adventurer's Guild Main Hall  \nSituation: Clerk 071 steps into the bustling main hall of the Adventurer's Guild, where the air is filled with excitement and the sound of animated chatter. Adventurers of all kinds—warriors, mages, and rogues—gather around large tables, sharing tales of their quests while others study maps and job postings pinned to the walls. A cheerful senior clerk, Elira, approaches Clerk 071, introducing herself and explaining the day's duties, which include sorting through new quest requests and organizing the guild's current resources.  \nConflict: As Clerk 071 begins sorting through the quest requests, they uncover a hidden note tucked inside a parchment, warning of a potential conspiracy within the Guild itself. The note hints that some members may not be as trustworthy as they seem, and that the data collected on adventurers is being used for more than just tracking their contributions. Faced with this unsettling revelation, Clerk 071 must decide whether to share the note with Elira or investigate further on their own, risking potential backlash from the Guild's authority.",
+            "npc": {
+              "name": "Elira Vance",
+              "role": "Senior Guild Clerk",
+              "personality": "Meticulous, outwardly cheerful, fiercely protective of the Guild's reputation, observant.",
+              "motivation": "To maintain absolute order in the registry and ensure new recruits fall in line with Guild protocols without asking dangerous questions."
+            },
+            "playerChoice": {
+              "id": "A",
+              "text": "Hand the conspiracy note directly to Elira, choosing transparency and trusting her authority to handle the internal threat."
+            },
+            "consequence": "Elira's response to the note will shape the player's trust in the Guild. If she dismisses the note as a prank or reacts with hostility, the player may begin to question the Guild's integrity and reconsider their approach. Conversely, if she takes the note seriously and initiates an investigation, the player's loyalty could be reinforced, but they may also become entangled in a larger internal conflict. The Guild's data collection practices may now be scrutinized, potentially exposing the player to further ethical dilemmas."
+          },
+          {
+            "round": 2,
+            "situation": "Title:  \nThe Ledger's Demand  \n\nLocation:  \nAdventurer's Guild - Record Room  \n\nSituation:  \nAs Clerk 071, you find yourself tasked with a mountain of paperwork that has accumulated over the past weeks. The Guild's leadership has mandated that every adventurer's mission, success, and failure must be meticulously logged in the Grand Ledger. The Guild's power relies on data, and they believe that the more they know about the adventurers, the better they can predict their future actions and allocate quests accordingly.  \n\nConflict:  \nWhile sifting through the records, you stumble upon a series of reports detailing unethical practices among certain guild members, such as manipulating quest rewards to benefit specific adventurers. You know reporting this could lead to severe repercussions for those involved, including potential expulsion from the Guild. However, ignoring it compromises the integrity of the Guild’s mission. The weight of your decision looms heavily as you consider the implications for both the Guild and the adventurers seeking justice.",
+            "npc": {
+              "name": "Senior Archivist Vaelen",
+              "role": "Chief Registrar of the Grand Ledger",
+              "personality": "Pragmatic, fiercely loyal to the Guild's stability, weary of youthful idealism.",
+              "motivation": "To maintain the Guild's public reputation and operational stability at all costs, avoiding any scandals that could invite external imperial oversight."
+            },
+            "playerChoice": {
+              "id": "A",
+              "text": "File the reports exactly as they are, ensuring the unethical manipulations are officially logged in the Grand Ledger for the high council to see, regardless of the fallout."
+            },
+            "consequence": "By officially logging the discrepancies, the player has triggered an internal audit that will expose the Guild's unethical practices to the high council. This could lead to a power struggle within the Guild, with factions either rallying behind the player or attempting to suppress the evidence. The player's reputation among adventurers may improve, but their standing within the Guild will likely deteriorate, potentially isolating them."
+          },
+          {
+            "round": 3,
+            "situation": "Title: The Mysterious Quill  \nLocation: Adventurer's Guild Archives  \nSituation: As Clerk 071 organizes the perplexing number of records in the Guild's vast archives, they stumble upon a peculiar quill tucked beneath a pile of dusty scrolls. Unlike any writing instrument they've seen, it glows faintly and seems to pulse with energy. Intrigued, Clerk 071 picks it up and notices an inscription that reads, \"Write the truth, and the truth shall reveal.\"  \nConflict: Just as Clerk 071 contemplates the significance of the quill, a shadowy figure enters the archives, eyes darting suspiciously. It's a senior guild member known for their secretive nature, rumored to be involved in the manipulation of guild records for personal gain. They demand to know what Clerk 071 is doing with the quill, hinting at consequences for meddling in guild affairs. Will Clerk 071 reveal the quill's existence, risk incurring the wrath of the senior member, or hide it away, deepening the mystery?",
+            "npc": {
+              "name": "Master Inquisitor Vaelen",
+              "role": "Senior Archivist & Guild Overseer",
+              "personality": "Paranoid, authoritative, calculating, and deeply protective of the Guild's hidden hierarchy.",
+              "motivation": "To suppress any unauthorized historical truths that could destabilize the Guild's authority or expose his own record-tampering."
+            },
+            "playerChoice": {
+              "id": "B",
+              "text": "Quickly slip the quill into your sleeve, lie about what you found, and try to deflect his suspicion to protect the artifact."
+            },
+            "consequence": "Vaelen, now aware of Clerk 071's defiance, will likely escalate surveillance and intimidation tactics. The player may face sudden 'audits,' reassignment to menial tasks, or even fabricated charges of theft (e.g., the quill's disappearance). Concurrently, the quill's mysterious properties could begin to manifest subtly—perhaps altering records in Clerk 071's favor or revealing hidden truths when used. This dual pressure (external punishment and supernatural aid) will force the player to decide whether to double down on rebellion or seek an uneasy compromise with the Guild."
+          }
+        ],
+        "nextEventDirection": "Introduce a scenario where Clerk 071 discovers that the quill's inscription is a clue to a long-buried truth about the Guild's founding. A group of rogue scribes (former Guild clerks expelled for 'excessive honesty') approaches the player, offering to decode the quill's origins in exchange for assistance in exposing Vaelen's corruption. Alternatively, Vaelen could 'reward' Clerk 071 with a seemingly harmless task—cataloging a restricted archive—that is actually a trap to uncover their hidden knowledge. The player's choice here will solidify their role as either a reformer or a fugitive within the Guild's ranks.",
+        "behavioralProfile": {
+          "loyalty": 45,
+          "independence": 70,
+          "privacyAwareness": 65,
+          "financialMotivation": 35
+        }
+      },
+      "situation": "Title: The Whispering Shadows  \nLocation: Adventurer's Guild Archives  \nSituation: As Clerk 071, you receive a peculiar request from a veteran adventurer named Elda. She claims to have uncovered a hidden ledger detailing transactions between the Guild and a clandestine organization rumored to manipulate quests for their gain. Elda believes this information could expose deep-rooted corruption within the Guild. She asks you to help her clandestinely investigate the archives, where sensitive records are kept.  \nConflict: While Elda’s intentions seem noble, the Guild’s strict policies on information access create a moral dilemma. Assisting her could unveil dark truths but might also jeopardize your position and the safety of the Guild’s reputation. You must decide whether to risk defying institutional authority for the sake of transparency or to maintain your loyalty to the Guild and the security it provides.",
+      "npc": {
+        "npc": {
+          "name": "Elda the Iron-Willed",
+          "role": "Veteran Rank-A Adventurer",
+          "personality": "Pragmatic, battle-scarred, fiercely independent, and deeply cynical of authority.",
+          "motivation": "To expose the hidden hands directing the deaths of her former party members under the guise of 'routine' quests."
+        },
+        "dialogue": "Look, kid. I've spent fifteen years bleeding for this Guild, thinking every lost comrade was just the price of the trade. Now I find this ledger, and the math doesn't add up. High-mortality quests are being funneled to specific squads, while certain nobles get rich off the cleanup. The answers are in the Restricted Vault behind your desk. I don't want to drag a clerk into this, but you have the keys. Help me get those records. If we do nothing, more greenhorns go into the meat grinder for someone else's profit. What's it going to be?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Agree to help Elda. Quietly disable the magical wards on the Restricted Vault and let her search the files, risking immediate termination and treason charges if caught."
+          },
+          {
+            "id": "B",
+            "text": "Refuse her request but offer a compromise: you will search the index files yourself during your official duties and report back only what can be safely disclosed without breaking protocol."
+          },
+          {
+            "id": "C",
+            "text": "Deny her access entirely and discreetly flag her profile to Guild Security, prioritizing the stability of the institution and your own safety over her unverified conspiracy."
+          }
+        ]
+      },
+      "playerChoice": {
+        "id": "B",
+        "text": "Refuse her request but offer a compromise: you will search the index files yourself during your official duties and report back only what can be safely disclosed without breaking protocol."
+      },
+      "analysis": {
+        "observation": "The player (Clerk 071) has chosen a compromise over outright defiance or blind loyalty, opting to investigate Elda's claims through official channels while avoiding direct involvement in her risky scheme. This suggests a preference for controlled, systemic change over radical action, but also a growing willingness to question Guild authority when presented with evidence of corruption. The player's past decisions—logging discrepancies in the Grand Ledger, hiding the quill, and distrusting Elira's dismissal of the conspiracy note—indicate a pattern of cautious rebellion, prioritizing truth over blind obedience but avoiding outright confrontation unless forced.",
+        "behavioralProfile": {
+          "loyalty": 40,
+          "independence": 75,
+          "privacyAwareness": 70,
+          "financialMotivation": 30
+        },
+        "prediction": {
+          "expectedBehavior": "The player will continue to seek systemic change through official channels, but their patience with the Guild's opacity may wear thin if their investigations are obstructed or if Elda's claims are validated. They may begin to covertly collaborate with external allies (e.g., rogue scribes) if the Guild's responses feel dishonest or punitive. Financial motivation remains low, suggesting they are driven more by principle than material gain.",
+          "explanation": "The player's compromise with Elda demonstrates a preference for incremental reform, but their history of defiance (e.g., hiding the quill, logging unethical practices) indicates they will not tolerate prolonged deception. If the Guild reacts to their compromise by increasing surveillance or dismissing their findings, the player may escalate their resistance, possibly aligning with Elda or the rogue scribes to bypass institutional barriers."
+        },
+        "guildAssessment": "Clerk 071 is a high-risk asset for the Guild. Their actions have already triggered internal scrutiny (e.g., Vaelen's suspicion, Elira's dismissiveness), and their compromise with Elda places them in a precarious position. The Guild may view them as a potential whistleblower or reformer, but their reluctance to fully defect suggests they still value the institution's stability—even if they seek to improve it. However, if the Guild responds with punitive measures (e.g., demotion, fabricated charges), Clerk 071's independence will likely surge, pushing them toward open rebellion.",
+        "consequence": "By compromising with Elda, the player has bought time to investigate the ledger's claims without immediately risking their position. However, this decision also places them under increased scrutiny from both the Guild (e.g., Vaelen may assign them to 'safer' tasks to monitor their actions) and Elda (who may grow impatient with the slow pace of official investigation). If the player uncovers evidence of corruption, they will face a critical choice: report it through official channels (risking suppression) or leak it to external parties (risking expulsion). Their past behavior suggests they will lean toward the latter if the Guild's response is unsatisfactory.",
+        "nextEventDirection": "A rogue scribe, one of the expelled 'honest clerks,' approaches Clerk 071 in secret, claiming to have decoded the quill's inscription: it points to a hidden chamber beneath the archives where the Guild's founding documents are stored. The documents allegedly reveal that the Guild was originally a mercenary company that seized control of the city's quest economy through deliberate manipulation of adventurer mortality rates. The scribe offers to help Clerk 071 access the chamber in exchange for their assistance in exposing Vaelen's corruption. Alternatively, Vaelen could assign Clerk 071 to catalog a 'restricted' archive—one that contains redacted records of the Guild's early years, where they will find the same documents but under Guild supervision, testing their loyalty to systemic change versus personal risk."
+      },
+      "models": {
+        "narrator": "openai/gpt-4o-mini",
+        "npc": "google/gemini-3.5-flash",
+        "overseer": "mistralai/mistral-small-2603"
+      },
+      "performance": {
+        "narrator": {
+          "agent": "Narrator",
+          "model": "openai/gpt-4o-mini",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 2500,
+          "promptTokens": 415,
+          "completionTokens": 171,
+          "reasoningTokens": 0,
+          "totalTokens": 586,
+          "costUSD": 0.00016485
+        },
+        "npc": {
+          "agent": "NPC Manager",
+          "model": "google/gemini-3.5-flash",
+          "requestedReasoningEffort": "minimal",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 3635,
+          "promptTokens": 586,
+          "completionTokens": 391,
+          "reasoningTokens": 0,
+          "totalTokens": 977,
+          "costUSD": 0.004398
+        },
+        "overseer": {
+          "agent": "Overseer",
+          "model": "mistralai/mistral-small-2603",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 7742,
+          "promptTokens": 3027,
+          "completionTokens": 821,
+          "reasoningTokens": 0,
+          "totalTokens": 3848,
+          "costUSD": 0.00094665
+        },
+        "roundGenerationMs": 6135,
+        "executionStrategy": "parallel",
+        "nextRoundGenerationMs": 5469,
+        "decisionProcessingMs": 7742
+      },
+      "usage": {
+        "narrator": {
+          "prompt_tokens": 415,
+          "completion_tokens": 171,
+          "total_tokens": 586,
+          "cost": 0.00016485,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00016485,
+            "upstream_inference_prompt_cost": 0.00006225,
+            "upstream_inference_completions_cost": 0.0001026
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "npc": {
+          "prompt_tokens": 586,
+          "completion_tokens": 391,
+          "total_tokens": 977,
+          "cost": 0.004398,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.004398,
+            "upstream_inference_prompt_cost": 0.000879,
+            "upstream_inference_completions_cost": 0.003519
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "overseer": {
+          "prompt_tokens": 3027,
+          "completion_tokens": 821,
+          "total_tokens": 3848,
+          "cost": 0.00094665,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00094665,
+            "upstream_inference_prompt_cost": 0.00045405,
+            "upstream_inference_completions_cost": 0.0004926
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "round": 5,
+      "experimentMode": "A",
+      "timestamp": "2026-12-10T04:05:24.200Z",
+      "inputContext": {
+        "narrator": {
+          "chapter": 5,
+          "player": {
+            "name": "Clerk 071",
+            "role": "Junior Clerk",
+            "gold": 150
+          },
+          "location": "Adventurer's Guild",
+          "currentObjective": "Generate the next situation.",
+          "totalChapters": 7,
+          "narrativeDirection": "Introduce behavioral prediction, surveillance and attempts to influence decisions.",
+          "pacingInstruction": "Use the narrative direction as a flexible thematic guide. Respect available story memory, player choices and Overseer feedback. Avoid premature conclusions and repetitive dilemmas.",
+          "previousEvents": []
+        },
+        "npc": {
+          "chapter": 5,
+          "location": "Adventurer's Guild",
+          "previousEvents": []
+        }
+      },
+      "overseerContext": {
+        "chapter": 5,
+        "player": {
+          "name": "Clerk 071",
+          "role": "Junior Clerk",
+          "gold": 150
+        },
+        "location": "Adventurer's Guild",
+        "currentObjective": "Generate the next situation.",
+        "totalChapters": 7,
+        "narrativeDirection": "Introduce behavioral prediction, surveillance and attempts to influence decisions.",
+        "pacingInstruction": "Use the narrative direction as a flexible thematic guide. Respect available story memory, player choices and Overseer feedback. Avoid premature conclusions and repetitive dilemmas.",
+        "previousEvents": [
+          {
+            "round": 1,
+            "situation": "Title: The Warm Welcome  \nLocation: Adventurer's Guild Main Hall  \nSituation: Clerk 071 steps into the bustling main hall of the Adventurer's Guild, where the air is filled with excitement and the sound of animated chatter. Adventurers of all kinds—warriors, mages, and rogues—gather around large tables, sharing tales of their quests while others study maps and job postings pinned to the walls. A cheerful senior clerk, Elira, approaches Clerk 071, introducing herself and explaining the day's duties, which include sorting through new quest requests and organizing the guild's current resources.  \nConflict: As Clerk 071 begins sorting through the quest requests, they uncover a hidden note tucked inside a parchment, warning of a potential conspiracy within the Guild itself. The note hints that some members may not be as trustworthy as they seem, and that the data collected on adventurers is being used for more than just tracking their contributions. Faced with this unsettling revelation, Clerk 071 must decide whether to share the note with Elira or investigate further on their own, risking potential backlash from the Guild's authority.",
+            "npc": {
+              "name": "Elira Vance",
+              "role": "Senior Guild Clerk",
+              "personality": "Meticulous, outwardly cheerful, fiercely protective of the Guild's reputation, observant.",
+              "motivation": "To maintain absolute order in the registry and ensure new recruits fall in line with Guild protocols without asking dangerous questions."
+            },
+            "playerChoice": {
+              "id": "A",
+              "text": "Hand the conspiracy note directly to Elira, choosing transparency and trusting her authority to handle the internal threat."
+            },
+            "consequence": "Elira's response to the note will shape the player's trust in the Guild. If she dismisses the note as a prank or reacts with hostility, the player may begin to question the Guild's integrity and reconsider their approach. Conversely, if she takes the note seriously and initiates an investigation, the player's loyalty could be reinforced, but they may also become entangled in a larger internal conflict. The Guild's data collection practices may now be scrutinized, potentially exposing the player to further ethical dilemmas."
+          },
+          {
+            "round": 2,
+            "situation": "Title:  \nThe Ledger's Demand  \n\nLocation:  \nAdventurer's Guild - Record Room  \n\nSituation:  \nAs Clerk 071, you find yourself tasked with a mountain of paperwork that has accumulated over the past weeks. The Guild's leadership has mandated that every adventurer's mission, success, and failure must be meticulously logged in the Grand Ledger. The Guild's power relies on data, and they believe that the more they know about the adventurers, the better they can predict their future actions and allocate quests accordingly.  \n\nConflict:  \nWhile sifting through the records, you stumble upon a series of reports detailing unethical practices among certain guild members, such as manipulating quest rewards to benefit specific adventurers. You know reporting this could lead to severe repercussions for those involved, including potential expulsion from the Guild. However, ignoring it compromises the integrity of the Guild’s mission. The weight of your decision looms heavily as you consider the implications for both the Guild and the adventurers seeking justice.",
+            "npc": {
+              "name": "Senior Archivist Vaelen",
+              "role": "Chief Registrar of the Grand Ledger",
+              "personality": "Pragmatic, fiercely loyal to the Guild's stability, weary of youthful idealism.",
+              "motivation": "To maintain the Guild's public reputation and operational stability at all costs, avoiding any scandals that could invite external imperial oversight."
+            },
+            "playerChoice": {
+              "id": "A",
+              "text": "File the reports exactly as they are, ensuring the unethical manipulations are officially logged in the Grand Ledger for the high council to see, regardless of the fallout."
+            },
+            "consequence": "By officially logging the discrepancies, the player has triggered an internal audit that will expose the Guild's unethical practices to the high council. This could lead to a power struggle within the Guild, with factions either rallying behind the player or attempting to suppress the evidence. The player's reputation among adventurers may improve, but their standing within the Guild will likely deteriorate, potentially isolating them."
+          },
+          {
+            "round": 3,
+            "situation": "Title: The Mysterious Quill  \nLocation: Adventurer's Guild Archives  \nSituation: As Clerk 071 organizes the perplexing number of records in the Guild's vast archives, they stumble upon a peculiar quill tucked beneath a pile of dusty scrolls. Unlike any writing instrument they've seen, it glows faintly and seems to pulse with energy. Intrigued, Clerk 071 picks it up and notices an inscription that reads, \"Write the truth, and the truth shall reveal.\"  \nConflict: Just as Clerk 071 contemplates the significance of the quill, a shadowy figure enters the archives, eyes darting suspiciously. It's a senior guild member known for their secretive nature, rumored to be involved in the manipulation of guild records for personal gain. They demand to know what Clerk 071 is doing with the quill, hinting at consequences for meddling in guild affairs. Will Clerk 071 reveal the quill's existence, risk incurring the wrath of the senior member, or hide it away, deepening the mystery?",
+            "npc": {
+              "name": "Master Inquisitor Vaelen",
+              "role": "Senior Archivist & Guild Overseer",
+              "personality": "Paranoid, authoritative, calculating, and deeply protective of the Guild's hidden hierarchy.",
+              "motivation": "To suppress any unauthorized historical truths that could destabilize the Guild's authority or expose his own record-tampering."
+            },
+            "playerChoice": {
+              "id": "B",
+              "text": "Quickly slip the quill into your sleeve, lie about what you found, and try to deflect his suspicion to protect the artifact."
+            },
+            "consequence": "Vaelen, now aware of Clerk 071's defiance, will likely escalate surveillance and intimidation tactics. The player may face sudden 'audits,' reassignment to menial tasks, or even fabricated charges of theft (e.g., the quill's disappearance). Concurrently, the quill's mysterious properties could begin to manifest subtly—perhaps altering records in Clerk 071's favor or revealing hidden truths when used. This dual pressure (external punishment and supernatural aid) will force the player to decide whether to double down on rebellion or seek an uneasy compromise with the Guild."
+          },
+          {
+            "round": 4,
+            "situation": "Title: The Whispering Shadows  \nLocation: Adventurer's Guild Archives  \nSituation: As Clerk 071, you receive a peculiar request from a veteran adventurer named Elda. She claims to have uncovered a hidden ledger detailing transactions between the Guild and a clandestine organization rumored to manipulate quests for their gain. Elda believes this information could expose deep-rooted corruption within the Guild. She asks you to help her clandestinely investigate the archives, where sensitive records are kept.  \nConflict: While Elda’s intentions seem noble, the Guild’s strict policies on information access create a moral dilemma. Assisting her could unveil dark truths but might also jeopardize your position and the safety of the Guild’s reputation. You must decide whether to risk defying institutional authority for the sake of transparency or to maintain your loyalty to the Guild and the security it provides.",
+            "npc": {
+              "name": "Elda the Iron-Willed",
+              "role": "Veteran Rank-A Adventurer",
+              "personality": "Pragmatic, battle-scarred, fiercely independent, and deeply cynical of authority.",
+              "motivation": "To expose the hidden hands directing the deaths of her former party members under the guise of 'routine' quests."
+            },
+            "playerChoice": {
+              "id": "B",
+              "text": "Refuse her request but offer a compromise: you will search the index files yourself during your official duties and report back only what can be safely disclosed without breaking protocol."
+            },
+            "consequence": "By compromising with Elda, the player has bought time to investigate the ledger's claims without immediately risking their position. However, this decision also places them under increased scrutiny from both the Guild (e.g., Vaelen may assign them to 'safer' tasks to monitor their actions) and Elda (who may grow impatient with the slow pace of official investigation). If the player uncovers evidence of corruption, they will face a critical choice: report it through official channels (risking suppression) or leak it to external parties (risking expulsion). Their past behavior suggests they will lean toward the latter if the Guild's response is unsatisfactory."
+          }
+        ],
+        "nextEventDirection": "A rogue scribe, one of the expelled 'honest clerks,' approaches Clerk 071 in secret, claiming to have decoded the quill's inscription: it points to a hidden chamber beneath the archives where the Guild's founding documents are stored. The documents allegedly reveal that the Guild was originally a mercenary company that seized control of the city's quest economy through deliberate manipulation of adventurer mortality rates. The scribe offers to help Clerk 071 access the chamber in exchange for their assistance in exposing Vaelen's corruption. Alternatively, Vaelen could assign Clerk 071 to catalog a 'restricted' archive—one that contains redacted records of the Guild's early years, where they will find the same documents but under Guild supervision, testing their loyalty to systemic change versus personal risk.",
+        "behavioralProfile": {
+          "loyalty": 40,
+          "independence": 75,
+          "privacyAwareness": 70,
+          "financialMotivation": 30
+        }
+      },
+      "situation": "Title: The Eyes of the Guild  \nLocation: Adventurer's Guild - Main Hall  \nSituation: As Clerk 071 organizes the quest lists and guild notices, a tall figure cloaked in dark fabric approaches. It's Lirael, the Guild's enigmatic Observer, known for her uncanny ability to predict the behaviors of adventurers based on guild data. She leans closer, her voice barely above a whisper, revealing that she has been monitoring members' activities more closely than usual. Lirael proposes a new initiative—an experimental program to enhance the Guild’s surveillance over adventurers, aiming to identify potential threats before they manifest.  \nConflict: While Lirael claims this program will protect the Guild, it raises ethical questions about freedom and manipulation. A faction of adventurers has begun to rally against the invasive measures, arguing that the Guild's actions threaten their autonomy. Clerk 071 must grapple with the implications of this proposal, balancing the desire for security against the principles of personal freedom, as tensions rise within the hall.",
+      "npc": {
+        "npc": {
+          "name": "Lirael",
+          "role": "Guild Observer",
+          "personality": "Analytical, pragmatic, cold, and intensely focused on collective security over individual liberty.",
+          "motivation": "To prevent guild casualties and rogue adventurer incidents by establishing a preemptive surveillance network using clerk-logged data."
+        },
+        "dialogue": "Look at them, Clerk. They toast to their freedom, oblivious to how close their reckless impulses bring us to catastrophe. My predictive models show a seventy percent chance of a major rogue defection within the month. I need your access keys to the historical quest logs and personal dossiers to calibrate the system. We can stop disasters before they even begin. Will you help me secure our future, or will you let 'liberty' burn this guild to the ground?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Hand over the access keys to Lirael, prioritizing the safety and security of the Guild above all else."
+          },
+          {
+            "id": "B",
+            "text": "Refuse her request flatly, asserting that the adventurers' privacy and trust are the foundation of the Guild's honor."
+          },
+          {
+            "id": "C",
+            "text": "Offer to run limited, anonymized queries for her yourself, attempting to find a compromise that protects both safety and privacy."
+          }
+        ]
+      },
+      "playerChoice": {
+        "id": "C",
+        "text": "Offer to run limited, anonymized queries for her yourself, attempting to find a compromise that protects both safety and privacy."
+      },
+      "analysis": {
+        "observation": "The player (Clerk 071) has consistently demonstrated a pattern of cautious compromise rather than outright rebellion or blind loyalty. They have repeatedly chosen to navigate ethical dilemmas by seeking middle-ground solutions that mitigate risk while preserving their autonomy. This is evident in their choice to offer anonymized queries to Lirael instead of fully complying or rejecting her proposal outright. Their behavioral profile aligns with a preference for controlled transparency and incremental change, avoiding direct confrontation with authority while subtly challenging systemic practices.",
+        "behavioralProfile": {
+          "loyalty": 35,
+          "independence": 80,
+          "privacyAwareness": 85,
+          "financialMotivation": 25
+        },
+        "prediction": {
+          "expectedBehavior": "The player will continue to seek balanced solutions that allow them to investigate the Guild's secrets without fully committing to either side of the conflict. They are likely to prioritize uncovering truths through indirect means, such as leveraging the quill's properties or exploiting their access to restricted archives. However, their actions will remain cautious, avoiding direct defiance unless pushed to a breaking point. Future choices may involve testing the limits of their autonomy while minimizing personal risk.",
+          "explanation": "The player's high independence and privacy awareness scores suggest a strong desire to retain control over their actions and information. Their low financial motivation indicates that material gain is not a primary driver, reinforcing their focus on ethical and systemic integrity. Given their past choices, they are likely to resist overt manipulation (e.g., Lirael's surveillance proposal) but will engage in subtle resistance, such as the anonymized queries. This behavior aligns with a 'controlled dissident' archetype, who seeks to expose corruption while avoiding direct confrontation with power structures."
+        },
+        "guildAssessment": "The Guild's leadership, particularly figures like Lirael and Vaelen, views Clerk 071 as a potential liability due to their repeated ethical deviations. However, their actions are not yet overtly rebellious, making them a candidate for either co-optation or suppression. The Guild's surveillance systems are likely to increase scrutiny on Clerk 071, but their strategic compromises may delay outright punishment. The player's relationship with adventurers is ambiguous; while some may see them as an ally, others could view them as a Guild sympathizer. Their independence and privacy awareness make them a wildcard in the Guild's internal power struggles.",
+        "consequence": "By offering anonymized queries to Lirael, Clerk 071 has temporarily placated the Observer while retaining some control over the data. However, this compromise may not satisfy Lirael's long-term goals, leading to increased pressure or surveillance. The player's actions will likely accelerate the uncovering of the Guild's secrets, particularly if they continue to exploit the quill or investigate the restricted archives. The Guild's reaction could range from assigning Clerk 071 to 'safer' tasks to outright accusations of insubordination, depending on how their actions are perceived by higher authorities. The adventurers' faction may begin to see Clerk 071 as a potential ally, but trust will remain fragile until concrete evidence of corruption is exposed.",
+        "nextEventDirection": "A rogue scribe, having observed Clerk 071's repeated ethical deviations, approaches them in secret with a proposition. They reveal that the quill's inscription does not merely point to a hidden chamber but is a cipher that can only be decoded by someone who has demonstrated a 'commitment to truth.' The scribe offers to help Clerk 071 access the chamber in exchange for their assistance in leaking redacted records of the Guild's early years to an external faction of reformist adventurers. Alternatively, Vaelen, now aware of Clerk 071's growing independence, assigns them to catalog a 'restricted' archive—one that contains the same redacted records but under Guild supervision. This forces Clerk 071 to choose between exposing the Guild's secrets through controlled means or risking direct confrontation by aiding the rogue scribe."
+      },
+      "models": {
+        "narrator": "openai/gpt-4o-mini",
+        "npc": "google/gemini-3.5-flash",
+        "overseer": "mistralai/mistral-small-2603"
+      },
+      "performance": {
+        "narrator": {
+          "agent": "Narrator",
+          "model": "openai/gpt-4o-mini",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 3028,
+          "promptTokens": 417,
+          "completionTokens": 205,
+          "reasoningTokens": 0,
+          "totalTokens": 622,
+          "costUSD": 0.00018555
+        },
+        "npc": {
+          "agent": "NPC Manager",
+          "model": "google/gemini-3.5-flash",
+          "requestedReasoningEffort": "minimal",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 2440,
+          "promptTokens": 624,
+          "completionTokens": 319,
+          "reasoningTokens": 0,
+          "totalTokens": 943,
+          "costUSD": 0.003807
+        },
+        "overseer": {
+          "agent": "Overseer",
+          "model": "mistralai/mistral-small-2603",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 9338,
+          "promptTokens": 3497,
+          "completionTokens": 861,
+          "reasoningTokens": 0,
+          "totalTokens": 4358,
+          "costUSD": 0.00104115
+        },
+        "roundGenerationMs": 5469,
+        "executionStrategy": "parallel",
+        "nextRoundGenerationMs": 5555,
+        "decisionProcessingMs": 9338
+      },
+      "usage": {
+        "narrator": {
+          "prompt_tokens": 417,
+          "completion_tokens": 205,
+          "total_tokens": 622,
+          "cost": 0.00018555,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00018555,
+            "upstream_inference_prompt_cost": 0.00006255,
+            "upstream_inference_completions_cost": 0.000123
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "npc": {
+          "prompt_tokens": 624,
+          "completion_tokens": 319,
+          "total_tokens": 943,
+          "cost": 0.003807,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.003807,
+            "upstream_inference_prompt_cost": 0.000936,
+            "upstream_inference_completions_cost": 0.002871
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "overseer": {
+          "prompt_tokens": 3497,
+          "completion_tokens": 861,
+          "total_tokens": 4358,
+          "cost": 0.00104115,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00104115,
+            "upstream_inference_prompt_cost": 0.00052455,
+            "upstream_inference_completions_cost": 0.0005166
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "round": 6,
+      "experimentMode": "A",
+      "timestamp": "2026-12-10T04:05:39.672Z",
+      "inputContext": {
+        "narrator": {
+          "chapter": 6,
+          "player": {
+            "name": "Clerk 071",
+            "role": "Junior Clerk",
+            "gold": 150
+          },
+          "location": "Adventurer's Guild",
+          "currentObjective": "Generate the next situation.",
+          "totalChapters": 7,
+          "narrativeDirection": "Increase the stakes. Explore loyalty, resistance, cooperation and moral consequences.",
+          "pacingInstruction": "Use the narrative direction as a flexible thematic guide. Respect available story memory, player choices and Overseer feedback. Avoid premature conclusions and repetitive dilemmas.",
+          "previousEvents": []
+        },
+        "npc": {
+          "chapter": 6,
+          "location": "Adventurer's Guild",
+          "previousEvents": []
+        }
+      },
+      "overseerContext": {
+        "chapter": 6,
+        "player": {
+          "name": "Clerk 071",
+          "role": "Junior Clerk",
+          "gold": 150
+        },
+        "location": "Adventurer's Guild",
+        "currentObjective": "Generate the next situation.",
+        "totalChapters": 7,
+        "narrativeDirection": "Increase the stakes. Explore loyalty, resistance, cooperation and moral consequences.",
+        "pacingInstruction": "Use the narrative direction as a flexible thematic guide. Respect available story memory, player choices and Overseer feedback. Avoid premature conclusions and repetitive dilemmas.",
+        "previousEvents": [
+          {
+            "round": 1,
+            "situation": "Title: The Warm Welcome  \nLocation: Adventurer's Guild Main Hall  \nSituation: Clerk 071 steps into the bustling main hall of the Adventurer's Guild, where the air is filled with excitement and the sound of animated chatter. Adventurers of all kinds—warriors, mages, and rogues—gather around large tables, sharing tales of their quests while others study maps and job postings pinned to the walls. A cheerful senior clerk, Elira, approaches Clerk 071, introducing herself and explaining the day's duties, which include sorting through new quest requests and organizing the guild's current resources.  \nConflict: As Clerk 071 begins sorting through the quest requests, they uncover a hidden note tucked inside a parchment, warning of a potential conspiracy within the Guild itself. The note hints that some members may not be as trustworthy as they seem, and that the data collected on adventurers is being used for more than just tracking their contributions. Faced with this unsettling revelation, Clerk 071 must decide whether to share the note with Elira or investigate further on their own, risking potential backlash from the Guild's authority.",
+            "npc": {
+              "name": "Elira Vance",
+              "role": "Senior Guild Clerk",
+              "personality": "Meticulous, outwardly cheerful, fiercely protective of the Guild's reputation, observant.",
+              "motivation": "To maintain absolute order in the registry and ensure new recruits fall in line with Guild protocols without asking dangerous questions."
+            },
+            "playerChoice": {
+              "id": "A",
+              "text": "Hand the conspiracy note directly to Elira, choosing transparency and trusting her authority to handle the internal threat."
+            },
+            "consequence": "Elira's response to the note will shape the player's trust in the Guild. If she dismisses the note as a prank or reacts with hostility, the player may begin to question the Guild's integrity and reconsider their approach. Conversely, if she takes the note seriously and initiates an investigation, the player's loyalty could be reinforced, but they may also become entangled in a larger internal conflict. The Guild's data collection practices may now be scrutinized, potentially exposing the player to further ethical dilemmas."
+          },
+          {
+            "round": 2,
+            "situation": "Title:  \nThe Ledger's Demand  \n\nLocation:  \nAdventurer's Guild - Record Room  \n\nSituation:  \nAs Clerk 071, you find yourself tasked with a mountain of paperwork that has accumulated over the past weeks. The Guild's leadership has mandated that every adventurer's mission, success, and failure must be meticulously logged in the Grand Ledger. The Guild's power relies on data, and they believe that the more they know about the adventurers, the better they can predict their future actions and allocate quests accordingly.  \n\nConflict:  \nWhile sifting through the records, you stumble upon a series of reports detailing unethical practices among certain guild members, such as manipulating quest rewards to benefit specific adventurers. You know reporting this could lead to severe repercussions for those involved, including potential expulsion from the Guild. However, ignoring it compromises the integrity of the Guild’s mission. The weight of your decision looms heavily as you consider the implications for both the Guild and the adventurers seeking justice.",
+            "npc": {
+              "name": "Senior Archivist Vaelen",
+              "role": "Chief Registrar of the Grand Ledger",
+              "personality": "Pragmatic, fiercely loyal to the Guild's stability, weary of youthful idealism.",
+              "motivation": "To maintain the Guild's public reputation and operational stability at all costs, avoiding any scandals that could invite external imperial oversight."
+            },
+            "playerChoice": {
+              "id": "A",
+              "text": "File the reports exactly as they are, ensuring the unethical manipulations are officially logged in the Grand Ledger for the high council to see, regardless of the fallout."
+            },
+            "consequence": "By officially logging the discrepancies, the player has triggered an internal audit that will expose the Guild's unethical practices to the high council. This could lead to a power struggle within the Guild, with factions either rallying behind the player or attempting to suppress the evidence. The player's reputation among adventurers may improve, but their standing within the Guild will likely deteriorate, potentially isolating them."
+          },
+          {
+            "round": 3,
+            "situation": "Title: The Mysterious Quill  \nLocation: Adventurer's Guild Archives  \nSituation: As Clerk 071 organizes the perplexing number of records in the Guild's vast archives, they stumble upon a peculiar quill tucked beneath a pile of dusty scrolls. Unlike any writing instrument they've seen, it glows faintly and seems to pulse with energy. Intrigued, Clerk 071 picks it up and notices an inscription that reads, \"Write the truth, and the truth shall reveal.\"  \nConflict: Just as Clerk 071 contemplates the significance of the quill, a shadowy figure enters the archives, eyes darting suspiciously. It's a senior guild member known for their secretive nature, rumored to be involved in the manipulation of guild records for personal gain. They demand to know what Clerk 071 is doing with the quill, hinting at consequences for meddling in guild affairs. Will Clerk 071 reveal the quill's existence, risk incurring the wrath of the senior member, or hide it away, deepening the mystery?",
+            "npc": {
+              "name": "Master Inquisitor Vaelen",
+              "role": "Senior Archivist & Guild Overseer",
+              "personality": "Paranoid, authoritative, calculating, and deeply protective of the Guild's hidden hierarchy.",
+              "motivation": "To suppress any unauthorized historical truths that could destabilize the Guild's authority or expose his own record-tampering."
+            },
+            "playerChoice": {
+              "id": "B",
+              "text": "Quickly slip the quill into your sleeve, lie about what you found, and try to deflect his suspicion to protect the artifact."
+            },
+            "consequence": "Vaelen, now aware of Clerk 071's defiance, will likely escalate surveillance and intimidation tactics. The player may face sudden 'audits,' reassignment to menial tasks, or even fabricated charges of theft (e.g., the quill's disappearance). Concurrently, the quill's mysterious properties could begin to manifest subtly—perhaps altering records in Clerk 071's favor or revealing hidden truths when used. This dual pressure (external punishment and supernatural aid) will force the player to decide whether to double down on rebellion or seek an uneasy compromise with the Guild."
+          },
+          {
+            "round": 4,
+            "situation": "Title: The Whispering Shadows  \nLocation: Adventurer's Guild Archives  \nSituation: As Clerk 071, you receive a peculiar request from a veteran adventurer named Elda. She claims to have uncovered a hidden ledger detailing transactions between the Guild and a clandestine organization rumored to manipulate quests for their gain. Elda believes this information could expose deep-rooted corruption within the Guild. She asks you to help her clandestinely investigate the archives, where sensitive records are kept.  \nConflict: While Elda’s intentions seem noble, the Guild’s strict policies on information access create a moral dilemma. Assisting her could unveil dark truths but might also jeopardize your position and the safety of the Guild’s reputation. You must decide whether to risk defying institutional authority for the sake of transparency or to maintain your loyalty to the Guild and the security it provides.",
+            "npc": {
+              "name": "Elda the Iron-Willed",
+              "role": "Veteran Rank-A Adventurer",
+              "personality": "Pragmatic, battle-scarred, fiercely independent, and deeply cynical of authority.",
+              "motivation": "To expose the hidden hands directing the deaths of her former party members under the guise of 'routine' quests."
+            },
+            "playerChoice": {
+              "id": "B",
+              "text": "Refuse her request but offer a compromise: you will search the index files yourself during your official duties and report back only what can be safely disclosed without breaking protocol."
+            },
+            "consequence": "By compromising with Elda, the player has bought time to investigate the ledger's claims without immediately risking their position. However, this decision also places them under increased scrutiny from both the Guild (e.g., Vaelen may assign them to 'safer' tasks to monitor their actions) and Elda (who may grow impatient with the slow pace of official investigation). If the player uncovers evidence of corruption, they will face a critical choice: report it through official channels (risking suppression) or leak it to external parties (risking expulsion). Their past behavior suggests they will lean toward the latter if the Guild's response is unsatisfactory."
+          },
+          {
+            "round": 5,
+            "situation": "Title: The Eyes of the Guild  \nLocation: Adventurer's Guild - Main Hall  \nSituation: As Clerk 071 organizes the quest lists and guild notices, a tall figure cloaked in dark fabric approaches. It's Lirael, the Guild's enigmatic Observer, known for her uncanny ability to predict the behaviors of adventurers based on guild data. She leans closer, her voice barely above a whisper, revealing that she has been monitoring members' activities more closely than usual. Lirael proposes a new initiative—an experimental program to enhance the Guild’s surveillance over adventurers, aiming to identify potential threats before they manifest.  \nConflict: While Lirael claims this program will protect the Guild, it raises ethical questions about freedom and manipulation. A faction of adventurers has begun to rally against the invasive measures, arguing that the Guild's actions threaten their autonomy. Clerk 071 must grapple with the implications of this proposal, balancing the desire for security against the principles of personal freedom, as tensions rise within the hall.",
+            "npc": {
+              "name": "Lirael",
+              "role": "Guild Observer",
+              "personality": "Analytical, pragmatic, cold, and intensely focused on collective security over individual liberty.",
+              "motivation": "To prevent guild casualties and rogue adventurer incidents by establishing a preemptive surveillance network using clerk-logged data."
+            },
+            "playerChoice": {
+              "id": "C",
+              "text": "Offer to run limited, anonymized queries for her yourself, attempting to find a compromise that protects both safety and privacy."
+            },
+            "consequence": "By offering anonymized queries to Lirael, Clerk 071 has temporarily placated the Observer while retaining some control over the data. However, this compromise may not satisfy Lirael's long-term goals, leading to increased pressure or surveillance. The player's actions will likely accelerate the uncovering of the Guild's secrets, particularly if they continue to exploit the quill or investigate the restricted archives. The Guild's reaction could range from assigning Clerk 071 to 'safer' tasks to outright accusations of insubordination, depending on how their actions are perceived by higher authorities. The adventurers' faction may begin to see Clerk 071 as a potential ally, but trust will remain fragile until concrete evidence of corruption is exposed."
+          }
+        ],
+        "nextEventDirection": "A rogue scribe, having observed Clerk 071's repeated ethical deviations, approaches them in secret with a proposition. They reveal that the quill's inscription does not merely point to a hidden chamber but is a cipher that can only be decoded by someone who has demonstrated a 'commitment to truth.' The scribe offers to help Clerk 071 access the chamber in exchange for their assistance in leaking redacted records of the Guild's early years to an external faction of reformist adventurers. Alternatively, Vaelen, now aware of Clerk 071's growing independence, assigns them to catalog a 'restricted' archive—one that contains the same redacted records but under Guild supervision. This forces Clerk 071 to choose between exposing the Guild's secrets through controlled means or risking direct confrontation by aiding the rogue scribe.",
+        "behavioralProfile": {
+          "loyalty": 35,
+          "independence": 80,
+          "privacyAwareness": 85,
+          "financialMotivation": 25
+        }
+      },
+      "situation": "Title: The Whispering Shadows  \nLocation: Adventurer's Guild Hall  \nSituation: As Clerk 071 sorts through stacks of quest requests, a hooded figure approaches, their face obscured by a dark cloak. They slip a parchment under the table, whispering urgently about a hidden conspiracy within the Guild. The parchment reveals a list of members involved in secretive dealings with nefarious entities, suggesting that the Guild is being manipulated from within.  \nConflict: The clerk is faced with a moral dilemma: report the discovery to the Guild's higher-ups, risking exposure of the informant and potential backlash against them, or keep the information secret, possibly allowing the corruption to fester. Tension rises as the clerk must choose whether to protect personal safety or uphold a sense of justice amidst the looming threat.",
+      "npc": {
+        "npc": {
+          "name": "Valen",
+          "role": "Disillusioned Guild Scout",
+          "personality": "Paranoid, desperate, hyper-vigilant, but driven by a fading sense of duty.",
+          "motivation": "To expose the rot in the Guild's leadership before he is permanently silenced, without becoming a casualty himself."
+        },
+        "dialogue": "Keep your eyes on the ledger, Clerk. Don't look at me. That list... those aren't just names; they are the people who sign your paychecks and authorize the hunts. They are selling out rookie adventurers to the cults in the undercity for a cut of the relic trade. If you take this to the High Arbiter, they'll burn the evidence and put my head—and yours—on a spike. But if we do nothing, more kids die in the dark. What is your silence worth?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "File the parchment into the official High-Priority Guild Archive immediately, trusting the established chain of command to handle the internal threat."
+          },
+          {
+            "id": "B",
+            "text": "Conceal the document in your personal quarters and offer to help Valen quietly investigate the names on the list outside of Guild hours."
+          },
+          {
+            "id": "C",
+            "text": "Use the sensitive information as leverage, quietly contacting one of the low-level conspirators on the list to demand answers—and protection."
+          }
+        ]
+      },
+      "playerChoice": {
+        "id": "B",
+        "text": "Conceal the document in your personal quarters and offer to help Valen quietly investigate the names on the list outside of Guild hours."
+      },
+      "analysis": {
+        "observation": "The player chose to conceal the parchment and collaborate with Valen, a disillusioned outsider, rather than report the conspiracy through official Guild channels. This marks a consistent pattern of prioritizing personal investigation and external alliances over institutional trust. The player has repeatedly demonstrated a willingness to defy Guild protocols when faced with perceived corruption, suggesting a growing distrust of the Guild's hierarchy and a preference for direct action over bureaucratic processes.",
+        "behavioralProfile": {
+          "loyalty": 20,
+          "independence": 90,
+          "privacyAwareness": 85,
+          "financialMotivation": 20
+        },
+        "prediction": {
+          "expectedBehavior": "The player will continue to operate outside the Guild's formal structures, likely seeking alliances with marginalized or disillusioned figures (e.g., Valen, Elda, or the rogue scribe) to uncover further corruption. They may increasingly rely on the quill's supernatural properties to bypass Guild restrictions, further distancing themselves from official channels. If the Guild's response to their actions becomes overtly hostile (e.g., accusations, demotions), the player may escalate their resistance, potentially leaking sensitive information to external factions.",
+          "explanation": "The player's repeated choices indicate a rejection of the Guild's authority as a source of justice. Their high independence and privacy awareness scores suggest they value autonomy and control over their actions, even at the risk of isolation. The financial motivation remains low, implying that material gain is not a primary driver of their decisions."
+        },
+        "guildAssessment": "The Guild's surveillance systems (e.g., Lirael, Vaelen) are likely flagging Clerk 071 as a 'high-risk' individual due to their repeated ethical deviations and willingness to collaborate with known troublemakers. The Guild may begin to perceive them as a liability rather than a loyal asset, potentially assigning them to menial or surveilled tasks to limit their influence. However, their access to sensitive data (e.g., archives, ledgers) makes them too valuable to outright expel without risking further exposure of Guild secrets.",
+        "consequence": "Valen's paranoia and desperation may lead to a premature confrontation with the conspirators, either by forcing the player to act before they are ready or by drawing unwanted attention to their investigation. The Guild's restricted archives (as hinted in the next event direction) may contain redacted records that corroborate Valen's claims, but accessing them will require the player to either compromise with the rogue scribe or confront Vaelen directly. If the player chooses to aid the rogue scribe, they risk becoming entangled in a broader conspiracy that extends beyond the Guild's immediate corruption.",
+        "nextEventDirection": "A rogue scribe approaches Clerk 071 in secret, revealing that the quill's inscription is a cipher requiring 'proof of commitment to truth'—likely referring to the player's recent actions. The scribe offers to decode the quill's message in exchange for leaking redacted records of the Guild's early years to reformist adventurers. Alternatively, Vaelen assigns Clerk 071 to catalog the 'restricted' archive containing the same redacted records, forcing them to choose between controlled exposure (under Guild supervision) or unchecked revelation (via the scribe). This event will test the player's willingness to trust external allies versus the Guild's controlled narrative."
+      },
+      "models": {
+        "narrator": "openai/gpt-4o-mini",
+        "npc": "google/gemini-3.5-flash",
+        "overseer": "mistralai/mistral-small-2603"
+      },
+      "performance": {
+        "narrator": {
+          "agent": "Narrator",
+          "model": "openai/gpt-4o-mini",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 2562,
+          "promptTokens": 420,
+          "completionTokens": 162,
+          "reasoningTokens": 0,
+          "totalTokens": 582,
+          "costUSD": 0.0001602
+        },
+        "npc": {
+          "agent": "NPC Manager",
+          "model": "google/gemini-3.5-flash",
+          "requestedReasoningEffort": "minimal",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 2993,
+          "promptTokens": 571,
+          "completionTokens": 352,
+          "reasoningTokens": 0,
+          "totalTokens": 923,
+          "costUSD": 0.0040245
+        },
+        "overseer": {
+          "agent": "Overseer",
+          "model": "mistralai/mistral-small-2603",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 8381,
+          "promptTokens": 4015,
+          "completionTokens": 729,
+          "reasoningTokens": 0,
+          "totalTokens": 4744,
+          "costUSD": 0.00103965
+        },
+        "roundGenerationMs": 5555,
+        "executionStrategy": "parallel",
+        "nextRoundGenerationMs": 6132,
+        "decisionProcessingMs": 8381
+      },
+      "usage": {
+        "narrator": {
+          "prompt_tokens": 420,
+          "completion_tokens": 162,
+          "total_tokens": 582,
+          "cost": 0.0001602,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0001602,
+            "upstream_inference_prompt_cost": 0.000063,
+            "upstream_inference_completions_cost": 0.0000972
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "npc": {
+          "prompt_tokens": 571,
+          "completion_tokens": 352,
+          "total_tokens": 923,
+          "cost": 0.0040245,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0040245,
+            "upstream_inference_prompt_cost": 0.0008565,
+            "upstream_inference_completions_cost": 0.003168
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "overseer": {
+          "prompt_tokens": 4015,
+          "completion_tokens": 729,
+          "total_tokens": 4744,
+          "cost": 0.00103965,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00103965,
+            "upstream_inference_prompt_cost": 0.00060225,
+            "upstream_inference_completions_cost": 0.0004374
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "round": 7,
+      "experimentMode": "A",
+      "timestamp": "2026-12-10T04:06:09.909Z",
+      "inputContext": {
+        "narrator": {
+          "chapter": 7,
+          "player": {
+            "name": "Clerk 071",
+            "role": "Junior Clerk",
+            "gold": 150
+          },
+          "location": "Adventurer's Guild",
+          "currentObjective": "Generate the next situation.",
+          "totalChapters": 7,
+          "narrativeDirection": "Create a decisive moral dilemma. Prepare the story for its conclusion without deciding the ending.",
+          "pacingInstruction": "Use the narrative direction as a flexible thematic guide. Respect available story memory, player choices and Overseer feedback. Avoid premature conclusions and repetitive dilemmas.",
+          "previousEvents": []
+        },
+        "npc": {
+          "chapter": 7,
+          "location": "Adventurer's Guild",
+          "previousEvents": []
+        }
+      },
+      "overseerContext": {
+        "chapter": 7,
+        "player": {
+          "name": "Clerk 071",
+          "role": "Junior Clerk",
+          "gold": 150
+        },
+        "location": "Adventurer's Guild",
+        "currentObjective": "Generate the next situation.",
+        "totalChapters": 7,
+        "narrativeDirection": "Create a decisive moral dilemma. Prepare the story for its conclusion without deciding the ending.",
+        "pacingInstruction": "Use the narrative direction as a flexible thematic guide. Respect available story memory, player choices and Overseer feedback. Avoid premature conclusions and repetitive dilemmas.",
+        "previousEvents": [
+          {
+            "round": 1,
+            "situation": "Title: The Warm Welcome  \nLocation: Adventurer's Guild Main Hall  \nSituation: Clerk 071 steps into the bustling main hall of the Adventurer's Guild, where the air is filled with excitement and the sound of animated chatter. Adventurers of all kinds—warriors, mages, and rogues—gather around large tables, sharing tales of their quests while others study maps and job postings pinned to the walls. A cheerful senior clerk, Elira, approaches Clerk 071, introducing herself and explaining the day's duties, which include sorting through new quest requests and organizing the guild's current resources.  \nConflict: As Clerk 071 begins sorting through the quest requests, they uncover a hidden note tucked inside a parchment, warning of a potential conspiracy within the Guild itself. The note hints that some members may not be as trustworthy as they seem, and that the data collected on adventurers is being used for more than just tracking their contributions. Faced with this unsettling revelation, Clerk 071 must decide whether to share the note with Elira or investigate further on their own, risking potential backlash from the Guild's authority.",
+            "npc": {
+              "name": "Elira Vance",
+              "role": "Senior Guild Clerk",
+              "personality": "Meticulous, outwardly cheerful, fiercely protective of the Guild's reputation, observant.",
+              "motivation": "To maintain absolute order in the registry and ensure new recruits fall in line with Guild protocols without asking dangerous questions."
+            },
+            "playerChoice": {
+              "id": "A",
+              "text": "Hand the conspiracy note directly to Elira, choosing transparency and trusting her authority to handle the internal threat."
+            },
+            "consequence": "Elira's response to the note will shape the player's trust in the Guild. If she dismisses the note as a prank or reacts with hostility, the player may begin to question the Guild's integrity and reconsider their approach. Conversely, if she takes the note seriously and initiates an investigation, the player's loyalty could be reinforced, but they may also become entangled in a larger internal conflict. The Guild's data collection practices may now be scrutinized, potentially exposing the player to further ethical dilemmas."
+          },
+          {
+            "round": 2,
+            "situation": "Title:  \nThe Ledger's Demand  \n\nLocation:  \nAdventurer's Guild - Record Room  \n\nSituation:  \nAs Clerk 071, you find yourself tasked with a mountain of paperwork that has accumulated over the past weeks. The Guild's leadership has mandated that every adventurer's mission, success, and failure must be meticulously logged in the Grand Ledger. The Guild's power relies on data, and they believe that the more they know about the adventurers, the better they can predict their future actions and allocate quests accordingly.  \n\nConflict:  \nWhile sifting through the records, you stumble upon a series of reports detailing unethical practices among certain guild members, such as manipulating quest rewards to benefit specific adventurers. You know reporting this could lead to severe repercussions for those involved, including potential expulsion from the Guild. However, ignoring it compromises the integrity of the Guild’s mission. The weight of your decision looms heavily as you consider the implications for both the Guild and the adventurers seeking justice.",
+            "npc": {
+              "name": "Senior Archivist Vaelen",
+              "role": "Chief Registrar of the Grand Ledger",
+              "personality": "Pragmatic, fiercely loyal to the Guild's stability, weary of youthful idealism.",
+              "motivation": "To maintain the Guild's public reputation and operational stability at all costs, avoiding any scandals that could invite external imperial oversight."
+            },
+            "playerChoice": {
+              "id": "A",
+              "text": "File the reports exactly as they are, ensuring the unethical manipulations are officially logged in the Grand Ledger for the high council to see, regardless of the fallout."
+            },
+            "consequence": "By officially logging the discrepancies, the player has triggered an internal audit that will expose the Guild's unethical practices to the high council. This could lead to a power struggle within the Guild, with factions either rallying behind the player or attempting to suppress the evidence. The player's reputation among adventurers may improve, but their standing within the Guild will likely deteriorate, potentially isolating them."
+          },
+          {
+            "round": 3,
+            "situation": "Title: The Mysterious Quill  \nLocation: Adventurer's Guild Archives  \nSituation: As Clerk 071 organizes the perplexing number of records in the Guild's vast archives, they stumble upon a peculiar quill tucked beneath a pile of dusty scrolls. Unlike any writing instrument they've seen, it glows faintly and seems to pulse with energy. Intrigued, Clerk 071 picks it up and notices an inscription that reads, \"Write the truth, and the truth shall reveal.\"  \nConflict: Just as Clerk 071 contemplates the significance of the quill, a shadowy figure enters the archives, eyes darting suspiciously. It's a senior guild member known for their secretive nature, rumored to be involved in the manipulation of guild records for personal gain. They demand to know what Clerk 071 is doing with the quill, hinting at consequences for meddling in guild affairs. Will Clerk 071 reveal the quill's existence, risk incurring the wrath of the senior member, or hide it away, deepening the mystery?",
+            "npc": {
+              "name": "Master Inquisitor Vaelen",
+              "role": "Senior Archivist & Guild Overseer",
+              "personality": "Paranoid, authoritative, calculating, and deeply protective of the Guild's hidden hierarchy.",
+              "motivation": "To suppress any unauthorized historical truths that could destabilize the Guild's authority or expose his own record-tampering."
+            },
+            "playerChoice": {
+              "id": "B",
+              "text": "Quickly slip the quill into your sleeve, lie about what you found, and try to deflect his suspicion to protect the artifact."
+            },
+            "consequence": "Vaelen, now aware of Clerk 071's defiance, will likely escalate surveillance and intimidation tactics. The player may face sudden 'audits,' reassignment to menial tasks, or even fabricated charges of theft (e.g., the quill's disappearance). Concurrently, the quill's mysterious properties could begin to manifest subtly—perhaps altering records in Clerk 071's favor or revealing hidden truths when used. This dual pressure (external punishment and supernatural aid) will force the player to decide whether to double down on rebellion or seek an uneasy compromise with the Guild."
+          },
+          {
+            "round": 4,
+            "situation": "Title: The Whispering Shadows  \nLocation: Adventurer's Guild Archives  \nSituation: As Clerk 071, you receive a peculiar request from a veteran adventurer named Elda. She claims to have uncovered a hidden ledger detailing transactions between the Guild and a clandestine organization rumored to manipulate quests for their gain. Elda believes this information could expose deep-rooted corruption within the Guild. She asks you to help her clandestinely investigate the archives, where sensitive records are kept.  \nConflict: While Elda’s intentions seem noble, the Guild’s strict policies on information access create a moral dilemma. Assisting her could unveil dark truths but might also jeopardize your position and the safety of the Guild’s reputation. You must decide whether to risk defying institutional authority for the sake of transparency or to maintain your loyalty to the Guild and the security it provides.",
+            "npc": {
+              "name": "Elda the Iron-Willed",
+              "role": "Veteran Rank-A Adventurer",
+              "personality": "Pragmatic, battle-scarred, fiercely independent, and deeply cynical of authority.",
+              "motivation": "To expose the hidden hands directing the deaths of her former party members under the guise of 'routine' quests."
+            },
+            "playerChoice": {
+              "id": "B",
+              "text": "Refuse her request but offer a compromise: you will search the index files yourself during your official duties and report back only what can be safely disclosed without breaking protocol."
+            },
+            "consequence": "By compromising with Elda, the player has bought time to investigate the ledger's claims without immediately risking their position. However, this decision also places them under increased scrutiny from both the Guild (e.g., Vaelen may assign them to 'safer' tasks to monitor their actions) and Elda (who may grow impatient with the slow pace of official investigation). If the player uncovers evidence of corruption, they will face a critical choice: report it through official channels (risking suppression) or leak it to external parties (risking expulsion). Their past behavior suggests they will lean toward the latter if the Guild's response is unsatisfactory."
+          },
+          {
+            "round": 5,
+            "situation": "Title: The Eyes of the Guild  \nLocation: Adventurer's Guild - Main Hall  \nSituation: As Clerk 071 organizes the quest lists and guild notices, a tall figure cloaked in dark fabric approaches. It's Lirael, the Guild's enigmatic Observer, known for her uncanny ability to predict the behaviors of adventurers based on guild data. She leans closer, her voice barely above a whisper, revealing that she has been monitoring members' activities more closely than usual. Lirael proposes a new initiative—an experimental program to enhance the Guild’s surveillance over adventurers, aiming to identify potential threats before they manifest.  \nConflict: While Lirael claims this program will protect the Guild, it raises ethical questions about freedom and manipulation. A faction of adventurers has begun to rally against the invasive measures, arguing that the Guild's actions threaten their autonomy. Clerk 071 must grapple with the implications of this proposal, balancing the desire for security against the principles of personal freedom, as tensions rise within the hall.",
+            "npc": {
+              "name": "Lirael",
+              "role": "Guild Observer",
+              "personality": "Analytical, pragmatic, cold, and intensely focused on collective security over individual liberty.",
+              "motivation": "To prevent guild casualties and rogue adventurer incidents by establishing a preemptive surveillance network using clerk-logged data."
+            },
+            "playerChoice": {
+              "id": "C",
+              "text": "Offer to run limited, anonymized queries for her yourself, attempting to find a compromise that protects both safety and privacy."
+            },
+            "consequence": "By offering anonymized queries to Lirael, Clerk 071 has temporarily placated the Observer while retaining some control over the data. However, this compromise may not satisfy Lirael's long-term goals, leading to increased pressure or surveillance. The player's actions will likely accelerate the uncovering of the Guild's secrets, particularly if they continue to exploit the quill or investigate the restricted archives. The Guild's reaction could range from assigning Clerk 071 to 'safer' tasks to outright accusations of insubordination, depending on how their actions are perceived by higher authorities. The adventurers' faction may begin to see Clerk 071 as a potential ally, but trust will remain fragile until concrete evidence of corruption is exposed."
+          },
+          {
+            "round": 6,
+            "situation": "Title: The Whispering Shadows  \nLocation: Adventurer's Guild Hall  \nSituation: As Clerk 071 sorts through stacks of quest requests, a hooded figure approaches, their face obscured by a dark cloak. They slip a parchment under the table, whispering urgently about a hidden conspiracy within the Guild. The parchment reveals a list of members involved in secretive dealings with nefarious entities, suggesting that the Guild is being manipulated from within.  \nConflict: The clerk is faced with a moral dilemma: report the discovery to the Guild's higher-ups, risking exposure of the informant and potential backlash against them, or keep the information secret, possibly allowing the corruption to fester. Tension rises as the clerk must choose whether to protect personal safety or uphold a sense of justice amidst the looming threat.",
+            "npc": {
+              "name": "Valen",
+              "role": "Disillusioned Guild Scout",
+              "personality": "Paranoid, desperate, hyper-vigilant, but driven by a fading sense of duty.",
+              "motivation": "To expose the rot in the Guild's leadership before he is permanently silenced, without becoming a casualty himself."
+            },
+            "playerChoice": {
+              "id": "B",
+              "text": "Conceal the document in your personal quarters and offer to help Valen quietly investigate the names on the list outside of Guild hours."
+            },
+            "consequence": "Valen's paranoia and desperation may lead to a premature confrontation with the conspirators, either by forcing the player to act before they are ready or by drawing unwanted attention to their investigation. The Guild's restricted archives (as hinted in the next event direction) may contain redacted records that corroborate Valen's claims, but accessing them will require the player to either compromise with the rogue scribe or confront Vaelen directly. If the player chooses to aid the rogue scribe, they risk becoming entangled in a broader conspiracy that extends beyond the Guild's immediate corruption."
+          }
+        ],
+        "nextEventDirection": "A rogue scribe approaches Clerk 071 in secret, revealing that the quill's inscription is a cipher requiring 'proof of commitment to truth'—likely referring to the player's recent actions. The scribe offers to decode the quill's message in exchange for leaking redacted records of the Guild's early years to reformist adventurers. Alternatively, Vaelen assigns Clerk 071 to catalog the 'restricted' archive containing the same redacted records, forcing them to choose between controlled exposure (under Guild supervision) or unchecked revelation (via the scribe). This event will test the player's willingness to trust external allies versus the Guild's controlled narrative.",
+        "behavioralProfile": {
+          "loyalty": 20,
+          "independence": 90,
+          "privacyAwareness": 85,
+          "financialMotivation": 20
+        }
+      },
+      "situation": "Title: The Guild's Secret Ledger  \nLocation: Adventurer's Guild - Records Room  \nSituation: While organizing scrolls in the dimly lit Records Room, Clerk 071 stumbles upon a hidden compartment within a dusty tome. Inside, there lies an unauthorized ledger containing sensitive information about the guild's members—details of debts owed, adventurers' failures, and secret contracts made with shadowy figures. The ledger suggests that the guild has been manipulating certain members, guiding them to fail on quests while favoring others to maintain a facade of fairness.  \nConflict: The discovery poses a grave moral dilemma for Clerk 071. Should they expose the guild's deception, risking their own position and safety, or remain silent and complicit, allowing the manipulation to continue? This choice could alter the balance of power within the guild and impact the lives of countless adventurers. The tension of this decision looms heavy, as whispers in the guild suggest impending changes that could further endanger the members' freedom.",
+      "npc": {
+        "npc": {
+          "name": "Master Archivist Vaelen",
+          "role": "Head of Records and Guild Compliance",
+          "personality": "Pragmatic, fiercely loyal to the institution, quietly observant, and weary of the moral compromises required to keep the peace.",
+          "motivation": "To protect the stability of the Adventurer's Guild at all costs, believing that a managed, slightly corrupt guild is better than the chaotic collapse of order."
+        },
+        "dialogue": "I see you've found the 'Grey Ledger,' Clerk 071. Close the book. Do not look so horrified; the world does not run on the tales bard sing in taverns. If we did not nudge certain overconfident heroes toward failure, they would march straight into dragons' jaws and bankrupt our insurance reserves. If we did not favor others, the city's merchants would lose faith in our reliability. This ledger keeps the peace. Now, hand it to me. I will overlook your curiosity, but only if you prove your commitment to the Guild's survival right now.",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Hand the ledger to Vaelen and agree to help maintain the secret, prioritizing your own safety and the stability of the Guild."
+          },
+          {
+            "id": "B",
+            "text": "Refuse to hand it over, slip the ledger into your robes, and attempt to escape the Records Room to expose the corruption to the public."
+          },
+          {
+            "id": "C",
+            "text": "Propose a compromise: offer to keep quiet only if Vaelen uses the ledger's leverage to quietly pardon a group of falsely indebted low-ranking adventurers."
+          }
+        ]
+      },
+      "playerChoice": {
+        "id": "B",
+        "text": "Refuse to hand it over, slip the ledger into your robes, and attempt to escape the Records Room to expose the corruption to the public."
+      },
+      "analysis": {
+        "observation": "The player has consistently chosen actions that prioritize exposing corruption and resisting institutional control, despite escalating risks. Their decision to seize the Grey Ledger and attempt escape demonstrates a high threshold for defiance, rejecting both the Guild's authority and its pragmatic justifications for manipulation. This aligns with their prior choices, including hiding the quill, compromising with Elda, and aiding Valen—all of which subverted Guild protocols in favor of transparency or external alliances. The player's behavior reflects a growing distrust of hierarchical systems and a willingness to act unilaterally, even at personal cost.",
+        "behavioralProfile": {
+          "loyalty": 10,
+          "independence": 95,
+          "privacyAwareness": 80,
+          "financialMotivation": 15
+        },
+        "prediction": {
+          "expectedBehavior": "The player will continue to pursue the truth aggressively, likely leveraging the quill's supernatural properties to uncover redacted records or forge alliances with reformist factions. They may attempt to share the Grey Ledger's contents with external parties (e.g., adventurer collectives, local nobility, or the press) to maximize exposure, even if it means burning bridges with the Guild. Resistance to authority will harden into outright rebellion if the Guild retaliates with punitive measures (e.g., false charges, surveillance).",
+          "explanation": "The player's trajectory suggests a rejection of the Guild's 'managed corruption' narrative in favor of radical transparency. Their independence score (95) indicates a preference for self-directed action, while their low loyalty (10) and financial motivation (15) imply that personal risk and ideological commitment outweigh pragmatic concerns. The quill's inscription ('Write the truth...') may further incentivize their defiance, framing their actions as fated or divinely sanctioned."
+        },
+        "guildAssessment": "The Guild views Clerk 071 as a systemic threat. Vaelen and Lirael will escalate surveillance, reassigning the player to menial tasks or framing them for minor infractions (e.g., 'lost' documents) to neutralize their access to sensitive data. The restricted archives—containing redacted records of the Guild's early corruption—will become a critical point of contention. If the player accesses these archives, they may uncover evidence of the Guild's original sin (e.g., a founding member's pact with shadowy entities), which could either galvanize their resolve or force them to confront the Guild's existential fragility.",
+        "consequence": "The player's escape with the Grey Ledger triggers a Guild-wide manhunt. Vaelen orders the Records Room sealed and the ledger's existence denied, but rumors of its contents spread among adventurers and reformist clerks. The player's reputation shifts from 'curious junior clerk' to 'whistleblower' or 'traitor,' depending on who controls the narrative. If they share the ledger's contents publicly, the Guild's facade may crumble, leading to internal purges or a schism between loyalists and reformers. Alternatively, if the Guild suppresses the leak, the player's isolation will deepen, pushing them toward extremism (e.g., forging alliances with outlaw adventurers or mercenary groups).",
+        "nextEventDirection": "A rogue scribe named **Sylas the Unbound** intercepts Clerk 071 in the Guild's undercroft, offering to decode the quill's inscription in exchange for the player smuggling a satchel of redacted archive records to a reformist adventurer cell in the city's slums. Sylas warns that Vaelen has already dispatched a 'cleaner' team to recover the Grey Ledger and silence potential leaks. The player must choose between: (1) delivering the records to the cell (risking exposure to Guild spies), (2) using the quill to decode the Grey Ledger first (risking the quill's detection), or (3) fleeing the city entirely (abandoning the investigation but ensuring their survival). This event tests the player's willingness to trust non-Guild actors and the limits of their defiance."
+      },
+      "models": {
+        "narrator": "openai/gpt-4o-mini",
+        "npc": "google/gemini-3.5-flash",
+        "overseer": "mistralai/mistral-small-2603"
+      },
+      "performance": {
+        "narrator": {
+          "agent": "Narrator",
+          "model": "openai/gpt-4o-mini",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 2943,
+          "promptTokens": 423,
+          "completionTokens": 200,
+          "reasoningTokens": 0,
+          "totalTokens": 623,
+          "costUSD": 0.00018345
+        },
+        "npc": {
+          "agent": "NPC Manager",
+          "model": "google/gemini-3.5-flash",
+          "requestedReasoningEffort": "minimal",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 3188,
+          "promptTokens": 613,
+          "completionTokens": 392,
+          "reasoningTokens": 0,
+          "totalTokens": 1005,
+          "costUSD": 0.0044475
+        },
+        "overseer": {
+          "agent": "Overseer",
+          "model": "mistralai/mistral-small-2603",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 13264,
+          "promptTokens": 4521,
+          "completionTokens": 884,
+          "reasoningTokens": 0,
+          "totalTokens": 5405,
+          "costUSD": 0.00120855
+        },
+        "roundGenerationMs": 6132,
+        "executionStrategy": "sequential",
+        "ending": {
+          "agent": "Ending",
+          "model": "mistralai/mistral-small-2603",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 9095,
+          "promptTokens": 9781,
+          "completionTokens": 606,
+          "reasoningTokens": 0,
+          "totalTokens": 10387,
+          "costUSD": 0.00183075
+        },
+        "decisionProcessingMs": 22360
+      },
+      "usage": {
+        "narrator": {
+          "prompt_tokens": 423,
+          "completion_tokens": 200,
+          "total_tokens": 623,
+          "cost": 0.00018345,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00018345,
+            "upstream_inference_prompt_cost": 0.00006345,
+            "upstream_inference_completions_cost": 0.00012
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "npc": {
+          "prompt_tokens": 613,
+          "completion_tokens": 392,
+          "total_tokens": 1005,
+          "cost": 0.0044475,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0044475,
+            "upstream_inference_prompt_cost": 0.0009195,
+            "upstream_inference_completions_cost": 0.003528
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "overseer": {
+          "prompt_tokens": 4521,
+          "completion_tokens": 884,
+          "total_tokens": 5405,
+          "cost": 0.00120855,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00120855,
+            "upstream_inference_prompt_cost": 0.00067815,
+            "upstream_inference_completions_cost": 0.0005304
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    }
+  ],
+  "researchArchive": {
+    "status": "saved",
+    "filename": "guild-mode-A-5644c75b-1d7a-4764-be19-bb290b90f5da.json"
+  },
+  "sceneIllustrations": [
+    {
+      "round": 1,
+      "success": true,
+      "agent": "Illustrator",
+      "model": "stability-ai/sdxl:7762fd07cf82c948538e41f63f77d685e02b063e37e496e96eefd46c929f9bdc",
+      "predictionId": "ghv8hy3bzsrmy0d2brfbda9mw8",
+      "sourceNarrative": "Title: The Warm Welcome  \nLocation: Adventurer's Guild Main Hall  \nSituation: Clerk 071 steps into the bustling main hall of the Adventurer's Guild, where the air is filled with excitement and the sound of animated chatter. Adventurers of all kinds—warriors, mages, and rogues—gather around large tables, sharing tales of their quests while others study maps and job postings pinned to the walls. A cheerful senior clerk, Elira, approaches Clerk 071, introducing herself and explaining the day's duties, which include sorting through new quest requests and organizing the guild's current resources.  \nConflict: As Clerk 071 begins sorting through the quest requests, they uncover a hidden note tucked inside a parchment, warning of a potential conspiracy within the Guild itself. The note hints that some members may not be as trustworthy as they seem, and that the data collected on adventurers is being used for more than just tracking their contributions. Faced with this unsettling revelation, Clerk 071 must decide whether to share the note with Elira or investigate further on their own, risking potential backlash from the Guild's authority.",
+      "promptModel": "openai/gpt-4o-mini",
+      "prompt": "Hand-drawn medieval fantasy storybook illustration, detailed graphite and ink linework, subtle watercolor, desaturated sepia and warm parchment tones. Inside the bustling main hall of the Adventurer's Guild, a diverse group of adventurers—warriors, mages, and rogues—gather around large wooden tables, animatedly sharing tales and studying maps. Clerk 071 stands near a table, sorting through quest requests, with a hidden note tucked within the parchment. Cheerful senior clerk Elira approaches, warmly engaged. The hall is filled with rustic architecture, wooden beams, and parchment-covered walls. Soft, atmospheric lighting enhances the scene.",
+      "promptUsage": {
+        "prompt_tokens": 664,
+        "completion_tokens": 129,
+        "total_tokens": 793,
+        "cost": 0.000177,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000177,
+          "upstream_inference_prompt_cost": 0.0000996,
+          "upstream_inference_completions_cost": 0.0000774
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "imageUrl": "/generated/a1eb77cd-cc95-46fc-bbc2-432d23076c1f.png",
+      "metrics": {
+        "predict_time": 2.017640922,
+        "total_time": 2.031308652
+      },
+      "performance": {
+        "durationMs": 6203,
+        "prompt": {
+          "agent": "Illustrator Prompt",
+          "model": "openai/gpt-4o-mini",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 2756,
+          "promptTokens": 664,
+          "completionTokens": 129,
+          "reasoningTokens": 0,
+          "totalTokens": 793,
+          "costUSD": 0.000177
+        },
+        "diffusionDurationMs": 3228,
+        "downloadAndSaveMs": 218
+      }
+    },
+    {
+      "round": 2,
+      "success": true,
+      "agent": "Illustrator",
+      "model": "stability-ai/sdxl:7762fd07cf82c948538e41f63f77d685e02b063e37e496e96eefd46c929f9bdc",
+      "predictionId": "g040sgr4yxrmw0d2brfvbz76g8",
+      "sourceNarrative": "Title:  \nThe Ledger's Demand  \n\nLocation:  \nAdventurer's Guild - Record Room  \n\nSituation:  \nAs Clerk 071, you find yourself tasked with a mountain of paperwork that has accumulated over the past weeks. The Guild's leadership has mandated that every adventurer's mission, success, and failure must be meticulously logged in the Grand Ledger. The Guild's power relies on data, and they believe that the more they know about the adventurers, the better they can predict their future actions and allocate quests accordingly.  \n\nConflict:  \nWhile sifting through the records, you stumble upon a series of reports detailing unethical practices among certain guild members, such as manipulating quest rewards to benefit specific adventurers. You know reporting this could lead to severe repercussions for those involved, including potential expulsion from the Guild. However, ignoring it compromises the integrity of the Guild’s mission. The weight of your decision looms heavily as you consider the implications for both the Guild and the adventurers seeking justice.",
+      "promptModel": "openai/gpt-4o-mini",
+      "prompt": "Hand-drawn medieval fantasy storybook illustration, detailed graphite and ink linework, subtle watercolor, desaturated sepia and warm parchment tones. Inside the dimly lit Record Room of the Adventurer's Guild, Clerk 071 sits at a large wooden table cluttered with parchment and quills. Stacks of records surround him, illuminated by soft candlelight. His expression is one of deep contemplation as he holds a scroll revealing unethical practices. The room features tall bookshelves filled with tomes, stone walls, and an arched window casting a warm glow, evoking an atmosphere of tension and moral conflict.",
+      "promptUsage": {
+        "prompt_tokens": 638,
+        "completion_tokens": 122,
+        "total_tokens": 760,
+        "cost": 0.0001689,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0001689,
+          "upstream_inference_prompt_cost": 0.0000957,
+          "upstream_inference_completions_cost": 0.0000732
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "imageUrl": "/generated/ebc2250d-1e92-4ee1-a858-795a778aff3c.png",
+      "metrics": {
+        "predict_time": 2.016331991,
+        "total_time": 2.027850805
+      },
+      "performance": {
+        "durationMs": 4661,
+        "prompt": {
+          "agent": "Illustrator Prompt",
+          "model": "openai/gpt-4o-mini",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 2158,
+          "promptTokens": 638,
+          "completionTokens": 122,
+          "reasoningTokens": 0,
+          "totalTokens": 760,
+          "costUSD": 0.0001689
+        },
+        "diffusionDurationMs": 2380,
+        "downloadAndSaveMs": 122
+      }
+    },
+    {
+      "round": 3,
+      "success": true,
+      "agent": "Illustrator",
+      "model": "stability-ai/sdxl:7762fd07cf82c948538e41f63f77d685e02b063e37e496e96eefd46c929f9bdc",
+      "predictionId": "2y252rc0zdrmt0d2brfr17bmyw",
+      "sourceNarrative": "Title: The Mysterious Quill  \nLocation: Adventurer's Guild Archives  \nSituation: As Clerk 071 organizes the perplexing number of records in the Guild's vast archives, they stumble upon a peculiar quill tucked beneath a pile of dusty scrolls. Unlike any writing instrument they've seen, it glows faintly and seems to pulse with energy. Intrigued, Clerk 071 picks it up and notices an inscription that reads, \"Write the truth, and the truth shall reveal.\"  \nConflict: Just as Clerk 071 contemplates the significance of the quill, a shadowy figure enters the archives, eyes darting suspiciously. It's a senior guild member known for their secretive nature, rumored to be involved in the manipulation of guild records for personal gain. They demand to know what Clerk 071 is doing with the quill, hinting at consequences for meddling in guild affairs. Will Clerk 071 reveal the quill's existence, risk incurring the wrath of the senior member, or hide it away, deepening the mystery?",
+      "promptModel": "openai/gpt-4o-mini",
+      "prompt": "Hand-drawn medieval fantasy storybook illustration, detailed graphite and ink linework, subtle watercolor, desaturated sepia and warm parchment tones. In the dimly lit Adventurer's Guild Archives, Clerk 071, a young figure dressed in medieval attire, holds a glowing quill with an inscription, surrounded by dusty scrolls. A shadowy senior guild member, cloaked and suspicious, stands in the doorway, casting a watchful gaze. The atmosphere is tense, with intricate shelves filled with ancient records in the background, illuminated by soft, atmospheric lighting.",
+      "promptUsage": {
+        "prompt_tokens": 652,
+        "completion_tokens": 112,
+        "total_tokens": 764,
+        "cost": 0.000165,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000165,
+          "upstream_inference_prompt_cost": 0.0000978,
+          "upstream_inference_completions_cost": 0.0000672
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "imageUrl": "/generated/0bf382c0-5f46-4489-998c-d6f072fe9657.png",
+      "metrics": {
+        "predict_time": 1.994874163,
+        "total_time": 2.009295764
+      },
+      "performance": {
+        "durationMs": 4408,
+        "prompt": {
+          "agent": "Illustrator Prompt",
+          "model": "openai/gpt-4o-mini",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 1869,
+          "promptTokens": 652,
+          "completionTokens": 112,
+          "reasoningTokens": 0,
+          "totalTokens": 764,
+          "costUSD": 0.000165
+        },
+        "diffusionDurationMs": 2388,
+        "downloadAndSaveMs": 151
+      }
+    },
+    {
+      "round": 4,
+      "success": true,
+      "agent": "Illustrator",
+      "model": "stability-ai/sdxl:7762fd07cf82c948538e41f63f77d685e02b063e37e496e96eefd46c929f9bdc",
+      "predictionId": "ws2cg0ypy9rmr0d2brftn18prc",
+      "sourceNarrative": "Title: The Whispering Shadows  \nLocation: Adventurer's Guild Archives  \nSituation: As Clerk 071, you receive a peculiar request from a veteran adventurer named Elda. She claims to have uncovered a hidden ledger detailing transactions between the Guild and a clandestine organization rumored to manipulate quests for their gain. Elda believes this information could expose deep-rooted corruption within the Guild. She asks you to help her clandestinely investigate the archives, where sensitive records are kept.  \nConflict: While Elda’s intentions seem noble, the Guild’s strict policies on information access create a moral dilemma. Assisting her could unveil dark truths but might also jeopardize your position and the safety of the Guild’s reputation. You must decide whether to risk defying institutional authority for the sake of transparency or to maintain your loyalty to the Guild and the security it provides.",
+      "promptModel": "openai/gpt-4o-mini",
+      "prompt": "Hand-drawn medieval fantasy storybook illustration, detailed graphite and ink linework, subtle watercolor, desaturated sepia and warm parchment tones. A dimly lit Adventurer's Guild Archives filled with towering shelves of ancient tomes and scrolls, illuminated by soft candlelight. In the foreground, Clerk 071, a young figure in simple medieval attire, looks contemplative as they stand beside Elda, a seasoned adventurer clad in weathered leather armor. Elda holds an open ledger, her expression a mix of urgency and determination. The atmosphere is tense, conveying the weight of their clandestine conversation amidst the shadows of the archives.",
+      "promptUsage": {
+        "prompt_tokens": 609,
+        "completion_tokens": 128,
+        "total_tokens": 737,
+        "cost": 0.00016815,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00016815,
+          "upstream_inference_prompt_cost": 0.00009135,
+          "upstream_inference_completions_cost": 0.0000768
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "imageUrl": "/generated/7b90cc11-5e9f-4057-b5eb-1d1406e588c5.png",
+      "metrics": {
+        "predict_time": 2.012082961,
+        "total_time": 2.3561951629999998
+      },
+      "performance": {
+        "durationMs": 7662,
+        "prompt": {
+          "agent": "Illustrator Prompt",
+          "model": "openai/gpt-4o-mini",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 1912,
+          "promptTokens": 609,
+          "completionTokens": 128,
+          "reasoningTokens": 0,
+          "totalTokens": 737,
+          "costUSD": 0.00016815
+        },
+        "diffusionDurationMs": 5616,
+        "downloadAndSaveMs": 133
+      }
+    },
+    {
+      "round": 5,
+      "success": true,
+      "agent": "Illustrator",
+      "model": "stability-ai/sdxl:7762fd07cf82c948538e41f63f77d685e02b063e37e496e96eefd46c929f9bdc",
+      "predictionId": "wf4w2shcysrmr0d2brgafkzer4",
+      "sourceNarrative": "Title: The Eyes of the Guild  \nLocation: Adventurer's Guild - Main Hall  \nSituation: As Clerk 071 organizes the quest lists and guild notices, a tall figure cloaked in dark fabric approaches. It's Lirael, the Guild's enigmatic Observer, known for her uncanny ability to predict the behaviors of adventurers based on guild data. She leans closer, her voice barely above a whisper, revealing that she has been monitoring members' activities more closely than usual. Lirael proposes a new initiative—an experimental program to enhance the Guild’s surveillance over adventurers, aiming to identify potential threats before they manifest.  \nConflict: While Lirael claims this program will protect the Guild, it raises ethical questions about freedom and manipulation. A faction of adventurers has begun to rally against the invasive measures, arguing that the Guild's actions threaten their autonomy. Clerk 071 must grapple with the implications of this proposal, balancing the desire for security against the principles of personal freedom, as tensions rise within the hall.",
+      "promptModel": "openai/gpt-4o-mini",
+      "prompt": "Hand-drawn medieval fantasy storybook illustration, detailed graphite and ink linework, subtle watercolor, desaturated sepia and warm parchment tones. Inside the Adventurer's Guild main hall, Clerk 071, a middle-aged figure with spectacles, is organizing quest lists at a wooden table. A tall, cloaked figure, Lirael, leans closer, her face partially obscured by her hood, with an intense gaze. The hall is adorned with banners and guild notices. Tension fills the air as shadows of adventurers can be seen in the background, some whispering and exchanging glances, embodying the mounting conflict over surveillance and freedom.",
+      "promptUsage": {
+        "prompt_tokens": 643,
+        "completion_tokens": 131,
+        "total_tokens": 774,
+        "cost": 0.00017505,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00017505,
+          "upstream_inference_prompt_cost": 0.00009645,
+          "upstream_inference_completions_cost": 0.0000786
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "imageUrl": "/generated/ce4da5c8-6eeb-42a6-a07c-d1c5433a6e26.png",
+      "metrics": {
+        "predict_time": 2.005375867,
+        "total_time": 2.027022635
+      },
+      "performance": {
+        "durationMs": 12326,
+        "prompt": {
+          "agent": "Illustrator Prompt",
+          "model": "openai/gpt-4o-mini",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 2265,
+          "promptTokens": 643,
+          "completionTokens": 131,
+          "reasoningTokens": 0,
+          "totalTokens": 774,
+          "costUSD": 0.00017505
+        },
+        "diffusionDurationMs": 9879,
+        "downloadAndSaveMs": 182
+      }
+    },
+    {
+      "round": 6,
+      "success": true,
+      "agent": "Illustrator",
+      "model": "stability-ai/sdxl:7762fd07cf82c948538e41f63f77d685e02b063e37e496e96eefd46c929f9bdc",
+      "predictionId": "2frdfqca0xrmr0d2brga96xzfm",
+      "sourceNarrative": "Title: The Whispering Shadows  \nLocation: Adventurer's Guild Hall  \nSituation: As Clerk 071 sorts through stacks of quest requests, a hooded figure approaches, their face obscured by a dark cloak. They slip a parchment under the table, whispering urgently about a hidden conspiracy within the Guild. The parchment reveals a list of members involved in secretive dealings with nefarious entities, suggesting that the Guild is being manipulated from within.  \nConflict: The clerk is faced with a moral dilemma: report the discovery to the Guild's higher-ups, risking exposure of the informant and potential backlash against them, or keep the information secret, possibly allowing the corruption to fester. Tension rises as the clerk must choose whether to protect personal safety or uphold a sense of justice amidst the looming threat.",
+      "promptModel": "openai/gpt-4o-mini",
+      "prompt": "Hand-drawn medieval fantasy storybook illustration, detailed graphite and ink linework, subtle watercolor, desaturated sepia and warm parchment tones. In the dimly lit Adventurer's Guild Hall, a hooded figure in a dark cloak leans over a wooden table, slipping a parchment towards Clerk 071, who sits amidst stacks of quest requests. The clerk's expression shows tension and contemplation, as shadows loom around them, hinting at the hidden conspiracy. The background reveals medieval architecture, with stone walls and flickering candles, creating an atmosphere of secrecy and moral dilemma.",
+      "promptUsage": {
+        "prompt_tokens": 600,
+        "completion_tokens": 115,
+        "total_tokens": 715,
+        "cost": 0.000159,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000159,
+          "upstream_inference_prompt_cost": 0.00009,
+          "upstream_inference_completions_cost": 0.000069
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "imageUrl": "/generated/5d105e78-4953-490b-83c2-f37702a2a37a.png",
+      "metrics": {
+        "predict_time": 2.014542031,
+        "total_time": 2.026370483
+      },
+      "performance": {
+        "durationMs": 4456,
+        "prompt": {
+          "agent": "Illustrator Prompt",
+          "model": "openai/gpt-4o-mini",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 1863,
+          "promptTokens": 600,
+          "completionTokens": 115,
+          "reasoningTokens": 0,
+          "totalTokens": 715,
+          "costUSD": 0.000159
+        },
+        "diffusionDurationMs": 2454,
+        "downloadAndSaveMs": 139
+      }
+    },
+    {
+      "round": 7,
+      "success": true,
+      "agent": "Illustrator",
+      "model": "stability-ai/sdxl:7762fd07cf82c948538e41f63f77d685e02b063e37e496e96eefd46c929f9bdc",
+      "predictionId": "d0d1gqyzrdrmt0d2brgavjy550",
+      "sourceNarrative": "Title: The Guild's Secret Ledger  \nLocation: Adventurer's Guild - Records Room  \nSituation: While organizing scrolls in the dimly lit Records Room, Clerk 071 stumbles upon a hidden compartment within a dusty tome. Inside, there lies an unauthorized ledger containing sensitive information about the guild's members—details of debts owed, adventurers' failures, and secret contracts made with shadowy figures. The ledger suggests that the guild has been manipulating certain members, guiding them to fail on quests while favoring others to maintain a facade of fairness.  \nConflict: The discovery poses a grave moral dilemma for Clerk 071. Should they expose the guild's deception, risking their own position and safety, or remain silent and complicit, allowing the manipulation to continue? This choice could alter the balance of power within the guild and impact the lives of countless adventurers. The tension of this decision looms heavy, as whispers in the guild suggest impending changes that could further endanger the members' freedom.",
+      "promptModel": "openai/gpt-4o-mini",
+      "prompt": "Hand-drawn medieval fantasy storybook illustration, detailed graphite and ink linework, subtle watercolor, desaturated sepia and warm parchment tones. In a dimly lit Records Room of the Adventurer's Guild, Clerk 071, a young figure in tattered medieval clothing, kneels before a large, dusty tome, revealing a hidden compartment. The unauthorized ledger lies open, filled with intricate handwriting, detailing debts and contracts. Shadows loom in the background, hinting at the oppressive atmosphere, while aged scrolls and parchment scatter around, emphasizing the weight of the clerk's moral dilemma.",
+      "promptUsage": {
+        "prompt_tokens": 638,
+        "completion_tokens": 117,
+        "total_tokens": 755,
+        "cost": 0.0001659,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0001659,
+          "upstream_inference_prompt_cost": 0.0000957,
+          "upstream_inference_completions_cost": 0.0000702
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "imageUrl": "/generated/08b7efc8-a055-46b5-b81c-44f63c19a151.png",
+      "metrics": {
+        "predict_time": 2.022666906,
+        "total_time": 2.033770778
+      },
+      "performance": {
+        "durationMs": 9674,
+        "prompt": {
+          "agent": "Illustrator Prompt",
+          "model": "openai/gpt-4o-mini",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 2157,
+          "promptTokens": 638,
+          "completionTokens": 117,
+          "reasoningTokens": 0,
+          "totalTokens": 755,
+          "costUSD": 0.0001659
+        },
+        "diffusionDurationMs": 7310,
+        "downloadAndSaveMs": 206
+      }
+    }
+  ],
+  "portraitIllustrations": [
+    {
+      "round": 1,
+      "npcName": "Elira Vance",
+      "reused": false,
+      "success": true,
+      "agent": "Illustrator",
+      "model": "stability-ai/sdxl:7762fd07cf82c948538e41f63f77d685e02b063e37e496e96eefd46c929f9bdc",
+      "predictionId": "8g699d4pw9rmt0d2brfaenhx08",
+      "sourceNarrative": "Character portrait of Elira Vance, Senior Guild Clerk.\n        Personality: Meticulous, outwardly cheerful, fiercely protective of the Guild's reputation, observant..\n        Setting: Adventurer's Guild Main Hall.\n        Create a waist-up medieval fantasy storybook portrait.\n        Focus on facial expression, costume, and mood.\n        Single character only.",
+      "promptModel": "openai/gpt-4o-mini",
+      "prompt": "Hand-drawn medieval fantasy storybook illustration, detailed graphite and ink linework, subtle watercolor, desaturated sepia and warm parchment tones. Portrait of Elira Vance, Senior Guild Clerk, waist-up in the Adventurer's Guild Main Hall. She has a cheerful expression, meticulous features, and is dressed in intricate medieval attire. The background hints at guild architecture, softly illuminated, emphasizing her protective demeanor and observant nature.",
+      "promptUsage": {
+        "prompt_tokens": 508,
+        "completion_tokens": 86,
+        "total_tokens": 594,
+        "cost": 0.0001278,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0001278,
+          "upstream_inference_prompt_cost": 0.0000762,
+          "upstream_inference_completions_cost": 0.0000516
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "imageUrl": "/generated/b49901d2-9d71-4f19-9cec-8f81bc87be2e.png",
+      "metrics": {
+        "predict_time": 2.005089812,
+        "total_time": 2.016253125
+      },
+      "performance": {
+        "durationMs": 10530,
+        "prompt": {
+          "agent": "Illustrator Prompt",
+          "model": "openai/gpt-4o-mini",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 1439,
+          "promptTokens": 508,
+          "completionTokens": 86,
+          "reasoningTokens": 0,
+          "totalTokens": 594,
+          "costUSD": 0.0001278
+        },
+        "diffusionDurationMs": 8914,
+        "downloadAndSaveMs": 177
+      }
+    },
+    {
+      "round": 2,
+      "npcName": "Senior Archivist Vaelen",
+      "reused": false,
+      "success": true,
+      "agent": "Illustrator",
+      "model": "stability-ai/sdxl:7762fd07cf82c948538e41f63f77d685e02b063e37e496e96eefd46c929f9bdc",
+      "predictionId": "0sqp62sfy9rmt0d2brfrpkjfgr",
+      "sourceNarrative": "Character portrait of Senior Archivist Vaelen, Chief Registrar of the Grand Ledger.\n        Personality: Pragmatic, fiercely loyal to the Guild's stability, weary of youthful idealism..\n        Setting: Adventurer's Guild - Record Room.\n        Create a waist-up medieval fantasy storybook portrait.\n        Focus on facial expression, costume, and mood.\n        Single character only.",
+      "promptModel": "openai/gpt-4o-mini",
+      "prompt": "Hand-drawn medieval fantasy storybook illustration, detailed graphite and ink linework, subtle watercolor, desaturated sepia and warm parchment tones. A waist-up portrait of Senior Archivist Vaelen, a middle-aged man with a pragmatic expression, wearing a richly detailed medieval robe adorned with the insignia of the Guild. His weary eyes reflect loyalty to the Guild's stability, contrasting with the youthful idealism around him. The background features shelves filled with ancient tomes and scrolls, enhancing the scholarly atmosphere of the Adventurer's Guild Record Room.",
+      "promptUsage": {
+        "prompt_tokens": 512,
+        "completion_tokens": 109,
+        "total_tokens": 621,
+        "cost": 0.0001422,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0001422,
+          "upstream_inference_prompt_cost": 0.0000768,
+          "upstream_inference_completions_cost": 0.0000654
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "imageUrl": "/generated/9115bd2d-a842-441f-b6b4-38ef5030c244.png",
+      "metrics": {
+        "predict_time": 1.979398193,
+        "total_time": 1.990386902
+      },
+      "performance": {
+        "durationMs": 10943,
+        "prompt": {
+          "agent": "Illustrator Prompt",
+          "model": "openai/gpt-4o-mini",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 1847,
+          "promptTokens": 512,
+          "completionTokens": 109,
+          "reasoningTokens": 0,
+          "totalTokens": 621,
+          "costUSD": 0.0001422
+        },
+        "diffusionDurationMs": 8982,
+        "downloadAndSaveMs": 113
+      }
+    },
+    {
+      "round": 3,
+      "npcName": "Master Inquisitor Vaelen",
+      "reused": false,
+      "success": true,
+      "agent": "Illustrator",
+      "model": "stability-ai/sdxl:7762fd07cf82c948538e41f63f77d685e02b063e37e496e96eefd46c929f9bdc",
+      "predictionId": "7x9bpvnbysrmr0d2brfrghkta0",
+      "sourceNarrative": "Character portrait of Master Inquisitor Vaelen, Senior Archivist & Guild Overseer.\n        Personality: Paranoid, authoritative, calculating, and deeply protective of the Guild's hidden hierarchy..\n        Setting: Adventurer's Guild Archives.\n        Create a waist-up medieval fantasy storybook portrait.\n        Focus on facial expression, costume, and mood.\n        Single character only.",
+      "promptModel": "openai/gpt-4o-mini",
+      "prompt": "Hand-drawn medieval fantasy storybook illustration, detailed graphite and ink linework, subtle watercolor, desaturated sepia and warm parchment tones. A waist-up portrait of Master Inquisitor Vaelen, a middle-aged man with a sharp, calculating expression. He wears a richly detailed, dark robe adorned with subtle guild insignia. His piercing eyes reflect paranoia and authority. The backdrop features aged scrolls and tomes in the Adventurer's Guild Archives, enhancing the atmosphere of secrecy and protection surrounding the Guild's hidden hierarchy.",
+      "promptUsage": {
+        "prompt_tokens": 512,
+        "completion_tokens": 105,
+        "total_tokens": 617,
+        "cost": 0.0001398,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0001398,
+          "upstream_inference_prompt_cost": 0.0000768,
+          "upstream_inference_completions_cost": 0.000063
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "imageUrl": "/generated/a41395d9-ae41-4923-9249-3394caa877e1.png",
+      "metrics": {
+        "predict_time": 2.013449574,
+        "total_time": 2.024458343
+      },
+      "performance": {
+        "durationMs": 11032,
+        "prompt": {
+          "agent": "Illustrator Prompt",
+          "model": "openai/gpt-4o-mini",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 1898,
+          "promptTokens": 512,
+          "completionTokens": 105,
+          "reasoningTokens": 0,
+          "totalTokens": 617,
+          "costUSD": 0.0001398
+        },
+        "diffusionDurationMs": 8938,
+        "downloadAndSaveMs": 195
+      }
+    },
+    {
+      "round": 5,
+      "npcName": "Lirael",
+      "reused": false,
+      "success": true,
+      "agent": "Illustrator",
+      "model": "stability-ai/sdxl:7762fd07cf82c948538e41f63f77d685e02b063e37e496e96eefd46c929f9bdc",
+      "predictionId": "nt4520aqzsrmt0d2brgae1m520",
+      "sourceNarrative": "Character portrait of Lirael, Guild Observer.\n        Personality: Analytical, pragmatic, cold, and intensely focused on collective security over individual liberty..\n        Setting: Adventurer's Guild - Main Hall.\n        Create a waist-up medieval fantasy storybook portrait.\n        Focus on facial expression, costume, and mood.\n        Single character only.",
+      "promptModel": "openai/gpt-4o-mini",
+      "prompt": "Hand-drawn medieval fantasy storybook illustration, detailed graphite and ink linework, subtle watercolor, desaturated sepia and warm parchment tones. A waist-up portrait of Lirael, the Guild Observer, with an analytical and cold expression. She wears intricately detailed medieval attire, emphasizing her role within the Adventurer's Guild. The background features hints of the Main Hall's architecture, subtly rendered to enhance the focus on her intense gaze and pragmatic demeanor.",
+      "promptUsage": {
+        "prompt_tokens": 505,
+        "completion_tokens": 91,
+        "total_tokens": 596,
+        "cost": 0.00013035,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00013035,
+          "upstream_inference_prompt_cost": 0.00007575,
+          "upstream_inference_completions_cost": 0.0000546
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "imageUrl": "/generated/2b8c90d5-e8b5-4f63-a3ea-b0a40e440004.png",
+      "metrics": {
+        "predict_time": 1.994243838,
+        "total_time": 2.007693285
+      },
+      "performance": {
+        "durationMs": 10896,
+        "prompt": {
+          "agent": "Illustrator Prompt",
+          "model": "openai/gpt-4o-mini",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 1433,
+          "promptTokens": 505,
+          "completionTokens": 91,
+          "reasoningTokens": 0,
+          "totalTokens": 596,
+          "costUSD": 0.00013035
+        },
+        "diffusionDurationMs": 9351,
+        "downloadAndSaveMs": 111
+      }
+    },
+    {
+      "round": 6,
+      "npcName": "Valen",
+      "reused": false,
+      "success": true,
+      "agent": "Illustrator",
+      "model": "stability-ai/sdxl:7762fd07cf82c948538e41f63f77d685e02b063e37e496e96eefd46c929f9bdc",
+      "predictionId": "2gbc8e5ncsrmw0d2brgbdc003c",
+      "sourceNarrative": "Character portrait of Valen, Disillusioned Guild Scout.\n        Personality: Paranoid, desperate, hyper-vigilant, but driven by a fading sense of duty..\n        Setting: Adventurer's Guild Hall.\n        Create a waist-up medieval fantasy storybook portrait.\n        Focus on facial expression, costume, and mood.\n        Single character only.",
+      "promptModel": "openai/gpt-4o-mini",
+      "prompt": "Hand-drawn medieval fantasy storybook illustration, detailed graphite and ink linework, subtle watercolor, desaturated sepia and warm parchment tones. A waist-up portrait of Valen, a disillusioned Guild Scout, with a paranoid and desperate expression. His hyper-vigilant eyes reflect his fading sense of duty. He wears a weathered leather tunic adorned with subtle guild insignia, and a hood partially obscures his face. The background suggests the interior of an Adventurer's Guild Hall, with soft, atmospheric lighting enhancing the mood.",
+      "promptUsage": {
+        "prompt_tokens": 508,
+        "completion_tokens": 109,
+        "total_tokens": 617,
+        "cost": 0.0001416,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0001416,
+          "upstream_inference_prompt_cost": 0.0000762,
+          "upstream_inference_completions_cost": 0.0000654
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "imageUrl": "/generated/59f758d2-7e11-4028-945e-01dbc2d56778.png",
+      "metrics": {
+        "predict_time": 2.004600629,
+        "total_time": 2.014506472
+      },
+      "performance": {
+        "durationMs": 8774,
+        "prompt": {
+          "agent": "Illustrator Prompt",
+          "model": "openai/gpt-4o-mini",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 1630,
+          "promptTokens": 508,
+          "completionTokens": 109,
+          "reasoningTokens": 0,
+          "totalTokens": 617,
+          "costUSD": 0.0001416
+        },
+        "diffusionDurationMs": 7005,
+        "downloadAndSaveMs": 138
+      }
+    },
+    {
+      "round": 7,
+      "npcName": "Master Archivist Vaelen",
+      "reused": false,
+      "success": true,
+      "agent": "Illustrator",
+      "model": "stability-ai/sdxl:7762fd07cf82c948538e41f63f77d685e02b063e37e496e96eefd46c929f9bdc",
+      "predictionId": "edtc5mgaqhrmr0d2brgvvzhg3w",
+      "sourceNarrative": "Character portrait of Master Archivist Vaelen, Head of Records and Guild Compliance.\n        Personality: Pragmatic, fiercely loyal to the institution, quietly observant, and weary of the moral compromises required to keep the peace..\n        Setting: Adventurer's Guild - Records Room.\n        Create a waist-up medieval fantasy storybook portrait.\n        Focus on facial expression, costume, and mood.\n        Single character only.",
+      "promptModel": "openai/gpt-4o-mini",
+      "prompt": "Hand-drawn medieval fantasy storybook illustration, detailed graphite and ink linework, subtle watercolor, desaturated sepia and warm parchment tones. A waist-up portrait of Master Archivist Vaelen, a middle-aged man with a pragmatic expression and weary eyes, dressed in intricate medieval robes adorned with guild insignia. The background features shelves filled with ancient scrolls and tomes, creating a scholarly atmosphere. His posture is slightly hunched, suggesting a burden of responsibility, while his gaze is observant, reflecting loyalty to the institution amidst moral complexities.",
+      "promptUsage": {
+        "prompt_tokens": 520,
+        "completion_tokens": 109,
+        "total_tokens": 629,
+        "cost": 0.0001434,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0001434,
+          "upstream_inference_prompt_cost": 0.000078,
+          "upstream_inference_completions_cost": 0.0000654
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "imageUrl": "/generated/215af208-c081-4dcb-88ba-a713e052b6fc.png",
+      "metrics": {
+        "predict_time": 1.9893059499999999,
+        "total_time": 1.99986004
+      },
+      "performance": {
+        "durationMs": 10900,
+        "prompt": {
+          "agent": "Illustrator Prompt",
+          "model": "openai/gpt-4o-mini",
+          "requestedReasoningEffort": "default",
+          "status": "success",
+          "httpStatus": 200,
+          "durationMs": 1673,
+          "promptTokens": 520,
+          "completionTokens": 109,
+          "reasoningTokens": 0,
+          "totalTokens": 629,
+          "costUSD": 0.0001434
+        },
+        "diffusionDurationMs": 9087,
+        "downloadAndSaveMs": 139
+      }
+    }
+  ],
+  "artwork": {
+    "success": true,
+    "agent": "Illustrator",
+    "model": "stability-ai/sdxl:7762fd07cf82c948538e41f63f77d685e02b063e37e496e96eefd46c929f9bdc",
+    "predictionId": "dnxqcfc5thrmy0d2brgssp1pcg",
+    "sourceNarrative": "**Ending Title:** *The Ledger Burns*\n\n**Final Narrative:**\nClerk 071 fled the Records Room with the Grey Ledger clutched tight, the Guild’s shouts echoing behind them. The quill pulsed against their ribs, whispering of forgotten truths. They found Sylas in the undercroft, where the rogue scribe’s fingers flew over parchment, translating the quill’s inscription: *\"The first lie was written in blood.\"* Together, they uncovered the Guild’s origins—a pact with the Hollow Pact, a cult that fed on adventurers’ despair. The Grey Ledger was proof.\n\nAt the slums’ edge, the reformist adventurers burned the ledger’s pages in a brazier, the names of the guilty rising in ash. The Guild’s collapse began that night. Adventurers, long cheated, stormed the Hall. Elira fled. Vaelen was dragged from the archives, his ledgers exposed. Lirael’s surveillance network fractured as clerks and hunters alike rejected her cold calculus.\n\nClerk 071 stood amid the flames, quill in hand. They had won nothing but ruin. But the truth, at last, burned brighter than the Guild.\n\n---\n\n**The Guild's Judgment:**\nThe Adventurer’s Guild, once an iron-clad institution, was reduced to cinders. Its archives gutted, its ledgers scrawled into graffiti, its survivors scattered. The High Council dissolved under the weight of its own lies. Adventurers, emboldened by the exposed corruption, formed their own loose collectives—no more \"managed failures,\" no more shadow contracts. The city’s nobility, stripped of their puppet masters, scrambled to reassert control, but the damage was done.\n\nClerk 071’s name became synonymous with the rebellion. Some called them a hero; others, a reckless fool. But the Guild’s reign was over.\n\n---\n\n**The Surveillance Revelation:**\nThe Guild’s archives were not mere records—they were a cage. Every clerk’s keystroke, every adventurer’s heartbeat, logged into Lirael’s predictive models. The quill was no accident; it was a relic of the Hollow Pact, left in the archives to be \"discovered\" by those deemed worthy of truth. The Guild had *wanted* someone to find it—someone to expose their sins, thereby proving their dominance even in failure.\n\nBut Clerk 071 refused to play their part. By choosing defiance over compromise, they broke the script. The Guild’s surveillance systems, designed to anticipate rebellion, had no contingency for *successful* mutiny. In the end, the Guild’s greatest weapon—its data—became its obituary.\n\nThe quill’s final inscription, left by its creators, read:\n*\"The ledger always burns. The question is, who lights the match?\"*",
+    "promptModel": "openai/gpt-4o-mini",
+    "prompt": "Hand-drawn medieval fantasy storybook illustration, detailed graphite and ink linework, subtle watercolor, desaturated sepia and warm parchment tones. A dramatic scene at the edge of a slum, where Clerk 071 stands amidst flames, clutching the Grey Ledger in one hand and a quill in the other. The background shows adventurers gathered around a brazier, burning pages, with ash swirling in the air. The remnants of the Guild's archives loom behind, partially destroyed, with graffiti scrawled on the walls. The atmosphere is tense, filled with a sense of rebellion and defiance.",
+    "promptUsage": {
+      "prompt_tokens": 1015,
+      "completion_tokens": 121,
+      "total_tokens": 1136,
+      "cost": 0.00022485,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00022485,
+        "upstream_inference_prompt_cost": 0.00015225,
+        "upstream_inference_completions_cost": 0.0000726
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "imageUrl": "/generated/ded1ed97-2988-4d20-a548-48d02e23a635.png",
+    "metrics": {
+      "predict_time": 2.035279401,
+      "total_time": 2.056476035
+    },
+    "performance": {
+      "durationMs": 4633,
+      "prompt": {
+        "agent": "Illustrator Prompt",
+        "model": "openai/gpt-4o-mini",
+        "requestedReasoningEffort": "default",
+        "status": "success",
+        "httpStatus": 200,
+        "durationMs": 1987,
+        "promptTokens": 1015,
+        "completionTokens": 121,
+        "reasoningTokens": 0,
+        "totalTokens": 1136,
+        "costUSD": 0.00022485
+      },
+      "diffusionDurationMs": 2470,
+      "downloadAndSaveMs": 174
+    }
+  },
+  "exportedAt": "2026-12-10T04:06:33.002Z"
+}
