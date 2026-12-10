@@ -58,6 +58,9 @@ const VERSION = "1.0.7";
 // 5. Middleware
 app.disable("x-powered-by");
 
+const { createDemoAuth } = require("./server/middleware/demoAuth");
+app.use(createDemoAuth());
+
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: false }));
 

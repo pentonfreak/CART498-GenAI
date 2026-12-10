@@ -17,6 +17,11 @@ Create a local `.env` using `.env.example` before starting the server. Fill in y
 
 On Windows PowerShell use `npm.cmd ci`, `npm.cmd start` and `npm.cmd test` if execution policy blocks npm.ps1.
 
+## Private Render demo
+
+On Render, the entire site and all AI routes require HTTP Basic Authentication.
+Set `DEMO_USERNAME` and `DEMO_PASSWORD` in Render Environment using a unique strong password, then deploy. Do not put the credentials in Git or a public PDF. Share them privately with the intended reviewer. Only GET/HEAD `/api/health` is public. If either credential is absent, the demo returns 503 rather than exposing paid endpoints. Local use is unchanged unless demo credentials or `DEMO_AUTH_REQUIRED=true` are set. Use HTTPS for remote access. This is a shared-password demo gate, not individual accounts or comprehensive abuse/rate-limit protection.
+
 ## How to play
 
 1. Choose an experience mode and begin a new journey.
@@ -68,10 +73,10 @@ Keep the downloaded JSON even if the automatic archive succeeds. A fresh tab can
 npm test
 ```
 
-Runs eight explicitly selected suites: session isolation, HTTP integration, NDJSON parsing, performance logging, pipeline transactions, request replay, mode integrity and Replicate queue. The integration suite starts its own ephemeral localhost server and writes only to a temporary directory. AI providers are mocked; no credentials or API credits are required. The older standalone test-replicate.js is excluded because it calls a live provider.
+Runs nine explicitly selected suites: demo access protection, session isolation, HTTP integration, NDJSON parsing, performance logging, pipeline transactions, request replay, mode integrity and Replicate queue. The integration suite starts its own ephemeral localhost server and writes only to a temporary directory. AI providers are mocked; no credentials or API credits are required. The older standalone test-replicate.js is excluded because it calls a live provider.
 
 The first seven suites passed on Windows before the integration test was added. The new integration suite and updated recovery tests passed in a simulated harness; native HTTP/filesystem verification of the latest branch is still required before merge.
 
 ## Limitations
 
-LLM memory is not a guarantee of factual narrative consistency. An ending can misstate earlier fictional scores despite receiving correct history. Async portraits may finish after a chapter has changed, leaving fewer portrait records in an export than chapters. Latency varies with provider load and history length. The app is a course prototype with in-memory active sessions and local archival storage, not an authenticated production multi-user service. Do not store real personal or sensitive information in the game.
+LLM memory is not a guarantee of factual narrative consistency. An ending can misstate earlier fictional scores despite receiving correct history. Async portraits may finish after a chapter has changed, leaving fewer portrait records in an export than chapters. Latency varies with provider load and history length. The app is a course prototype with in-memory active sessions and local archival storage, not a production multi-user service; the Render demo has shared-password access protection. Do not store real personal or sensitive information in the game.

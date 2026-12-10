@@ -2,6 +2,7 @@
 const { spawnSync } = require("node:child_process");
 const path = require("node:path");
 const tests = [
+    "test-demo-auth.js",
     "test-research-sessions.js",
     "test-research-integration.js",
     "test-game-stream.js",
